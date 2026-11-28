@@ -14,6 +14,12 @@ https://az9713.github.io/ai-deep-dives/
 
 ## Pages
 
+### 2026-11-28
+
+| Page | Source |
+| --- | --- |
+| [Nate Herk’s Claude Code Rogue Behavior Experiments](https://az9713.github.io/ai-deep-dives/2026-11/2026-11-28/claude-code-rogue-experiments-nate-herk.html) | Nate Herk |
+
 ### 2026-11-27
 
 | Page | Source |
