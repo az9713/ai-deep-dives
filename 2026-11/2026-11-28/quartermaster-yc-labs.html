@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="How YC Labs uses Quartermaster, with nine practical techniques and a chapter-by-chapter account of Josh France and Regan Bell’s interview.">
+<title>How YC Labs uses Quartermaster · AI Deep Dives</title>
+<style>
+  :root { color-scheme: dark; --paper: #0f172a; --panel: #1e293b; --ink: #e2e8f0; --muted: #b7c3d3; --rule: #334155; --link: #5eead4; --accent: #fdba74; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.65 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  .wrap { width: min(56rem, calc(100% - 2rem)); margin-inline: auto; }
+  a { color: var(--link); overflow-wrap: anywhere; text-underline-offset: .2em; }
+  a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+  header { padding: clamp(2rem, 5vw, 3.5rem) 0; border-bottom: 1px solid var(--rule); background: var(--panel); }
+  h1, h2, h3 { line-height: 1.2; }
+  h1 { max-width: 24ch; margin: .55em 0 .35em; font-size: clamp(2.25rem, 6vw, 4.05rem); letter-spacing: -.04em; }
+  h2 { margin: 0 0 .7em; font-size: clamp(1.45rem, 4vw, 2.05rem); letter-spacing: -.025em; }
+  h3 { margin: 1.5em 0 .5em; color: var(--accent); font-size: 1.12rem; }
+  header p, footer, .source { color: var(--muted); }
+  header p { margin: .8rem 0 0; }
+  nav { display: flex; flex-wrap: wrap; gap: .5rem 1.2rem; padding: 1rem 0; border-bottom: 1px solid var(--rule); font-size: .95rem; }
+  .lede { margin: 1.5rem 0; font-size: 1.14rem; }
+  p, li { max-width: 76ch; }
+  section { padding: 1.75rem 0; border-top: 1px solid var(--rule); scroll-margin-top: 1rem; }
+  li + li { margin-top: .6rem; }
+  table { width: 100%; border-collapse: collapse; font-size: .96rem; }
+  caption { text-align: left; font-weight: 600; padding-bottom: .4rem; }
+  th, td { padding: .55rem .45rem; text-align: left; vertical-align: top; border-bottom: 1px solid var(--rule); }
+  thead { background: var(--panel); }
+  footer { padding: 1.25rem 0 2.5rem; border-top: 1px solid var(--rule); font-size: .92rem; }
+  @media print {
+    :root { color-scheme: light; --paper: white; --panel: #f4f5f7; --ink: #111; --muted: #333; --rule: #aaa; --link: #164e63; --accent: #7c2d12; }
+    .wrap { width: 100%; }
+    header, section { padding: 1rem 0; }
+    nav { display: none; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a href="../../index.html">AI Deep Dives</a>
+    <h1>How YC Labs uses Quartermaster</h1>
+    <p>Y Combinator · Josh France and Regan Bell · <time datetime="2026-11-28">November 28, 2026</time> · <a href="https://www.youtube.com/watch?v=2e0fJekCBxk">Watch the interview</a></p>
+  </div>
+</header>
+<main class="wrap">
+  <nav aria-label="On this page">
+    <a href="#practices">Practical techniques</a>
+    <a href="#interview">Chapter-by-chapter Q&amp;A</a>
+    <a href="#next">What’s next</a>
+  </nav>
+  <article>
+    <p class="lede">YC Labs brings Quartermaster, or QM, into conversations that are already happening, gives it more time when an investigation calls for it, and supplies a shared product spec so individual fixes fit the bigger system. France and Bell describe how they delegate, tune recurring jobs, and decide when an engineer needs to look at the underlying evidence.</p>
+
+    <section id="practices">
+      <h2>Nine techniques the guests use</h2>
+      <h3>Delegate from the place where work already happens</h3>
+      <ol>
+        <li><strong>Tag QM in the Slack thread where the issue came up.</strong> Bring it into a feedback conversation the way you would bring in a teammate. In the demo, France raises the problem and Bell hands it off in the same thread. <a href="https://www.youtube.com/watch?v=2e0fJekCBxk&amp;t=189s">03:09</a></li>
+        <li><strong>Use a shared project when teammates need visibility.</strong> Do individual work in your own workspace. Move collaboration into a project when colleagues need to follow one another’s work. <a href="https://www.youtube.com/watch?v=2e0fJekCBxk&amp;t=241s">04:01</a></li>
+        <li><strong>Turn repeatable procedures into shared skills.</strong> When a team develops a useful workflow, capture the procedure in a reusable skill so other teams can start from it. <a href="https://www.youtube.com/watch?v=2e0fJekCBxk&amp;t=96s">01:36</a></li>
+      </ol>
+
+      <h3>Guide the work and calibrate the effort</h3>
+      <ol start="4">
+        <li><strong>Give the agent a master spec for product work.</strong> Describe what the product is, where it is going, and how the pieces fit. This gives QM context for judging how today’s patch will behave as the product evolves. <a href="https://www.youtube.com/watch?v=2e0fJekCBxk&amp;t=633s">10:33</a></li>
+        <li><strong>Set the goal and the time floor separately.</strong> State the outcome first. If early stopping has been a problem, use <em>grind</em> to request a minimum work period. The guests demonstrate a floor of 30 minutes. <a href="https://www.youtube.com/watch?v=2e0fJekCBxk&amp;t=320s">05:20</a></li>
+        <li><strong>Review the additional changes a longer run produces.</strong> In the stale-test example, inspect whether the deleted tests were obsolete and whether useful coverage survived. Those are practical ways to apply the guests’ call for human review. <a href="https://www.youtube.com/watch?v=2e0fJekCBxk&amp;t=392s">06:32</a></li>
+        <li><strong>Prove a recurring job on a strong model, then test cheaper models.</strong> The team may start a scheduled task on its most capable model and step down the spend while checking that the job still gets done. <a href="https://www.youtube.com/watch?v=2e0fJekCBxk&amp;t=463s">07:43</a></li>
+      </ol>
+
+      <h3>Give the workflow owner the right interface</h3>
+      <ol start="8">
+        <li><strong>Build a small app when a job needs an interface.</strong> Put the relevant data and actions in one place. Their hackathon example brings applicant records, screening, and Gmail outreach into a tool the person running the process can administer. <a href="https://www.youtube.com/watch?v=2e0fJekCBxk&amp;t=522s">08:42</a></li>
+        <li><strong>Delegate in parallel and keep the ability to inspect the ground truth.</strong> Set direction across assignments, identify the blocker that needs human attention, and dive into the implementation to verify the agent’s account. <a href="https://www.youtube.com/watch?v=2e0fJekCBxk&amp;t=740s">12:20</a></li>
+      </ol>
+    </section>
+
+    <section id="interview">
+      <h2>Chapter-by-chapter Q&amp;A</h2>
+      <p class="source">Based on the interview transcript. The captions do not label speakers, so the account attributes remarks to the guests jointly where the speaker is unclear.</p>
+
+      <h3 id="intro">00:00 · Introduction</h3>
+      <p>Josh France and Regan Bell introduce themselves as YC Labs team members and frame the episode around how they use agents to get work done at YC. Their examples come from their own engineering and staff workflows. <a href="https://www.youtube.com/watch?v=2e0fJekCBxk">00:00</a></p>
+
+      <h3 id="change">00:16 · What changed over six months?</h3>
+      <p>The models can do more, and the agent is available in more places. Engineers still use local coding agents such as Claude Code and Conductor. Alongside those tools, the guests see an OpenClaw-inspired pattern where a persistent agent can be reached on the web or in Slack. That lets a person delegate from the thread where the problem surfaced, even while away from their computer. QM is YC Labs’ attempt to make that setup customizable for company work. <a href="https://www.youtube.com/watch?v=2e0fJekCBxk&amp;t=16s">00:16</a></p>
+
+      <h3 id="definition">01:14 · What is QM?</h3>
+      <p>Quartermaster takes its name from a shipboard role that keeps things working below decks. YC Labs describes it as an always-on assistant with a computer and access to internal tools. Its harness, the software around the model, makes the system multiplayer. People can work with QM individually or together, and teams can share reusable skills. The guests describe the benefits of shared workflows at the application layer. <a href="https://www.youtube.com/watch?v=2e0fJekCBxk&amp;t=74s">01:14</a></p>
+
+      <h3 id="open-source">01:47 · Why open source it?</h3>
+      <p>YC wanted to give back after benefiting from OpenClaw and other software. The guests also wanted companies to run a harness that would connect to important internal systems and hold business data. Self-hosting lets the company operate the harness and choose its model providers. The location of the harness and the location of model inference are separate deployment decisions. The source release gives teams a starting point they can adapt when they run into platform limits. <a href="https://www.youtube.com/watch?v=2e0fJekCBxk&amp;t=107s">01:47</a></p>
+
+      <h3 id="demo">03:09 · What happens in the demo?</h3>
+      <p>France acts out flagging a problem while on the move. Bell tags QM in Slack and asks it to investigate. They say they make this kind of handoff about ten times a day as feedback comes in. The transcript shows the handoff and gives no final diagnosis. <a href="https://www.youtube.com/watch?v=2e0fJekCBxk&amp;t=189s">03:09</a></p>
+      <p>They then show the work under a project named <em>Recursive Self-Improvement</em>. Each teammate can see the other’s work in that project. They also explain that their harness can run models from several labs as well as open-source models. A deliberate test request illustrates a provider refusal, with no completed result shown. <a href="https://www.youtube.com/watch?v=2e0fJekCBxk&amp;t=241s">04:01</a></p>
+
+      <h3 id="grind">05:17 · How do you control how far it runs?</h3>
+      <p>A goal specifies what the agent is pursuing. A minimum time budget gives it room to keep investigating when it would otherwise report completion or say it was stuck. They compare two runs of a task to remove stale tests from the QM repository. <a href="https://www.youtube.com/watch?v=2e0fJekCBxk&amp;t=317s">05:17</a></p>
+      <table>
+        <caption>Reported stale-test cleanup runs</caption>
+        <thead><tr><th scope="col">Run</th><th scope="col">Time instruction</th><th scope="col">Diff</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Ordinary</th><td>Usual stopping behavior</td><td>About 180 lines</td></tr>
+          <tr><th scope="row">Grind</th><td>At least 30 minutes</td><td>About 700 lines</td></tr>
+        </tbody>
+      </table>
+      <p>The grind run took nearly three times as long and produced about 3.9 times as many changed lines. The guests call for a person to review whether the changes are valid. The comparison measures time and diff size. The quality of the changes remains open. <a href="https://www.youtube.com/watch?v=2e0fJekCBxk&amp;t=367s">06:07</a></p>
+
+      <h3 id="tokens">07:10 · Can you tokenmaxx responsibly?</h3>
+      <p>They are willing to spend more model compute while exploring interaction patterns that might become cheaper later. For recurring background work, they may start on Astra or their most capable model, then test how far they can lower spend while continuing to get the intended result. The interview supplies a cost-tuning procedure and gives no measured savings or numerical acceptance threshold. <a href="https://www.youtube.com/watch?v=2e0fJekCBxk&amp;t=430s">07:10</a></p>
+
+      <h3 id="staff">08:03 · What do YC teams use it for?</h3>
+      <p>They report development, legal and finance use, event planning, and routine administrative work that involves a lot of clicking through websites and business software. The detailed example is a hackathon application-review app. They describe pulling applications from an internal database, screening candidates in the app, and sending messages through Gmail from the same interface. <a href="https://www.youtube.com/watch?v=2e0fJekCBxk&amp;t=483s">08:03</a></p>
+      <p>The on-screen site has placeholder data. The guests describe an app that can connect to production systems and communicate externally, with the person doing the job administering it. They say an engineer did not have to write the app. The transcript gives no evidence that a candidate received a real email during the demo. <a href="https://www.youtube.com/watch?v=2e0fJekCBxk&amp;t=555s">09:15</a></p>
+
+      <h3 id="architecture">09:48 · What are the band-aids and main character syndrome?</h3>
+      <p>The <em>pile of band-aids</em> is a codebase that accumulates narrow fixes to individually sensible tasks. One guest suggests that evaluations for isolated problems may help explain the behavior. Product development rewards a different kind of judgment, where changes interact across months. A patch that looks sound today can contribute to a bug after the surrounding system evolves. <a href="https://www.youtube.com/watch?v=2e0fJekCBxk&amp;t=588s">09:48</a></p>
+      <p><em>Main character syndrome</em> is the tendency to treat the current assignment as if it were the center of the product. The guests recognize this in people, too. Their master spec gives agents the product direction and the relationships among its parts. One guest says this work can make an individual-contributor engineer feel like a manager, because so much of the job involves restoring context and aligning individual work with the team’s direction. <a href="https://www.youtube.com/watch?v=2e0fJekCBxk&amp;t=633s">10:33</a></p>
+
+      <h3 id="builders">12:03 · What does this mean for builders?</h3>
+      <p>Detailed coding skill remains useful because it lets an engineer inspect the implementation and verify an agent’s claims. The guests spend more of their attention setting ambitious goals, identifying blockers, and deciding where to investigate personally while agents handle multiple assignments. The leverage depends in part on knowing when to step in and go deep. <a href="https://www.youtube.com/watch?v=2e0fJekCBxk&amp;t=723s">12:03</a></p>
+    </section>
+
+    <section id="next">
+      <h2>What’s next</h2>
+      <p>For a solo project, test whether better context improves changes before spending more on longer runs. Give QM the same maintenance task with and without a short master spec, keeping the model and time budget fixed. Compare the verified fixes, regressions, and minutes you spend reviewing each run. This is a proposed follow-up to the interview’s stale-test demo.</p>
+    </section>
+  </article>
+</main>
+<footer>
+  <div class="wrap">Sources · <a href="https://www.youtube.com/watch?v=2e0fJekCBxk">Y Combinator interview and captions</a> · <a href="https://labs.ycombinator.com/qm/">Quartermaster project</a></div>
+</footer>
+</body>
+</html>
