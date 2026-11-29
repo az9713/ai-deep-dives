@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="A timestamped Q&A from Numberphile’s interview with James Maynard about the claimed Riemann hypothesis proof, the link to Deligne’s work, and what it takes to understand a proof.">
+  <title>James Maynard on the claimed Riemann hypothesis proof · AI Deep Dives</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --paper: #0f172a;
+      --panel: #1e293b;
+      --ink: #e2e8f0;
+      --muted: #b7c3d3;
+      --rule: #334155;
+      --link: #5eead4;
+      --accent: #fdba74;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.65 system-ui, -apple-system, "Segoe UI", sans-serif; }
+    .wrap { width: min(52rem, calc(100% - 2rem)); margin-inline: auto; }
+    a { color: var(--link); text-underline-offset: .2em; }
+    a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+    header { padding: clamp(2rem, 5vw, 3.5rem) 0; border-bottom: 1px solid var(--rule); background: var(--panel); }
+    header p { margin: 0; color: var(--muted); }
+    h1, h2 { line-height: 1.2; text-wrap: balance; }
+    h1 { max-width: 26ch; margin: .5em 0 .35em; font-size: clamp(2.15rem, 6vw, 3.8rem); letter-spacing: -.04em; }
+    h2 { margin: 0 0 .65em; font-size: clamp(1.22rem, 3vw, 1.55rem); }
+    nav { display: flex; flex-wrap: wrap; gap: .5rem 1.2rem; padding: 1rem 0; border-bottom: 1px solid var(--rule); }
+    .lede { margin: 1.4rem 0 .55rem; font-size: 1.14rem; }
+    .note { margin: 0 0 1.5rem; color: var(--muted); }
+    p { max-width: 76ch; }
+    section { padding: 1.35rem 0; border-top: 1px solid var(--rule); scroll-margin-top: 1rem; }
+    section p { margin: .65rem 0 0; }
+    .sources { display: flex; flex-wrap: wrap; gap: .2rem .95rem; font-size: .92rem; }
+    #next h2 { color: var(--accent); }
+    footer { padding: 1.25rem 0 2.5rem; border-top: 1px solid var(--rule); font-size: .92rem; }
+    @media print {
+      :root { color-scheme: light; --paper: #fff; --panel: #f5f5f5; --ink: #111; --muted: #333; --rule: #aaa; --link: #164e63; --accent: #7c2d12; }
+      .wrap { width: 100%; }
+      nav { display: none; }
+      h2 { break-after: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <a href="../../index.html">AI Deep Dives</a>
+      <h1>James Maynard on the claimed Riemann hypothesis proof</h1>
+      <p>Numberphile · <time datetime="2026-11-28">November 28, 2026</time> · <a href="https://www.youtube.com/watch?v=FMJrEzK1wz4">Watch the interview</a></p>
+    </div>
+  </header>
+  <main class="wrap">
+    <nav aria-label="On this page">
+      <a href="#announcement">The announcement</a>
+      <a href="#mathematics">The mathematics</a>
+      <a href="#research">Research on primes</a>
+      <a href="#understanding">Human understanding</a>
+      <a href="#next">What’s next</a>
+    </nav>
+    <article aria-label="Interview Q&amp;A">
+      <p class="lede">Maynard says the proof is correct in his judgment. What excites him most is that mathematicians may be able to understand <em>why</em> it works and use its ideas to learn more about primes. He says he has yet to understand the full argument.</p>
+      <p class="note">The questions and answers are paraphrased from the interview transcript.</p>
+
+      <section id="announcement" aria-labelledby="announcement-question">
+        <h2 id="announcement-question">Where was Maynard when he heard the news?</h2>
+        <p>He was in China at a conference marking 200 years since Bernhard Riemann’s birth. After the opening dinner, he saw the announcement on his phone and immediately emailed colleagues to ask whether it looked legitimate. He had already submitted slides for his talk the next day, <em>The Riemann Hypothesis: Past, Present and Future</em>. They went out of date overnight, giving him material for a few jokes.</p>
+        <p class="sources"><a href="https://www.youtube.com/watch?v=FMJrEzK1wz4&amp;t=13s">0:13 · Hearing the news</a> <a href="https://www.youtube.com/watch?v=FMJrEzK1wz4&amp;t=162s">2:42 · Revisiting the talk</a></p>
+      </section>
+
+      <section aria-labelledby="confidence-question">
+        <h2 id="confidence-question">Did he believe it at first?</h2>
+        <p>He gave it a fairly high chance of being right because it came from Levent, a mathematician at Anthropic who had been involved in earlier AI-assisted breakthroughs. The announcement provided Lean code—a formal proof written for a computer to check—with no accompanying explanation he could readily read. A reference to 250,000 pages made him worry that the argument might be too sprawling for humans to understand. By the interview, he was confident in the result and expected a well-understood human exposition to follow. He guessed that absorbing it himself might take a year or two.</p>
+        <p class="sources"><a href="https://www.youtube.com/watch?v=FMJrEzK1wz4&amp;t=69s">1:09 · First reaction</a> <a href="https://www.youtube.com/watch?v=FMJrEzK1wz4&amp;t=216s">3:36 · Confidence in the proof</a> <a href="https://www.youtube.com/watch?v=FMJrEzK1wz4&amp;t=793s">13:13 · Time to absorb it</a></p>
+      </section>
+
+      <section id="mathematics" aria-labelledby="mathematics-question">
+        <h2 id="mathematics-question">What mathematical ideas stood out to him?</h2>
+        <p>Maynard had long expected a proof to combine deep algebra and deep analysis. From what he had seen, the argument did both, drawing on algebraic number theory alongside substantial analytic techniques. The clearest example was a surprisingly concrete new proof of a result of Pierre Deligne’s, the Riemann-hypothesis part of the Weil conjectures. This analogue concerns zeta functions of varieties over finite fields. Mathematicians had long hoped to carry ideas from that setting over to the classical Riemann hypothesis. Maynard’s preliminary impression was that this argument realizes something like that hope by using the <strong>new proof of Deligne’s result</strong> as a bridge.</p>
+        <p class="sources"><a href="https://www.youtube.com/watch?v=FMJrEzK1wz4&amp;t=276s">4:36 · Algebra and analysis</a> <a href="https://www.youtube.com/watch?v=FMJrEzK1wz4&amp;t=325s">5:25 · Deligne and the Weil conjectures</a></p>
+      </section>
+
+      <section aria-labelledby="novelty-question">
+        <h2 id="novelty-question">Had human mathematicians come close to this approach?</h2>
+        <p>Maynard doubted it. Researchers had put serious effort into finding a more concrete proof of Deligne’s result, and even that smaller step had eluded them. He saw echoes of ideas from the recent quasi-Riemann-hypothesis work. His impression was that the AI had absorbed and extended those ideas unusually quickly.</p>
+        <p class="sources"><a href="https://www.youtube.com/watch?v=FMJrEzK1wz4&amp;t=374s">6:14 · How novel was the argument?</a></p>
+      </section>
+
+      <section aria-labelledby="credit-question">
+        <h2 id="credit-question">Who deserves the credit?</h2>
+        <p>In Maynard’s judgment, Levent made a substantial contribution and AI did much of the deep mathematical work. He said the field lacks an agreed way to assign credit in collaborations like this, especially when discovering an argument, completing a formal proof, and making its ideas understandable can involve different contributions.</p>
+        <p class="sources"><a href="https://www.youtube.com/watch?v=FMJrEzK1wz4&amp;t=459s">7:39 · AI and authorship</a></p>
+      </section>
+
+      <section id="research" aria-labelledby="research-question">
+        <h2 id="research-question">What would the proof do to Maynard’s own research on primes?</h2>
+        <p>He spent relatively little time attacking the Riemann hypothesis directly because he felt he had no distinctive insight into its core difficulty. Instead, he looked for weaker statements he could prove that would still yield some of the same consequences for primes. A proof of the full hypothesis would overtake many of those headline results. He expects the techniques developed along the way to remain valuable because they can have applications far beyond the problem that motivated them.</p>
+        <p class="sources"><a href="https://www.youtube.com/watch?v=FMJrEzK1wz4&amp;t=559s">9:19 · Research on primes</a></p>
+      </section>
+
+      <section aria-labelledby="independent-question">
+        <h2 id="independent-question">What did he make of the separate human proof attempt?</h2>
+        <p>Its author had openly said the argument was incomplete. Maynard described it as a genuinely different approach and said it deserved time to develop. If it eventually yields an independent proof, he expects it to receive ample credit.</p>
+        <p class="sources"><a href="https://www.youtube.com/watch?v=FMJrEzK1wz4&amp;t=675s">11:15 · The independent attempt</a></p>
+      </section>
+
+      <section id="understanding" aria-labelledby="understanding-question">
+        <h2 id="understanding-question">If AI can produce proofs, what becomes the bottleneck?</h2>
+        <p>Human understanding. Maynard imagines aliens sending irrefutable evidence that they had proved the Riemann hypothesis while revealing nothing about the argument. Knowing the answer would leave him deeply unsatisfied. He wants to see what makes the result true and which ideas carry over to other problems. He’s excited that AI could bring such insights within reach much earlier, even as it makes the old practice of spending years alone on one problem less sustainable.</p>
+        <p class="sources"><a href="https://www.youtube.com/watch?v=FMJrEzK1wz4&amp;t=733s">12:13 · The future of mathematics</a> <a href="https://www.youtube.com/watch?v=FMJrEzK1wz4&amp;t=840s">14:00 · The alien proof analogy</a></p>
+      </section>
+
+      <section aria-labelledby="method-question">
+        <h2 id="method-question">How does Maynard use AI to understand a proof?</h2>
+        <p>He has a short conversation with the model and may ask it to walk through a simple special case. Then he puts the conversation aside and works with pen and paper. Trying to prove something himself and getting stuck helps him see what each step accomplishes and why plausible alternatives fail. He does much the same with a brilliant colleague. Once he has more ideas than he can digest, he pauses the conversation and thinks them through.</p>
+        <p class="sources"><a href="https://www.youtube.com/watch?v=FMJrEzK1wz4&amp;t=891s">14:51 · Working with AI</a></p>
+      </section>
+
+      <section aria-labelledby="careers-question">
+        <h2 id="careers-question">What does he think established mathematicians owe younger researchers?</h2>
+        <p>Maynard says his own position gives him room to enjoy the discoveries without feeling personally threatened. Early-career mathematicians have to navigate the disruption while building careers, even if they’re optimistic about the field’s future. He thinks established researchers have a responsibility to help them through it. At the end, he also says he’ll do his best to return to Numberphile once he understands the proof well enough to explain it.</p>
+        <p class="sources"><a href="https://www.youtube.com/watch?v=FMJrEzK1wz4&amp;t=1025s">17:05 · Early careers and what comes next</a></p>
+      </section>
+
+      <section id="next" aria-labelledby="next-heading">
+        <h2 id="next-heading">What’s Next</h2>
+        <p>What does the new proof of Deligne’s result make transferable? Which step has a counterpart in the classical zeta-function setting, and where does the analogy break down enough to require a new analytic ingredient? A future exposition that answers those questions would make Maynard’s observation about the bridge between algebra and analysis concrete.</p>
+      </section>
+    </article>
+  </main>
+  <footer class="wrap"><a href="../../index.html">Back to AI Deep Dives</a></footer>
+</body>
+</html>

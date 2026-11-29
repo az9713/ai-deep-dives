@@ -18,6 +18,7 @@ https://az9713.github.io/ai-deep-dives/
 
 | Page | Source |
 | --- | --- |
+| [James Maynard on the claimed Riemann hypothesis proof](https://az9713.github.io/ai-deep-dives/2026-11/2026-11-28/riemann-hypothesis-james-maynard-numberphile.html) | Numberphile · James Maynard |
 | [How YC Labs uses Quartermaster](https://az9713.github.io/ai-deep-dives/2026-11/2026-11-28/quartermaster-yc-labs.html) | Y Combinator · Josh France and Regan Bell |
 | [Nate Herk’s Claude Code Rogue Behavior Experiments](https://az9713.github.io/ai-deep-dives/2026-11/2026-11-28/claude-code-rogue-experiments-nate-herk.html) | Nate Herk |
 
