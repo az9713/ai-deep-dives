@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="Mark Kashef’s Dreamlight comparison explains where installed Claude Apps depend on Anthropic and how to keep control of a daily-use tool.">
+<title>Why Claude Apps can be a trap · AI Deep Dives</title>
+<style>
+  :root { color-scheme: dark; --paper: #0f172a; --panel: #1e293b; --ink: #e2e8f0; --muted: #b7c3d3; --rule: #334155; --link: #5eead4; --accent: #fdba74; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.65 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  .wrap { width: min(56rem, calc(100% - 2rem)); margin-inline: auto; }
+  a { color: var(--link); overflow-wrap: anywhere; text-underline-offset: .2em; }
+  a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+  header { padding: clamp(2rem, 5vw, 3.5rem) 0; border-bottom: 1px solid var(--rule); background: var(--panel); }
+  h1, h2 { line-height: 1.2; }
+  h1 { max-width: 24ch; margin: .55em 0 .35em; font-size: clamp(2.25rem, 6vw, 4.05rem); letter-spacing: -.04em; }
+  h2 { margin: 0 0 .7em; font-size: clamp(1.45rem, 4vw, 2.05rem); letter-spacing: -.025em; }
+  header p, footer { color: var(--muted); }
+  header p { margin: .8rem 0 0; }
+  nav { display: flex; flex-wrap: wrap; gap: .5rem 1.2rem; padding: 1rem 0; border-bottom: 1px solid var(--rule); font-size: .95rem; }
+  .lede { margin: 1.5rem 0; font-size: 1.14rem; }
+  p { max-width: 76ch; }
+  section { padding: 1.75rem 0; border-top: 1px solid var(--rule); scroll-margin-top: 1rem; }
+  table { width: 100%; border-collapse: collapse; font-size: .96rem; }
+  th, td { padding: .65rem .55rem; text-align: left; vertical-align: top; border-bottom: 1px solid var(--rule); }
+  thead { background: var(--panel); }
+  tbody th { width: 29%; }
+  footer { padding: 1.25rem 0 2.5rem; border-top: 1px solid var(--rule); font-size: .92rem; }
+  @media print {
+    :root { color-scheme: light; --paper: white; --panel: #f4f5f7; --ink: #111; --muted: #333; --rule: #aaa; --link: #164e63; --accent: #7c2d12; }
+    .wrap { width: 100%; }
+    header, section { padding: 1rem 0; }
+    nav { display: none; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a href="../../index.html">AI Deep Dives</a>
+    <h1>Why Claude Apps can be a trap</h1>
+    <p>Mark Kashef · <time datetime="2026-11-28">November 28, 2026</time> · <a href="https://www.youtube.com/watch?v=ekzc-mCrtdQ&amp;t=7s">Watch the video</a></p>
+  </div>
+</header>
+<main class="wrap">
+  <nav aria-label="On this page">
+    <a href="#dependencies">Platform dependencies</a>
+    <a href="#rebuild">The standalone version</a>
+    <a href="#next">What’s next</a>
+  </nav>
+  <article>
+    <p class="lede"><strong>Claude Apps can be a trap because installing one makes it look like desktop software you own, while Claude still controls whether it opens.</strong> Mark Kashef demonstrates this with two versions of Dreamlight, his focus-music player. They look nearly identical. He turns off Wi-Fi, and the Claude-installed version stops working, even though playing a saved audio track needs no AI. Anthropic confirms that opening an installed app requires an internet connection and a signed-in Claude Desktop session. <a href="https://www.youtube.com/watch?v=ekzc-mCrtdQ&amp;t=188s">Wi-Fi test, 3:08</a> · <a href="https://support.claude.com/en/articles/18516354-install-an-artifact-as-an-app">Anthropic’s installation guide</a></p>
+
+    <section id="dependencies">
+      <h2>What stays tied to Claude</h2>
+      <table>
+        <thead>
+          <tr><th scope="col">What Kashef calls out</th><th scope="col">What it means in practice</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">The installed app still points to a Claude artifact.</th>
+            <td>Changes to the original artifact flow through to the installed app. If the artifact is deleted, taken down, or no longer shared with you, Claude usually offers to uninstall the app. The icon in your Dock or Start menu gives you no independent copy you can keep running. <a href="https://www.youtube.com/watch?v=ekzc-mCrtdQ&amp;t=171s">2:51</a> · <a href="https://support.claude.com/en/articles/18516354-install-an-artifact-as-an-app">Anthropic documentation</a></td>
+          </tr>
+          <tr>
+            <th scope="row">AI features draw from your Claude allowance.</th>
+            <td>Anthropic says building the app and requests it sends to Claude count toward your plan limits. Kashef’s warning matters most for apps that call Claude repeatedly in the background. Ordinary playback only draws on Claude usage if the app actually sends a request to Claude. <a href="https://www.youtube.com/watch?v=ekzc-mCrtdQ&amp;t=130s">2:10</a> · <a href="https://support.claude.com/en/articles/18516354-install-an-artifact-as-an-app">Anthropic documentation</a></td>
+          </tr>
+          <tr>
+            <th scope="row">The platform limits what you can upload.</th>
+            <td>Anthropic caps most artifact uploads at <strong>20 MB per file</strong>, enough to complicate moving a library of long audio tracks or videos into the artifact. Kashef says this prevented a straight recreation of his existing player. <a href="https://www.youtube.com/watch?v=ekzc-mCrtdQ&amp;t=200s">3:20</a> · <a href="https://support.claude.com/en/articles/17153992-what-are-artifacts-and-how-do-i-use-them">Anthropic’s artifact guide</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="rebuild">
+      <h2>Prototype in Claude, then build a standalone app</h2>
+      <p>Kashef uses Claude Apps for quick prototypes and tools a team wants to try. For a tool he expects to use daily, he keeps the code and data somewhere he controls. His standalone Dreamlight plays Python-generated tracks and uses Composio to connect to his calendar so a playlist can start ten minutes after a meeting ends. <a href="https://www.youtube.com/watch?v=ekzc-mCrtdQ&amp;t=91s">Calendar demo, 1:31</a> · <a href="https://www.youtube.com/watch?v=ekzc-mCrtdQ&amp;t=471s">Rebuild walkthrough, 7:51</a> · <a href="https://www.youtube.com/watch?v=ekzc-mCrtdQ&amp;t=628s">Prototype vs. daily use, 10:28</a></p>
+      <p>Playback can work from local files, while calendar sync still depends on an external service. A progressive web app can play tracks offline if you explicitly cache the interface and the audio it needs. <a href="https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps/Guides/Offline_and_background_operation">MDN’s guide to offline operation</a></p>
+    </section>
+
+    <section id="next">
+      <h2>What’s next</h2>
+      <p>For a solo project you expect to use daily, try an <strong>exit test</strong> before investing further. Can you rebuild it from your Git repo, restore its data from an export, and run its core feature with Claude signed out? For a music player, that means pressing Play. For a project tracker, it means opening and editing your projects. The answer tells you how much of the tool you can carry with you.</p>
+    </section>
+  </article>
+</main>
+<footer>
+  <div class="wrap">Sources · <a href="https://www.youtube.com/watch?v=ekzc-mCrtdQ">Mark Kashef’s video and transcript</a> · <a href="https://support.claude.com/en/articles/18516354-install-an-artifact-as-an-app">Claude Help Center</a> · <a href="https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps/Guides/Offline_and_background_operation">MDN</a></div>
+</footer>
+</body>
+</html>
