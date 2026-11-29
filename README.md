@@ -14,6 +14,12 @@ https://az9713.github.io/ai-deep-dives/
 
 ## Pages
 
+### 2026-11-29
+
+| Page | Source |
+| --- | --- |
+| [Edit video with Claude Code](https://az9713.github.io/ai-deep-dives/2026-11/2026-11-29/claude-video-editing-ben-ai.html) | Ben AI |
+
 ### 2026-11-28
 
 | Page | Source |

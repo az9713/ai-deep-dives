@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Edit video with Claude Code · Ben AI’s six-step workflow</title>
+<style>
+:root{color-scheme:dark;--bg:#111312;--surface:#191c19;--inner:#131714;--line:#363d35;--text:#f4f1e7;--muted:#bcc5ba;--lime:#d4f48e;--mint:#8de0c4;--peach:#ffb798;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}
+*{box-sizing:border-box}html{scroll-padding-top:1rem}body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.6}a{color:var(--lime);text-underline-offset:.22em}a:hover{color:#fff}button{font:inherit;color:inherit}a:focus-visible,button:focus-visible{outline:2px solid var(--mint);outline-offset:4px}main,.top{width:min(1120px,calc(100% - 48px));margin:auto}.top{min-height:59px;display:flex;justify-content:space-between;align-items:center;gap:1rem;border-bottom:1px solid var(--line)}.top strong{font-size:.86rem}.top a{font: .77rem var(--mono)}.hero{padding:48px 0 34px;display:grid;grid-template-columns:1.22fr 1fr;gap:44px;align-items:center}.kicker,.label,.time,.stage,.prompt-label{font: .76rem var(--mono);letter-spacing:.065em}.kicker,.label,.stage,.prompt-label{color:var(--mint);text-transform:uppercase}h1,h2,h3,p,figure{margin:0}h1{font:700 clamp(3rem,7vw,6rem)/.98 Georgia,serif;letter-spacing:-.065em;margin:13px 0 18px}h1 span{color:var(--lime)}h2{font:700 clamp(1.95rem,4vw,2.75rem)/1.04 Georgia,serif;letter-spacing:-.035em;margin-bottom:13px}h3{font-size:1.03rem;line-height:1.25;margin-bottom:8px}.lede{font-size:1.08rem;max-width:62ch}.hero p,.step p,.step li,.sources li,.wrap p{color:var(--muted)}.hero p+p{margin-top:15px}.hero .source-note{font-size:.82rem;line-height:1.48}.story-map{background:var(--surface);border:1px solid var(--line);border-radius:17px;padding:18px 20px;display:grid;gap:4px}.story-map .label{padding:4px 5px 8px}.story-map a{display:grid;grid-template-columns:3.2rem 1fr auto;align-items:center;gap:.54rem;padding:.49rem .44rem;border-top:1px solid var(--line);text-decoration:none;color:var(--text);line-height:1.25}.story-map a:hover{background:#252e22}.story-map strong{font-size:.91rem}.story-map small{color:var(--muted);text-align:right}.time{white-space:nowrap;color:var(--lime)}.intro{border:1px solid var(--line);border-left:3px solid var(--lime);padding:17px 20px;border-radius:0 11px 11px 0;margin:0 0 32px;background:var(--inner);font-size:.93rem;color:var(--muted)}.intro strong,.step strong{color:var(--text)}.intro code,.step :not(pre)>code{color:var(--mint);font-family:var(--mono);font-size:.89em;overflow-wrap:anywhere}.step{display:grid;grid-template-columns:1fr 1.07fr;gap:32px;padding:30px 0 31px;border-top:1px solid var(--line);align-items:start}.step .head{display:flex;align-items:center;gap:12px;margin-bottom:12px}.step .head a{font: .76rem var(--mono);color:var(--lime);background:#242e1d;border:1px solid #4a5d37;border-radius:999px;padding:5px 9px;text-decoration:none}.step p+p{margin-top:8px}ul,ol{padding-left:1.18rem;margin:10px 0 0}.step li+li{margin-top:4px}.verify{margin-top:15px!important;padding-left:12px;border-left:2px solid var(--mint);font-size:.9rem}.card{border:1px solid var(--line);border-radius:14px;background:var(--surface);min-width:0;padding:16px}.card figcaption,.micro{font-size:.77rem;color:var(--muted);line-height:1.45;margin-top:12px}.caption-top{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:0 0 12px}.caption-top .micro{margin:0}.segmented{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:11px}.segmented button,.copy{min-height:34px;padding:4px 10px;border:1px solid var(--line);border-radius:6px;background:var(--inner);cursor:pointer;font-size:.82rem}.segmented button:hover,.copy:hover{border-color:var(--mint)}.segmented button[aria-pressed="true"]{background:var(--lime);color:#17210e;border-color:var(--lime)}.track{display:grid;gap:4px;min-height:68px;align-items:stretch}.track.raw{grid-template-columns:2.8fr 1.7fr 3.8fr 2fr}.track.cut{grid-template-columns:3.8fr 2fr}.clip{min-width:0;padding:8px 5px;overflow-wrap:anywhere;text-align:center;line-height:1.3;border:1px solid #628d7b;border-radius:6px;background:#233e34;color:#c9f4df;font-size:.77rem}.clip small{display:block;margin-top:5px;font: .68rem var(--mono)}.clip.reject{background:repeating-linear-gradient(135deg,#362721 0 6px,#462f27 6px 12px);border-color:#8e6553;color:#ffd6c4}.duration{font: .77rem var(--mono);margin-top:8px!important;color:var(--text)!important}.tokens{display:grid;grid-template-columns:1fr 1fr;gap:8px}.token{min-height:86px;background:var(--inner);border:1px solid var(--line);border-radius:8px;padding:10px}.token .micro{margin-top:3px}.swatches{display:flex;gap:7px;margin:7px 0 2px}.swatches i{width:22px;height:16px;display:block;border-radius:4px;border:1px solid #7f8a7e}.type-sample{font-size:1.2rem;line-height:1.15;font-weight:700}.frame{min-height:202px;background:var(--inner);border:1px solid var(--line);border-radius:9px;display:grid;align-items:center;padding:14px;gap:10px}.frame[data-layout="split"]{grid-template-columns:.8fr 1.2fr}.frame[data-layout="overlay"]{grid-template-columns:1fr;background:#22312a}.frame[data-layout="graphic"]{grid-template-columns:1fr;background:#263523}.face{position:relative;height:112px;max-width:190px;width:100%;margin:auto;overflow:hidden;border-radius:8px;background:linear-gradient(155deg,#696d54,#313c37 60%)}.face:before,.face:after{content:"";position:absolute;left:50%;transform:translateX(-50%);background:#cad9aa}.face:before{width:36px;height:38px;top:24px;border-radius:50%}.face:after{width:91px;height:66px;top:64px;border-radius:50% 50% 15% 15%}.frame[data-layout="overlay"] .face{height:101px}.frame[data-layout="graphic"] .face{display:none}.frame-copy{padding:7px;background:#161c16;border-radius:6px;text-align:center}.frame-copy strong{font-size:1.03rem}.frame-copy small{display:block;color:var(--mint)}.lane{display:grid;grid-template-columns:4.7rem 1fr;gap:9px;align-items:center;margin:8px 0;font: .72rem var(--mono)}.blocks{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px;min-height:24px}.blocks span{padding:4px;overflow-wrap:anywhere;border-radius:4px;color:#eff9ee;background:#334239;line-height:1.16;text-align:center}.blocks .green{background:#395937}.blocks .amber{background:#5d4133}.blocks .teal{background:#27534c}.checks{display:grid;grid-template-columns:1fr 1fr;gap:7px}.check{padding:8px;background:var(--inner);border:1px solid var(--line);border-radius:7px;font-size:.78rem}.check strong{display:block}.check span{color:var(--muted)}.skill-flow{display:grid;gap:6px}.skill-flow div{display:grid;grid-template-columns:27% 1fr;gap:8px;padding:7px 9px;border:1px solid var(--line);background:var(--inner);border-radius:7px;font-size:.81rem;color:var(--muted)}.skill-flow strong{color:var(--mint);overflow-wrap:anywhere}.wrap{border-top:1px solid var(--line);padding:30px 0}.prompt{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;margin-top:14px}.prompt .caption-top{margin:0}.prompt pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:12px 0 0;color:var(--text);font: .85rem/1.65 var(--mono)}.prompt-label{white-space:normal}.prompt-controls{display:flex;align-items:center;gap:8px}.sources{border-top:1px solid var(--line);padding:24px 0 42px;font-size:.86rem}.sources a{overflow-wrap:anywhere}[hidden]{display:none!important}
+@media(max-width:800px){.hero{gap:22px}.step{gap:20px}.story-map a{grid-template-columns:3rem 1fr}.story-map small{display:none}}
+@media(max-width:620px){main,.top{width:calc(100% - 28px)}.hero,.step{grid-template-columns:1fr}.hero{padding:35px 0 25px}h1{font-size:clamp(2.85rem,12vw,4.4rem)}.story-map a{grid-template-columns:3rem 1fr auto}.story-map small{display:inline;font-size:.68rem}.step{padding:24px 0}.card{padding:12px}.clip small{font-size:.63rem}.lane{grid-template-columns:4rem 1fr}.blocks{gap:2px}}
+@media print{:root{color-scheme:light;--bg:#fff;--surface:#f4f5ef;--inner:#fff;--line:#bbb;--text:#151a14;--muted:#343c32;--lime:#324900;--mint:#1b5945}body{font-size:11pt}main,.top{width:100%}.hero,.step{break-inside:avoid}.step .head a{background:#ecf4de;color:#324900}.segmented,.copy{display:none}.frame,.clip,.blocks span,.swatches i{print-color-adjust:exact}.frame-copy strong,.frame-copy small{color:#fff}}
+</style>
+</head>
+<body>
+<header class="top"><strong>Claude Code · Video editing</strong><a href="https://www.youtube.com/watch?v=tHhlKXpJEHE&amp;t=5s">Watch Ben AI ↗</a></header>
+<main>
+<section class="hero" aria-labelledby="title">
+  <div>
+    <div class="kicker">A visual tutorial based on Ben AI’s walkthrough</div>
+    <h1 id="title">Edit video with <span>Claude Code</span></h1>
+    <p class="lede">Turn a folder of raw takes and a script into a rough cut, then approve the visual plan before Claude animates and renders it.</p>
+    <p class="source-note">Based on Ben’s original chapter markers and <a href="https://aihow.tv/en/use-cases/automate-video-editing-and-motion-graphics-with-claude-in-six-steps/">AIHow’s caption-derived breakdown</a>. The full caption text was unavailable for direct verification. The diagrams, sample timings, and practice prompt are original teaching examples.</p>
+  </div>
+  <nav class="story-map" aria-label="Tutorial sections">
+    <div class="label">Editing workflow</div>
+    <a href="#cut"><span class="time">01:47</span><strong>Cut the footage</strong><small>Rough cut</small></a>
+    <a href="#design"><span class="time">03:46</span><strong>Set the visual style</strong><small>Design rules</small></a>
+    <a href="#storyboard"><span class="time">06:09</span><strong>Approve the storyboard</strong><small>Layout choices</small></a>
+    <a href="#animate"><span class="time">09:18</span><strong>Animate and review</strong><small>Studio preview</small></a>
+    <a href="#upgrade"><span class="time">11:09</span><strong>Upgrade selected shots</strong><small>Optional</small></a>
+    <a href="#skill"><span class="time">14:18</span><strong>Save the workflow</strong><small>Reusable skill</small></a>
+  </nav>
+</section>
+<p class="intro"><strong>Start with</strong> a project folder containing your footage, any separate audio, and your intended script. Open the folder in Claude Code. Whisper transcribes the audio. Claude uses the script and timing to plan edits. HyperFrames previews and renders the composition. Higgsfield is for optional generated or altered footage.</p>
+
+<section id="cut" class="step" aria-labelledby="cut-heading">
+  <div>
+    <div class="head"><span class="stage">Step 1</span><a href="https://www.youtube.com/watch?v=tHhlKXpJEHE&amp;t=107s" aria-label="Watch Ben’s rough cut chapter at 1 minute 47 seconds">01:47 ↗</a></div>
+    <h2 id="cut-heading">Make the rough cut from the audio</h2>
+    <p>Have Whisper <code>large-v3-turbo</code> produce start and end times per word. Give Claude the intended script so it can identify restarts, wrong takes, and pauses. Ben’s rule for repeated takes is to keep the last one.</p>
+    <p>Preview the rough cut in HyperFrames Studio. Review the joins before putting graphics on the cut timeline.</p>
+    <p class="verify"><strong>Review cue.</strong> Listen for clipped first or last syllables and check that the selected take says what the script intended.</p>
+  </div>
+  <figure class="card">
+    <div class="caption-top"><span class="label">Rough cut</span><span class="micro">Illustrative clip</span></div>
+    <div class="segmented" aria-label="Choose source or edited timeline">
+      <button type="button" data-timeline="source-track" aria-controls="source-track" aria-pressed="true">Source footage</button>
+      <button type="button" data-timeline="edited-track" aria-controls="edited-track" aria-pressed="false">Edited timeline</button>
+    </div>
+    <div id="source-track">
+      <div class="track raw">
+        <div class="clip reject">False start<small>0.0–2.8 s</small></div>
+        <div class="clip reject">Pause<small>2.8–4.5 s</small></div>
+        <div class="clip">Final take<small>4.5–8.3 s</small></div>
+        <div class="clip">Next line<small>8.3–10.3 s</small></div>
+      </div>
+      <p class="duration">Source duration · 10.3 s</p>
+    </div>
+    <div id="edited-track" hidden>
+      <div class="track cut">
+        <div class="clip">Final take<small>0.0–3.8 s</small></div>
+        <div class="clip">Next line<small>3.8–5.8 s</small></div>
+      </div>
+      <p class="duration">Edited duration · 5.8 s</p>
+    </div>
+    <figcaption>The final take shifts from 4.5 seconds in the source to 0.0 seconds in the edit. Place captions and graphics using the edited time.</figcaption>
+  </figure>
+</section>
+
+<section id="design" class="step" aria-labelledby="design-heading">
+  <div>
+    <div class="head"><span class="stage">Step 2</span><a href="https://www.youtube.com/watch?v=tHhlKXpJEHE&amp;t=226s">03:46 ↗</a></div>
+    <h2 id="design-heading">Define a design system for video</h2>
+    <p>Tell Claude your audience, publishing formats, and visual references. Ben points to sources such as Refero Styles, 21st.dev, and Dribbble. Turn the references into decisions about type, color, backgrounds, graphic layouts, and the speed of transitions.</p>
+    <p class="verify"><strong>Review cue.</strong> Test whether your text is readable on a phone at playback size. Give separate layout guidance if you need both a widescreen video and vertical Shorts.</p>
+  </div>
+  <figure class="card">
+    <div class="caption-top"><span class="label">Design rules</span><span class="micro">Example choices</span></div>
+    <div class="tokens">
+      <div class="token"><h3>Canvas</h3><div class="type-sample">16:9 / 9:16</div><div class="micro">Widescreen / vertical</div></div>
+      <div class="token"><h3>Palette</h3><div class="swatches" aria-label="Charcoal, cream, lime, and mint colors"><i style="background:#111312"></i><i style="background:#f4f1e7"></i><i style="background:#d4f48e"></i><i style="background:#8de0c4"></i></div></div>
+      <div class="token"><h3>Layouts</h3><div class="micro">Title card · pros and cons · flowchart</div></div>
+      <div class="token"><h3>Motion</h3><div class="micro">Brief entrance · pause for reading · exit before next idea</div></div>
+    </div>
+    <figcaption>A design system turns “make it look good” into choices Claude can apply to every scene.</figcaption>
+  </figure>
+</section>
+
+<section id="storyboard" class="step" aria-labelledby="story-heading">
+  <div>
+    <div class="head"><span class="stage">Step 3</span><a href="https://www.youtube.com/watch?v=tHhlKXpJEHE&amp;t=369s">06:09 ↗</a></div>
+    <h2 id="story-heading">Approve the storyboard before animation</h2>
+    <p>Ask for an interactive storyboard with three layout variations for each proposed frame. Review them scene by scene. Select a layout, leave specific notes, and save useful approved frames as templates.</p>
+    <p class="verify"><strong>Review cue.</strong> Decide what viewers should see at each spoken beat. For example, use a split screen when viewers need to see both the speaker and a comparison.</p>
+  </div>
+  <figure class="card">
+    <div class="caption-top"><span class="label">One scene, three layouts</span><span class="micro">Illustration</span></div>
+    <div class="segmented" aria-label="Choose a storyboard layout">
+      <button type="button" data-layout="split" aria-controls="scene" aria-pressed="true">Split screen</button>
+      <button type="button" data-layout="overlay" aria-controls="scene" aria-pressed="false">Overlay</button>
+      <button type="button" data-layout="graphic" aria-controls="scene" aria-pressed="false">Full graphic</button>
+    </div>
+    <div class="frame" id="scene" data-layout="split">
+      <div class="face" aria-hidden="true"></div>
+      <div class="frame-copy"><strong>Which take stays?</strong><small>Try 1 → Remove</small><small>Try 2 → Keep</small></div>
+    </div>
+    <figcaption id="scene-note" aria-live="polite">Split screen keeps the speaker visible alongside the comparison.</figcaption>
+  </figure>
+</section>
+
+<section id="animate" class="step" aria-labelledby="animate-heading">
+  <div>
+    <div class="head"><span class="stage">Step 4</span><a href="https://www.youtube.com/watch?v=tHhlKXpJEHE&amp;t=558s">09:18 ↗</a></div>
+    <h2 id="animate-heading">Animate, preview, then render</h2>
+    <p>Claude builds the approved motion graphics as HTML compositions and layers them over the cut footage with captions. Scrub through the result in HyperFrames Studio and make changes in preview. Ben’s workflow renders at 1080p after review.</p>
+    <p class="verify"><strong>Review cue.</strong> Check that captions match the kept take, graphics appear when the relevant words are spoken, and overlay text has room to breathe.</p>
+  </div>
+  <figure class="card">
+    <div class="caption-top"><span class="label">Edited timeline</span><span class="micro">Illustrative layers</span></div>
+    <div class="lane"><span>Graphics</span><div class="blocks"><span class="amber" style="grid-column:3/7">Take comparison</span></div></div>
+    <div class="lane"><span>Captions</span><div class="blocks"><span class="teal" style="grid-column:1/4">Use the final take</span><span class="teal" style="grid-column:6/9">Check the join</span></div></div>
+    <div class="lane"><span>Footage</span><div class="blocks"><span class="green" style="grid-column:1/6">Final take</span><span class="green" style="grid-column:6/9">Next line</span></div></div>
+    <div class="lane"><span>Audio</span><div class="blocks"><span style="grid-column:1/9">Edited speech</span></div></div>
+    <figcaption>All four layers share the edited timeline. Recheck captions and overlays when you change a cut.</figcaption>
+  </figure>
+</section>
+
+<section id="upgrade" class="step" aria-labelledby="upgrade-heading">
+  <div>
+    <div class="head"><span class="stage">Step 5</span><a href="https://www.youtube.com/watch?v=tHhlKXpJEHE&amp;t=669s">11:09 ↗</a></div>
+    <h2 id="upgrade-heading">Upgrade individual shots with Higgsfield</h2>
+    <p>Ben uses the Higgsfield connector to relight a shot, change a background, try another camera angle, or generate B-roll. B-roll is supporting footage that illustrates the narration while the main audio continues.</p>
+    <p class="verify"><strong>Review cue.</strong> Get a cost estimate before generating clips. When changing a shot of someone speaking, compare lip sync against the original audio.</p>
+  </div>
+  <figure class="card">
+    <div class="caption-top"><span class="label">Shot review</span><span class="micro">Example checks</span></div>
+    <div class="checks">
+      <div class="check"><strong>Relight</strong><span>Does the face stay natural?</span></div>
+      <div class="check"><strong>Background</strong><span>Do hair and edges hold up?</span></div>
+      <div class="check"><strong>New angle</strong><span>Does the voice still match the mouth?</span></div>
+      <div class="check"><strong>B-roll</strong><span>Does it clarify the spoken point?</span></div>
+    </div>
+    <figcaption>Try the change on a short shot and compare it with the original in context.</figcaption>
+  </figure>
+</section>
+
+<section id="skill" class="step" aria-labelledby="skill-heading">
+  <div>
+    <div class="head"><span class="stage">Step 6</span><a href="https://www.youtube.com/watch?v=tHhlKXpJEHE&amp;t=858s">14:18 ↗</a></div>
+    <h2 id="skill-heading">Save the process as a Claude skill</h2>
+    <p>A Claude skill is a reusable set of instructions that Claude can load for a task. Capture the workflow so the next project can start with a fresh batch of footage and a new script. Ben links his own skill and prompts in the <a href="https://c.benai.co/ifamv-free">video editing toolkit</a>.</p>
+    <p class="verify"><strong>Review cue.</strong> Preserve the storyboard approval and final playback review when you write the skill. Test it on a second clip to find any assumptions specific to the first project.</p>
+  </div>
+  <figure class="card">
+    <div class="caption-top"><span class="label">Reusable skill outline</span><span class="micro">Example</span></div>
+    <div class="skill-flow">
+      <div><strong>Inputs</strong><span>Footage · script · output format · visual references</span></div>
+      <div><strong>Rough cut</strong><span>Transcribe · choose takes · preview edits</span></div>
+      <div><strong>Approval</strong><span>Review the storyboard and lock layouts</span></div>
+      <div><strong>Output</strong><span>Review composition · render MP4</span></div>
+    </div>
+    <figcaption>Keep the instructions that apply to every project and supply fresh media and script each time.</figcaption>
+  </figure>
+</section>
+
+<section class="wrap" aria-labelledby="practice-heading">
+  <h2 id="practice-heading">What’s Next</h2>
+  <p>Try a 45-second screen-recorded demo with one intentional restart. Produce the rough cut and one graphic. Review the join at normal speed, then watch on your phone to see if the graphic is readable before it disappears.</p>
+  <p class="micro">For a local setup on Windows, use Node.js 22 or newer and FFmpeg. In your project folder, run <code>npx skills add heygen-com/hyperframes</code> if the HyperFrames plugin isn’t already installed. Open Claude Code in that folder and paste the prompt below.</p>
+  <div class="prompt">
+    <div class="caption-top"><span class="prompt-label">Practice prompt for Claude Code</span><div class="prompt-controls"><span id="copy-status" class="micro" role="status"></span><button class="copy" type="button" id="copy">Copy</button></div></div>
+    <pre id="practice-prompt">Use [footage folder] and [script]. Use local Whisper large-v3-turbo with word-level timestamps to propose a rough cut. Keep the last complete take of a repeated line. List the original start and end times of the stretches you want to keep. Open the rough cut in HyperFrames Studio.
+
+After I review the cut, storyboard one graphic with three layouts. I’ll pick one. Animate it on the edited timeline, add captions, and open a preview. Wait for my review before rendering the 1080p MP4.</pre>
+  </div>
+</section>
+
+<footer class="sources" aria-labelledby="sources-heading">
+  <h3 id="sources-heading">Sources and setup</h3>
+  <ul>
+    <li><a href="https://www.youtube.com/watch?v=tHhlKXpJEHE">Ben AI · I Fully Automated My Video Editing With Claude (Full Guide)</a> — original demonstration and chapter starts.</li>
+    <li><a href="https://aihow.tv/en/use-cases/automate-video-editing-and-motion-graphics-with-claude-in-six-steps/">AIHow · Caption-derived breakdown</a> — workflow details and paraphrased steps.</li>
+    <li><a href="https://github.com/openai/whisper">OpenAI Whisper</a> and <a href="https://github.com/heygen-com/hyperframes/blob/main/docs/quickstart.mdx">HyperFrames quickstart</a> — setup references. Use <code>npx hyperframes preview</code> from the composition folder to reopen the local preview.</li>
+  </ul>
+</footer>
+</main>
+<script>
+const timelineButtons = document.querySelectorAll('[data-timeline]');
+for (const button of timelineButtons) {
+  button.addEventListener('click', () => {
+    for (const option of timelineButtons) {
+      const active = option === button;
+      option.setAttribute('aria-pressed', String(active));
+      document.getElementById(option.dataset.timeline).hidden = !active;
+    }
+  });
+}
+
+const storyboardNotes = {
+  split: 'Split screen keeps the speaker visible alongside the comparison.',
+  overlay: 'An overlay puts the comparison beneath the speaker within one frame.',
+  graphic: 'A full-frame graphic gives the comparison the entire canvas.'
+};
+const layoutButtons = document.querySelectorAll('button[data-layout]');
+const scene = document.getElementById('scene');
+const sceneNote = document.getElementById('scene-note');
+for (const button of layoutButtons) {
+  button.addEventListener('click', () => {
+    const layout = button.dataset.layout;
+    scene.dataset.layout = layout;
+    sceneNote.textContent = storyboardNotes[layout];
+    for (const option of layoutButtons) {
+      option.setAttribute('aria-pressed', String(option === button));
+    }
+  });
+}
+
+const copyButton = document.getElementById('copy');
+copyButton.addEventListener('click', async () => {
+  const prompt = document.getElementById('practice-prompt');
+  const status = document.getElementById('copy-status');
+  try {
+    await navigator.clipboard.writeText(prompt.textContent);
+    status.textContent = 'Copied';
+  } catch {
+    const range = document.createRange();
+    range.selectNodeContents(prompt);
+    const selection = window.getSelection();
+    selection.removeAllRanges();
+    selection.addRange(range);
+    status.textContent = 'Text selected. Press Ctrl+C or ⌘C.';
+  }
+});
+</script>
+</body>
+</html>
