@@ -14,6 +14,12 @@ https://az9713.github.io/ai-deep-dives/
 
 ## Pages
 
+### 2026-11-30
+
+| Page | Source |
+| --- | --- |
+| [Idea basins and fork-and-flush](https://az9713.github.io/ai-deep-dives/2026-11/2026-11-30/idea-basins-fork-and-flush-hugging-face.html) | Microsoft Research · Hugging Face |
+
 ### 2026-11-29
 
 | Page | Source |
