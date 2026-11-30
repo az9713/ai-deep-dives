@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<title>Claude Code workflows | When to delegate</title>
+<style>
+:root {
+  color-scheme: dark;
+  --bg: #111412;
+  --surface: #191e1a;
+  --ink: #eff1e8;
+  --subtle: #bdc7b8;
+  --line: #3b473d;
+  --accent: #c4ef9b;
+  --warm: #f4d3a5;
+}
+* { box-sizing: border-box; }
+html { scroll-padding-top: 1rem; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 1.045rem/1.66 system-ui, sans-serif; }
+main { max-width: 69rem; margin: auto; padding: clamp(1.2rem,5vw,4.5rem); }
+a { color: var(--accent); text-underline-offset: .22em; }
+a:focus-visible, summary:focus-visible { outline: 2px solid var(--warm); outline-offset: 4px; }
+p, ul, ol { margin: .55rem 0 1rem; }
+p { max-width: 77ch; }
+header { border-top: 4px solid var(--accent); padding-top: 1.15rem; }
+h1,h2,h3 { line-height: 1.14; text-wrap: balance; }
+h1 { font: 500 clamp(2.65rem,7vw,5rem)/.99 Georgia,serif; margin: .35em 0 .32em; letter-spacing: -.049em; max-width: 16ch; }
+h2 { font: 500 clamp(1.85rem,4.4vw,2.7rem)/1.12 Georgia,serif; margin: 0 0 .55em; letter-spacing: -.026em; }
+h3 { font-size: 1.15rem; margin: 0 0 .45rem; }
+section { border-top: 1px solid var(--line); margin-top: 2.8rem; padding-top: 1.55rem; }
+.lede { color: var(--subtle); font-size: clamp(1.12rem,2.4vw,1.3rem); max-width: 63ch; }
+.kicker, .ref, caption, figcaption { color: var(--subtle); font-size: .87rem; }
+.kicker { letter-spacing: .14em; text-transform: uppercase; font-weight: 700; }
+nav { display: flex; flex-wrap: wrap; gap: .45rem 1.1rem; padding: .9rem 0 0; }
+nav a { font-size: .9rem; }
+figure { margin: 1.25rem 0; }
+.flow { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 1.25rem; margin-bottom: .6rem; }
+.flow li { position: relative; background: var(--surface); padding: .85rem; border: 1px solid var(--line); border-radius: .45rem; }
+.flow li:not(:last-child)::after { content: "→"; position: absolute; top: 50%; right: -1.15rem; color: var(--accent); transform: translateY(-50%); }
+.flow strong, .flow span { display: block; }
+.flow span { font-size: .88rem; color: var(--subtle); }
+.callout { background: var(--surface); border-left: 3px solid var(--warm); padding: .9rem 1.05rem; margin: 1.2rem 0; }
+.callout p:last-child { margin-bottom: 0; }
+.table-scroll { overflow-x: auto; margin: 1rem 0; }
+table { width: 100%; border-collapse: collapse; font-size: .96rem; }
+caption { text-align: left; padding-bottom: .5rem; }
+th,td { vertical-align: top; text-align: left; padding: .75rem; border-bottom: 1px solid var(--line); }
+thead th { background: var(--surface); color: var(--accent); }
+tbody th { width: 24%; }
+.tips { margin: 1.1rem 0 0; padding-left: 1.65rem; }
+.tips > li { margin: 0 0 1.15rem; padding: 0 0 1rem .2rem; border-bottom: 1px solid var(--line); }
+.tips > li::marker { color: var(--accent); font-variant-numeric: tabular-nums; font-weight: 700; }
+.ref { margin: .3rem 0 0; }
+code { font: .91em ui-monospace, Consolas, monospace; overflow-wrap: anywhere; color: var(--warm); }
+pre { background: var(--surface); border: 1px solid var(--line); padding: .9rem 1rem; overflow-x: auto; border-radius: .45rem; }
+pre code { overflow-wrap: normal; }
+.sources li { margin-bottom: .65rem; }
+@media (max-width: 680px) {
+  .flow { grid-template-columns: 1fr; }
+  .flow li:not(:last-child)::after { content: "↓"; top: auto; bottom: -1.4rem; left: 1rem; right: auto; transform: none; }
+  th,td { padding: .6rem .43rem; }
+}
+@media print {
+  :root { color-scheme: light; --bg: white; --surface: #f3f4ef; --ink: #141814; --subtle: #414942; --line: #bac2b9; --accent: #23481e; --warm: #663704; }
+  main { padding: 0; }
+  a { text-decoration: underline; }
+  h2,h3 { break-after: avoid; }
+  pre, tr, figure { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div class="kicker">Claude Code workflow report</div>
+  <h1>When should Claude Code delegate?</h1>
+  <p class="lede">Keep planning, implementation, and dependent checks in one session when they draw on the same evidence. Use subagents for independent work, a fresh review, or a task that needs a narrower set of instructions and tools. Evaluate any change against the outcomes you care about.</p>
+  <p class="ref">Grounded in the supplied AI Labs transcript and Diane Sarkis’s Anthropic article. Claude Code documentation verifies CLI behavior where it matters. <a href="https://www.youtube.com/watch?v=c23zV72oegc">Original video</a> · <a href="https://claude.com/resources/articles/building-agents-when-to-fold-subagents-into-your-main-agent-loop">Anthropic article</a></p>
+  <nav aria-label="Report sections">
+    <a href="#loop">Main loop</a>
+    <a href="#decision">Delegation choices</a>
+    <a href="#video">Ten video tips</a>
+    <a href="#example">Repository example</a>
+    <a href="#evaluation">Migration and evals</a>
+    <a href="#sources">Sources</a>
+  </nav>
+</header>
+
+<section id="loop">
+  <h2>The main session plans and executes</h2>
+  <p>The video starts with a planner → builder → tester chain. A fresh worker may have to reread files or reload project guidance. When downstream workers need that detail, a short handoff can lose the assumptions, exceptions, and intermediate results that motivated the previous decision. Sequential model calls add delay, and overlapping agent descriptions make routing harder. <a href="https://www.youtube.com/watch?v=c23zV72oegc&amp;t=106s">Video 1:46–3:36</a></p>
+  <figure aria-label="The main agent plans, calls tools, reads their results, then updates its plan or answers">
+    <ol class="flow">
+      <li><strong>Plan</strong><span>Turn the goal into an initial plan in the main session.</span></li>
+      <li><strong>Call tools</strong><span>Run independent tool calls in parallel when the harness supports it.</span></li>
+      <li><strong>Read results</strong><span>Keep evidence in the same session that made the plan.</span></li>
+      <li><strong>Decide</strong><span>Revise the plan, ask the user, run another batch, or answer.</span></li>
+    </ol>
+    <figcaption>The loop repeats until the model answers or reaches a limit set by the harness, the runtime that executes tools and enforces budgets and write controls. An optional verifier can check the result. <a href="https://www.youtube.com/watch?v=c23zV72oegc&amp;t=288s">Video 4:48–5:29</a> · <a href="https://claude.com/resources/articles/building-agents-when-to-fold-subagents-into-your-main-agent-loop">Anthropic’s loop design</a></figcaption>
+  </figure>
+  <p><strong>Progressive disclosure</strong> means giving the model enough information to discover a skill or tool and loading the full instructions or tool definition when it needs them. Put always-relevant repository facts in <code>CLAUDE.md</code>, reusable procedures in skills, and live lookups or actions in tools such as Model Context Protocol (MCP) tools. Put hard preconditions and validation in the tool or runtime that can enforce them. <a href="https://www.youtube.com/watch?v=c23zV72oegc&amp;t=532s">Video 8:52–9:30</a> · <a href="https://claude.com/resources/articles/building-agents-when-to-fold-subagents-into-your-main-agent-loop">Anthropic’s article</a></p>
+  <div class="callout"><strong>What the performance evidence shows</strong>
+    <p>Anthropic reports that a single loop with skills frequently improved quality in its enterprise comparisons, often with lower cost and latency. One customer measured roughly a 2× runtime improvement. These are deployment observations. The video applies the reasoning to Claude Code, where the savings depend on the task, context reuse, and the existing workflow. <a href="https://www.youtube.com/watch?v=c23zV72oegc&amp;t=200s">Video 3:20–3:36</a> · <a href="https://claude.com/resources/articles/building-agents-when-to-fold-subagents-into-your-main-agent-loop">Anthropic’s article</a></p>
+  </div>
+</section>
+
+<section id="decision">
+  <h2>Choose by what the worker needs to know</h2>
+  <div class="table-scroll">
+    <table>
+      <caption>Which execution mode fits the task?</caption>
+      <thead><tr><th scope="col">Situation</th><th scope="col">Execution mode</th><th scope="col">Why it fits</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Shared evidence and decisions</th><td>Main session, with a skill when needed</td><td>The same agent can revise its plan as the evidence changes. Merge existing specialists that repeatedly read the same data or consume each other’s intermediate work.</td></tr>
+        <tr><th scope="row">Measured context degradation</th><td>Fresh subagent with a compact brief</td><td>Offload bulky intermediate work whose useful outputs are a short result or a concrete artifact. AI Labs uses writing tests ahead of implementation as an example.</td></tr>
+        <tr><th scope="row">Independent concurrent work</th><td>Fresh subagents scoped by component or research question</td><td>Each worker has enough local context and can return its result without tracking sibling work. Independent pages with clear interfaces are the video’s example.</td></tr>
+        <tr><th scope="row">Tool selection or instruction conflicts</th><td>Fresh specialist with a narrow tool set and coherent instructions</td><td>Isolation helps if the main loop repeatedly selects the wrong tools or faces incompatible procedures. Give the specialist a distinct brief so the parent can route reliably.</td></tr>
+        <tr><th scope="row">Independent verification</th><td>Fresh reviewer with the artifact and acceptance criteria</td><td>The reviewer can check what was built without inheriting the builder’s reasoning. The main session checks each finding against the artifact or a test.</td></tr>
+        <tr><th scope="row">An independent branch of the reasoning needs shared history</th><td>Conversation fork</td><td>The fork starts with the parent’s conversation and can reuse its prompt cache. It returns a result to the parent. A separate Git worktree handles file-edit isolation when needed.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="ref"><a href="https://www.youtube.com/watch?v=c23zV72oegc&amp;t=330s">Video 5:30–8:52</a> · <a href="https://www.youtube.com/watch?v=c23zV72oegc&amp;t=610s">Video 10:10–10:29</a> · <a href="https://code.claude.com/docs/en/sub-agents#fork-the-current-conversation">Claude Code fork behavior</a></p>
+</section>
+
+<section id="video">
+  <h2>The video’s ten tips</h2>
+  <ol class="tips">
+    <li><h3>Let the main session plan and build</h3><p>Give Claude the goal and what completion looks like. Keep dependent steps together so the agent doing the work can revise the plan when an assumption fails.</p><p class="ref"><a href="https://www.youtube.com/watch?v=c23zV72oegc&amp;t=282s">Watch 4:42</a></p></li>
+    <li><h3>Require a reason to split out work</h3><p>The three triggers are observable degradation from growing context, genuinely parallel tasks with disposable work context, and repeated tool-choice or instruction conflicts. A role name like “styling agent” gives no evidence that a split will help.</p><p class="ref"><a href="https://www.youtube.com/watch?v=c23zV72oegc&amp;t=330s">Watch 5:30</a></p></li>
+    <li><h3>Split by context and ownership</h3><p>Assign each worker an independent component, research path, or black-box check. A styling agent and an implementation agent working over the same files can overwrite edits or spend turns relaying decisions.</p><p class="ref"><a href="https://www.youtube.com/watch?v=c23zV72oegc&amp;t=429s">Watch 7:09</a></p></li>
+    <li><h3>Merge tightly coupled agents and preserve a fresh reviewer</h3><p>Start with frequently used pairs that work on the same data, routinely run together, or pass substantial intermediate state. AI Labs retains a separate reviewer even when it always follows the builder, because independent judgment is the purpose of that boundary.</p><p class="ref"><a href="https://www.youtube.com/watch?v=c23zV72oegc&amp;t=482s">Watch 8:02</a></p></li>
+    <li><h3>Write repeatable know-how once and scope the worker</h3><p>Put a project’s review procedure in a skill the main session can load when useful. Preload it for a dedicated reviewer through <code>skills:</code>. To constrain further skill invocation, leave the <code>Skill</code> tool out of the reviewer’s explicit <code>tools:</code> list. A simpler job can use a cheaper model if evals hold up. Explore and Plan already skip startup project guidance. <code>omitClaudeMd: true</code> is available to custom subagents from v2.1.271, with managed and path-scoped rules still potentially applying.</p><p>Use a conversation fork for an alternative approach that needs the parent’s accumulated context. In the documented agent view, <code>/subtask</code> creates that kind of fork. A skill with <code>context: fork</code> runs in a fresh worker using the skill as its prompt.</p><p class="ref"><a href="https://www.youtube.com/watch?v=c23zV72oegc&amp;t=532s">Watch 8:52</a> · <a href="https://code.claude.com/docs/en/sub-agents">Subagent documentation</a> · <a href="https://code.claude.com/docs/en/skills#run-skills-in-a-subagent">Skill isolation documentation</a></p></li>
+    <li><h3>Check worker claims and audit <code>CLAUDE.md</code></h3><p>Have the main session confirm a reviewer’s file references and reproduce relevant failures before acting. Retain project-specific constraints and remove redundant guidance, stale workarounds, and conflicting rules. Use <code>/doctor</code> for a setup check and <code>/doctor prompt-audit</code> for an instruction audit. The latter is documented from v2.1.283.</p><p class="ref"><a href="https://www.youtube.com/watch?v=c23zV72oegc&amp;t=629s">Watch 10:29</a> · <a href="https://code.claude.com/docs/en/commands">Command reference</a></p></li>
+    <li><h3>Enforce irreversible-action boundaries</h3><p>Use <code>CLAUDE.md</code> for guidance, a permission <code>ask</code> rule for required human approval, and a <code>deny</code> rule for matching calls that must be blocked. Use a <code>PreToolUse</code> hook for a predicate that needs runtime inspection. Test the enforcement at the actual tool boundary. For example, protect sensitive files through the applicable file and shell sandbox controls because the scope of a file-tool rule depends on how the file is accessed.</p><p class="ref"><a href="https://www.youtube.com/watch?v=c23zV72oegc&amp;t=693s">Watch 11:33</a> · <a href="https://code.claude.com/docs/en/permissions">Permission coverage</a> · <a href="https://code.claude.com/docs/en/hooks#pretooluse">Hook reference</a></p></li>
+    <li><h3>Replay the same tasks before and after changes</h3><p>Start with about ten real tasks and repeat each. A video example from Anthropic’s sample support agent shows why. Folding sped up the workflow, but the main agent sometimes answered from order lookup without fetching the delivery date. The regression appeared in one of two runs. The skill-creator plugin can also compare skill-on and skill-off runs in fresh contexts.</p><p class="ref"><a href="https://www.youtube.com/watch?v=c23zV72oegc&amp;t=749s">Watch 12:29</a> · <a href="https://claude.com/resources/articles/building-agents-when-to-fold-subagents-into-your-main-agent-loop">Support example and eval guidance</a> · <a href="https://code.claude.com/docs/en/skills#run-evals-with-skill-creator">Skill eval documentation</a></p></li>
+    <li><h3>Prune overlapping and unused skills</h3><p>The short listing for exposed skills consumes context even when their full instructions stay unloaded. <code>/skill-doctor</code> reports listing cost and usage for eligible skills. Start with costly unused entries, then use skill-creator to refine duplicates and test whether the remaining descriptions trigger on the right tasks.</p><p class="ref"><a href="https://www.youtube.com/watch?v=c23zV72oegc&amp;t=784s">Watch 13:04</a> · <a href="https://code.claude.com/docs/en/skills#find-unused-skills">Skill usage documentation</a></p></li>
+    <li><h3>Migrate one specialist at a time</h3><p>Measure the current workflow, move one specialist’s procedure to a skill and its external actions to tools, then compare old and new runs task by task. Retain a specialist when the delegated version measurably improves the outcome or provides needed isolation.</p><p class="ref"><a href="https://www.youtube.com/watch?v=c23zV72oegc&amp;t=840s">Watch 14:00</a> · <a href="https://claude.com/resources/articles/building-agents-when-to-fold-subagents-into-your-main-agent-loop">Anthropic’s migration guidance</a></p></li>
+  </ol>
+</section>
+
+<section id="example">
+  <h2>Worked example for a solo repository</h2>
+  <p>Suppose a CSV importer needs to handle missing values. The main session reads the parser and its tests, decides how to distinguish an empty field from an invalid field, implements the change, and runs the test suite. A fresh reviewer gets the patch artifact, affected paths, and acceptance criteria. If the reviewer flags an empty-row regression, the main session opens the cited file and reproduces it before changing the parser. This applies the video’s builder–reviewer pattern to an illustrative coding task. <a href="https://www.youtube.com/watch?v=c23zV72oegc&amp;t=460s">Video 7:40–8:52</a> · <a href="https://www.youtube.com/watch?v=c23zV72oegc&amp;t=633s">Video 10:33–10:48</a></p>
+  <p>In <code>.claude/agents/diff-reviewer.md</code>, this example preloads an existing project skill called <code>review-checklist</code>. The parent can invoke the same skill in its own session. With a file-only tool list, hand the reviewer the patch as a readable artifact or give it the touched files directly. <a href="https://code.claude.com/docs/en/sub-agents#preload-skills-into-subagents">Claude Code configuration reference</a></p>
+  <pre><code>---
+name: diff-reviewer
+description: Review a finished change using the supplied patch and acceptance criteria.
+tools: Read, Grep, Glob
+skills:
+  - review-checklist
+---
+
+Inspect the patch and the affected files against the acceptance criteria.
+For each finding, return severity, file and line, supporting evidence,
+and a verification step the main session can run.
+Report any acceptance criteria you could not verify.</code></pre>
+  <p>If the worker instead needs the full conversation to explore an alternate importer design, use a conversation fork. If two concurrent workers must edit files, use separate Git worktrees when their edits could contend. A context window controls what each agent can see in the conversation. A worktree controls which checkout receives its edits. <a href="https://www.youtube.com/watch?v=c23zV72oegc&amp;t=610s">Video 10:10–10:29</a> · <a href="https://code.claude.com/docs/en/sub-agents#fork-the-current-conversation">Fork and worktree documentation</a></p>
+</section>
+
+<section id="evaluation">
+  <h2>Measure before folding a specialist</h2>
+  <p>For a first migration, Anthropic proposes building a small end-to-end evaluation (eval), then changing one boundary. A low-disruption intermediate step is to expose an existing specialist as a callable tool and let the main agent hold the conversation. Give the specialist a response schema and verify its claims against real data. If the role folds cleanly, move procedural knowledge into a skill, external actions into tools, and reference material into a lookup or linked skill file. A full conversational handoff is useful when the specialist truly needs to speak with the user. <a href="https://claude.com/resources/articles/building-agents-when-to-fold-subagents-into-your-main-agent-loop">Anthropic’s migration guidance</a></p>
+  <div class="table-scroll">
+    <table>
+      <caption>A practical paired comparison for a Claude Code repository</caption>
+      <thead><tr><th scope="col">Step</th><th scope="col">What to compare</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Build the task set</th><td>Use about ten historical tasks. Include common work, frequently coupled steps, and rules that must hold. For the importer, that might include valid rows, optional empty fields, malformed rows, and existing callers.</td></tr>
+        <tr><th scope="row">Replay both designs</th><td>Start from the same repository snapshot, acceptance criteria, and model settings where possible. Run each prompt more than once per design in fresh contexts. Record wall-clock time and usage where observable.</td></tr>
+        <tr><th scope="row">Verify the actual outcome</th><td>Grade diffs, test results, and required operations. Record whether the old setup routed correctly and whether the new one called the right tool or loaded the right skill.</td></tr>
+        <tr><th scope="row">Inspect individual failures</th><td>Look for tasks that went from passing to failing even when the average improves. Keep the old boundary for cases where the regression persists, or fix the underlying precondition and repeat the comparison.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="ref"><a href="https://www.youtube.com/watch?v=c23zV72oegc&amp;t=749s">Video 12:29–13:04</a> · <a href="https://www.youtube.com/watch?v=c23zV72oegc&amp;t=840s">Video 14:00–14:21</a> · <a href="https://github.com/anthropics/single-agent-loop-kit">Anthropic’s migration kit</a></p>
+</section>
+
+<section id="sources">
+  <h2>Sources</h2>
+  <ul class="sources">
+    <li><strong>AI Labs video.</strong> The supplied timestamped transcript is the basis for the ten tips and their examples. Chapter links open the corresponding points in the video. <a href="https://www.youtube.com/watch?v=c23zV72oegc">Original video</a></li>
+    <li><strong>Diane Sarkis, Anthropic, October 22, 2026.</strong> The article covers enterprise agent architecture on Claude Platform. It provides the design criteria, migration sequence, and deployment observations behind the video’s Claude Code advice. <a href="https://claude.com/resources/articles/building-agents-when-to-fold-subagents-into-your-main-agent-loop">Building agents: When to fold subagents into your main agent loop</a></li>
+    <li><strong>Claude Code documentation.</strong> Configuration, commands, and enforcement behavior. <a href="https://code.claude.com/docs/en/sub-agents">Subagents</a> · <a href="https://code.claude.com/docs/en/skills">Skills</a> · <a href="https://code.claude.com/docs/en/commands">Commands</a> · <a href="https://code.claude.com/docs/en/permissions">Permissions</a> · <a href="https://code.claude.com/docs/en/hooks">Hooks</a></li>
+  </ul>
+</section>
+
+<section id="next">
+  <h2>What’s Next</h2>
+  <p>Test two questions independently on one repository. Does folding the planner into the builder preserve implementation quality? Does a fresh reviewer find defects the builder misses? Compare the confirmed defects unique to each review condition alongside elapsed time and usage. That gives you a basis for choosing which boundary is worth keeping.</p>
+</section>
+</main>
+</body>
+</html>
