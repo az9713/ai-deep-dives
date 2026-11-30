@@ -18,6 +18,7 @@ https://az9713.github.io/ai-deep-dives/
 
 | Page | Source |
 | --- | --- |
+| [Claude Code design repos](https://az9713.github.io/ai-deep-dives/2026-11/2026-11-29/claude-design-repos-chase-ai.html) | Chase AI |
 | [Edit video with Claude Code](https://az9713.github.io/ai-deep-dives/2026-11/2026-11-29/claude-video-editing-ben-ai.html) | Ben AI |
 
 ### 2026-11-28
