@@ -18,6 +18,7 @@ https://az9713.github.io/ai-deep-dives/
 
 | Page | Source |
 | --- | --- |
+| [What 1,000 hours of Claude Code taught Eric](https://az9713.github.io/ai-deep-dives/2026-11/2026-11-30/claude-code-1000-hours-eric-tech.html) | Eric Tech |
 | [Seven Claude skills, explained](https://az9713.github.io/ai-deep-dives/2026-11/2026-11-30/seven-claude-skills-austin-marchese.html) | Austin Marchese |
 | [Idea basins and fork-and-flush](https://az9713.github.io/ai-deep-dives/2026-11/2026-11-30/idea-basins-fork-and-flush-hugging-face.html) | Microsoft Research · Hugging Face |
 
