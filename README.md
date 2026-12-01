@@ -18,6 +18,7 @@ https://az9713.github.io/ai-deep-dives/
 
 | Page | Source |
 | --- | --- |
+| [Claire Vo’s five AI video workflows](https://az9713.github.io/ai-deep-dives/2026-11/2026-11-30/five-ai-video-workflows-claire-vo.html) | Claire Vo · How I AI |
 | [RGB MoCap vs. QuickMagic and MetaHuman Animator](https://az9713.github.io/ai-deep-dives/2026-11/2026-11-30/rgb-mocap-comparison-stefan-3d-ai.html) | Stefan 3D AI |
 | [One concept car, six launch tests](https://az9713.github.io/ai-deep-dives/2026-11/2026-11-30/claude-launch-showdown-pat-simmons.html) | Pat Simmons |
 | [Run AI on your own computer with LM Studio](https://az9713.github.io/ai-deep-dives/2026-11/2026-11-30/local-ai-lm-studio-bart-explains-local-ai.html) | Bart Explains Local AI |
