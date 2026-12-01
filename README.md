@@ -18,6 +18,7 @@ https://az9713.github.io/ai-deep-dives/
 
 | Page | Source |
 | --- | --- |
+| [7 agent orchestration patterns backed by research](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-01/seven-agent-orchestration-patterns-cs-dojo.html) | YK Sugi · CS Dojo |
 | [How Base Labs trains decision models](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-01/decision-model-training-baseten.html) | Baseten |
 | [AI Samson’s 25 breakthroughs, explained](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-01/25-ai-breakthroughs-ai-samson.html) | AI Samson |
 
