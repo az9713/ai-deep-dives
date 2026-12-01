@@ -14,6 +14,12 @@ https://az9713.github.io/ai-deep-dives/
 
 ## Pages
 
+### 2026-12-01
+
+| Page | Source |
+| --- | --- |
+| [AI Samson’s 25 breakthroughs, explained](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-01/25-ai-breakthroughs-ai-samson.html) | AI Samson |
+
 ### 2026-11-30
 
 | Page | Source |
