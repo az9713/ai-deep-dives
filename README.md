@@ -18,6 +18,7 @@ https://az9713.github.io/ai-deep-dives/
 
 | Page | Source |
 | --- | --- |
+| [Run AI on your own computer with LM Studio](https://az9713.github.io/ai-deep-dives/2026-11/2026-11-30/local-ai-lm-studio-bart-explains-local-ai.html) | Bart Explains Local AI |
 | [How Anthropic uses Claude Code on hard problems](https://az9713.github.io/ai-deep-dives/2026-11/2026-11-30/anthropic-claude-code-software-factory-cole-medin.html) | Cole Medin · Anthropic |
 | [What 1,000 hours of Claude Code taught Eric](https://az9713.github.io/ai-deep-dives/2026-11/2026-11-30/claude-code-1000-hours-eric-tech.html) | Eric Tech |
 | [Seven Claude skills, explained](https://az9713.github.io/ai-deep-dives/2026-11/2026-11-30/seven-claude-skills-austin-marchese.html) | Austin Marchese |
