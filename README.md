@@ -14,6 +14,12 @@ https://az9713.github.io/ai-deep-dives/
 
 ## Pages
 
+### 2026-12-02
+
+| Page | Source |
+| --- | --- |
+| [Amazon Ergo: three practical coding tests](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-02/amazon-ergo-coding-tests-better-stack.html) | Better Stack |
+
 ### 2026-12-01
 
 | Page | Source |
