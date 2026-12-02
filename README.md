@@ -18,6 +18,7 @@ https://az9713.github.io/ai-deep-dives/
 
 | Page | Source |
 | --- | --- |
+| [How to Get Your First Break in the AI Job Market](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-01/how-to-get-your-first-break-in-the-ai-job-market.html) | Marina Mogilko · Dan Shapero |
 | [GrokBot: Four major updates](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-01/grokbot-four-updates.html) | GrokBot video |
 | [How AI Is Changing Jobs Before the Layoffs](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-01/how-ai-is-changing-jobs-nate-b-jones.html) | Nate B. Jones |
 | [7 agent orchestration patterns backed by research](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-01/seven-agent-orchestration-patterns-cs-dojo.html) | YK Sugi · CS Dojo |
