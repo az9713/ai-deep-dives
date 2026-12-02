@@ -18,6 +18,7 @@ https://az9713.github.io/ai-deep-dives/
 
 | Page | Source |
 | --- | --- |
+| [Five fixes for hitting your Claude usage limit](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-02/claude-usage-limits-nate-herk.html) | Nate Herk |
 | [16 real things people are doing with Claude](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-02/claude-16-real-use-cases-brock-mesarich.html) | Brock Mesarich |
 | [Your Claude setup has a security problem, and how to fix it](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-02/claude-security-problem-austin-marchese.html) | Austin Marchese |
 | [Become a top 1% Claude user in 10 minutes](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-02/claude-top-one-percent-chase-ai.html) | Chase AI |
