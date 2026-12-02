@@ -18,6 +18,7 @@ https://az9713.github.io/ai-deep-dives/
 
 | Page | Source |
 | --- | --- |
+| [GrokBot: Four major updates](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-01/grokbot-four-updates.html) | GrokBot video |
 | [How AI Is Changing Jobs Before the Layoffs](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-01/how-ai-is-changing-jobs-nate-b-jones.html) | Nate B. Jones |
 | [7 agent orchestration patterns backed by research](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-01/seven-agent-orchestration-patterns-cs-dojo.html) | YK Sugi · CS Dojo |
 | [How Base Labs trains decision models](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-01/decision-model-training-baseten.html) | Baseten |
