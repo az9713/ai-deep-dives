@@ -18,6 +18,7 @@ https://az9713.github.io/ai-deep-dives/
 
 | Page | Source |
 | --- | --- |
+| [Amazon Ergo vs. Kimi K3.1 Pro: three practical tests](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-02/amazon-ergo-vs-kimi-k3-1-pro-chase-ai.html) | Chase AI |
 | [Amazon Ergo: three practical coding tests](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-02/amazon-ergo-coding-tests-better-stack.html) | Better Stack |
 
 ### 2026-12-01
