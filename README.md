@@ -18,6 +18,7 @@ https://az9713.github.io/ai-deep-dives/
 
 | Page | Source |
 | --- | --- |
+| [ChatGPTforce and the end of logging in: Salesforce's Patrick Stokes](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-02/salesforce-chatgptforce-patrick-stokes-nate-b-jones.html) | Nate B Jones |
 | [Nemotron Labs Image: an LLM that draws token by token](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-02/nemotron-labs-image-sam-witteveen.html) | Sam Witteveen |
 | [Designing against zombie UI: Stripe's five steps in Claude Code](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-02/stripe-design-with-claude-code-ai-labs.html) | AI LABS |
 | [Five fixes for hitting your Claude usage limit](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-02/claude-usage-limits-nate-herk.html) | Nate Herk |
