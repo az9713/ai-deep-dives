@@ -18,6 +18,7 @@ https://az9713.github.io/ai-deep-dives/
 
 | Page | Source |
 | --- | --- |
+| [How the top 1% will use AI in 2027: Riley Brown's nine use cases](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-02/top-1-percent-ai-2027-riley-brown.html) | Riley Brown |
 | [ChatGPTforce and the end of logging in: Salesforce's Patrick Stokes](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-02/salesforce-chatgptforce-patrick-stokes-nate-b-jones.html) | Nate B Jones |
 | [Nemotron Labs Image: an LLM that draws token by token](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-02/nemotron-labs-image-sam-witteveen.html) | Sam Witteveen |
 | [Designing against zombie UI: Stripe's five steps in Claude Code](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-02/stripe-design-with-claude-code-ai-labs.html) | AI LABS |
