@@ -14,6 +14,12 @@ https://az9713.github.io/ai-deep-dives/
 
 ## Pages
 
+### 2026-12-03
+
+| Page | Source |
+| --- | --- |
+| [The post-AI cryptography warning: Nate Herk on the post-quantum push](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-03/post-quantum-crypto-nate-herk.html) | Nate Herk |
+
 ### 2026-12-02
 
 | Page | Source |
