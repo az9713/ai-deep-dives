@@ -18,6 +18,7 @@ https://az9713.github.io/ai-deep-dives/
 
 | Page | Source |
 | --- | --- |
+| [No longer a drill: the NSA advisory and the case that 256-bit elliptic curves are broken](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-03/nsa-pqc-advisory-ecc-better-stack.html) | Better Stack |
 | [The post-AI cryptography warning: Nate Herk on the post-quantum push](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-03/post-quantum-crypto-nate-herk.html) | Nate Herk |
 
 ### 2026-12-02
