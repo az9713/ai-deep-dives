@@ -18,6 +18,7 @@ https://az9713.github.io/ai-deep-dives/
 
 | Page | Source |
 | --- | --- |
+| [System design in 11 lessons: the big ideas of Designing Data-Intensive Applications](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-03/system-design-11-lessons-eric-tech.html) | Eric Tech |
 | [Software engineer to forward deployed engineer in 6 months](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-03/swe-to-fde-6-months-eric-programming.html) | Eric Programming |
 | [No longer a drill: the NSA advisory and the case that 256-bit elliptic curves are broken](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-03/nsa-pqc-advisory-ecc-better-stack.html) | Better Stack |
 | [The post-AI cryptography warning: Nate Herk on the post-quantum push](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-03/post-quantum-crypto-nate-herk.html) | Nate Herk |
