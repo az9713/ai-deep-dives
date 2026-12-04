@@ -18,6 +18,7 @@ https://az9713.github.io/ai-deep-dives/
 
 | Page | Source |
 | --- | --- |
+| [Grok Bot's four updates this week: iPhone widget, event-triggered routines, a promised model picker, more usage per plan](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-03/grokbot-4-updates-brock-mesarich.html) | Brock Mesarich |
 | [First look: Gemini 4 Neon in Antigravity, tested against Claude on four real tasks](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-03/gemini-4-neon-antigravity-first-look-tonbi.html) | Tonbi's AI Garage |
 | [Video editing is coding: Dive Radio with Riley Brown on AI video and motion editing](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-03/dive-radio-ai-video-motion-editing-riley-brown.html) | Dive Radio |
 | [System design in 11 lessons: the big ideas of Designing Data-Intensive Applications](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-03/system-design-11-lessons-eric-tech.html) | Eric Tech |
