@@ -18,6 +18,7 @@ https://az9713.github.io/ai-deep-dives/
 
 | Page | Source |
 | --- | --- |
+| [A 125B model on a 16 GB Mac mini: Strata's SSD streaming tested against LM Studio](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-04/strata-125b-16gb-mac-mini-bart-explains.html) | Bart Explains Local AI |
 | [39 Claude Code tricks in four levels: fix the setup, talk to it better, manage it like an employee, scale it like Anthropic](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-04/claude-code-39-tricks-nate-herk.html) | Nate Herk |
 | [Claude vs ChatGPT in five challenges, and the agent that reached the physical world](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-04/claude-vs-chatgpt-five-challenges-tristen-obrien.html) | Tristen O'Brien |
 | [Valve: The company behind Steam, Half-Life and Portal](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-04/valve-portal-2-source-code.html) | Better Stack |
