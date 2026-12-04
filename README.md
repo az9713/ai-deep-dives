@@ -18,6 +18,7 @@ https://az9713.github.io/ai-deep-dives/
 
 | Page | Source |
 | --- | --- |
+| [Anthropic's new rules for using Claude: five habits to drop, and what replaces them](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-04/anthropic-prompting-rules-2027-austin-marchese.html) | Austin Marchese |
 | [Amazon Ergo 1.0 vs Claude Opus 5.5 vs Kimi K3.1 Pro: eight 3D, physics and game tests](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-04/amazon-ergo-1-vs-opus-kimi-3d-stefan-3d-ai.html) | Stefan 3D AI |
 | [A 125B model on a 16 GB Mac mini: Strata's SSD streaming tested against LM Studio](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-04/strata-125b-16gb-mac-mini-bart-explains.html) | Bart Explains Local AI |
 | [39 Claude Code tricks in four levels: fix the setup, talk to it better, manage it like an employee, scale it like Anthropic](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-04/claude-code-39-tricks-nate-herk.html) | Nate Herk |
