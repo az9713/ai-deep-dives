@@ -18,6 +18,7 @@ https://az9713.github.io/ai-deep-dives/
 
 | Page | Source |
 | --- | --- |
+| [GDPx: SemiAnalysis's 206-task benchmark where the best model scores 12%](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-04/gdpx-semianalysis-dylan-patel-lmsys.html) | LMSYS Org (Dylan Patel) |
 | [Every agent has a latency budget: three patterns for spending fast inference on SambaCloud](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-04/sambanova-latency-budget-sam-witteveen.html) | Sam Witteveen |
 
 ### 2026-12-03
