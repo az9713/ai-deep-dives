@@ -18,6 +18,7 @@ https://az9713.github.io/ai-deep-dives/
 
 | Page | Source |
 | --- | --- |
+| [Claude OS: a voice-driven agentic command center built from skills, an Obsidian vault and a HUD](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-03/claude-os-three-layers-chase-ai.html) | Chase AI |
 | [The new ChatGPT iPhone app: Dots as orchestrator, Codex as the hands](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-03/chatgpt-app-redesign-dots-codex-riley-brown.html) | Riley Brown |
 | [Grok Bot's four updates this week: iPhone widget, event-triggered routines, a promised model picker, more usage per plan](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-03/grokbot-4-updates-brock-mesarich.html) | Brock Mesarich |
 | [First look: Gemini 4 Neon in Antigravity, tested against Claude on four real tasks](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-03/gemini-4-neon-antigravity-first-look-tonbi.html) | Tonbi's AI Garage |
