@@ -18,6 +18,7 @@ https://az9713.github.io/ai-deep-dives/
 
 | Page | Source |
 | --- | --- |
+| [Claude vs ChatGPT in five challenges, and the agent that reached the physical world](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-04/claude-vs-chatgpt-five-challenges-tristen-obrien.html) | Tristen O'Brien |
 | [Valve: The company behind Steam, Half-Life and Portal](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-04/valve-portal-2-source-code.html) | Better Stack |
 | [GDPx: SemiAnalysis's 206-task benchmark where the best model scores 12%](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-04/gdpx-semianalysis-dylan-patel-lmsys.html) | LMSYS Org (Dylan Patel) |
 | [Every agent has a latency budget: three patterns for spending fast inference on SambaCloud](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-04/sambanova-latency-budget-sam-witteveen.html) | Sam Witteveen |
