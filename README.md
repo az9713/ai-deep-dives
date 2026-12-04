@@ -18,6 +18,7 @@ https://az9713.github.io/ai-deep-dives/
 
 | Page | Source |
 | --- | --- |
+| [Sandboxes 101: give your coding agent a place to run](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-04/vercel-sandboxes-101-rini-vasan.html) | Vercel |
 | [Beyond 2x: Seven tools for scaling your ambition with AI agents](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-04/agent-ambition-seven-tools-bart-slodyczka.html) | Bart Slodyczka |
 | [Inside Artificial Analysis Intelligence Index v5: private test sets, cost per task, and robots driven by LLMs](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-04/artificial-analysis-v5-latent-space.html) | Latent Space |
 | [The only Claude Code tutorial you need: from install to a live restaurant-menu app, plus sub-agents and /goal](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-04/only-claude-code-tutorial-ai-labs.html) | AI LABS |
