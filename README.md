@@ -18,6 +18,7 @@ https://az9713.github.io/ai-deep-dives/
 
 | Page | Source |
 | --- | --- |
+| [Inside Artificial Analysis Intelligence Index v5: private test sets, cost per task, and robots driven by LLMs](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-04/artificial-analysis-v5-latent-space.html) | Latent Space |
 | [The only Claude Code tutorial you need: from install to a live restaurant-menu app, plus sub-agents and /goal](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-04/only-claude-code-tutorial-ai-labs.html) | AI LABS |
 | [Grok Bot vs ChatGPT Dots vs Claude Duet: which personal AI agent to pay for](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-04/ai-agents-grok-bot-dots-claude-duet-alex-finn.html) | Alex Finn |
 | [Anthropic's new rules for using Claude: five habits to drop, and what replaces them](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-04/anthropic-prompting-rules-2027-austin-marchese.html) | Austin Marchese |
