@@ -25,6 +25,14 @@
   <h1>AI Deep Dives</h1>
   <p class="lede">Technical AI tutorials and discussions, one HTML page per source, newest day first. The news summaries and podcasts are in <a href="https://az9713.github.io/daily-summaries/" style="color:#2dd4bf">Daily Summaries</a>.</p>
 
+  <h2>2026-12-04</h2>
+
+  <div class="card">
+    <a class="title" href="2026-12/2026-12-04/sambanova-latency-budget-sam-witteveen.html">Every agent has a latency budget: three patterns for spending fast inference on SambaCloud</a>
+    <p>Sam Witteveen's sponsored SambaNova video: the users of any agent will wait a fixed time, and inside it you can spend tokens on longer reasoning, more steps or more samples, so inference speed sets what fits. Three patterns from his "Latency Lab" app: best-of-8 against hidden tests plus a judge (24.8 s, 4/8 pass), a four-tool agent loop where latency compounds per step (9 steps, 16.5 s, 24/24 green), and a GLM-5.3 planner with parallel gpt-oss-120b workers and a merger (21.0 s, 326 lines, no framework), all behind OpenAI- and Anthropic-compatible endpoints. Timestamp-linked to the captions with 11 screenshots; fact-checked the "fastest" claim against Artificial Analysis (Cerebras leads gpt-oss-120b), the inference-first history, GLM-5.3 on SambaCloud, SN40L vs SN50 specs and NeurIPS Sydney dates, with analyst notes on sum vs max vs critical-path latency, pass@k math, input-heavy agent loops, TTFT in the waterfalls and disaggregated inference.</p>
+    <div class="meta"><span class="tag">tutorial</span>Sam Witteveen · <a href="https://www.youtube.com/watch?v=ggIiousIwMo">Video</a></div>
+  </div>
+
   <h2>2026-12-03</h2>
 
   <div class="card">
