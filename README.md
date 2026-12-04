@@ -18,6 +18,7 @@ https://az9713.github.io/ai-deep-dives/
 
 | Page | Source |
 | --- | --- |
+| [The only Claude Code tutorial you need: from install to a live restaurant-menu app, plus sub-agents and /goal](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-04/only-claude-code-tutorial-ai-labs.html) | AI LABS |
 | [Grok Bot vs ChatGPT Dots vs Claude Duet: which personal AI agent to pay for](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-04/ai-agents-grok-bot-dots-claude-duet-alex-finn.html) | Alex Finn |
 | [Anthropic's new rules for using Claude: five habits to drop, and what replaces them](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-04/anthropic-prompting-rules-2027-austin-marchese.html) | Austin Marchese |
 | [Amazon Ergo 1.0 vs Claude Opus 5.5 vs Kimi K3.1 Pro: eight 3D, physics and game tests](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-04/amazon-ergo-1-vs-opus-kimi-3d-stefan-3d-ai.html) | Stefan 3D AI |
