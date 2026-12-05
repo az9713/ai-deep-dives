@@ -14,6 +14,12 @@ https://az9713.github.io/ai-deep-dives/
 
 ## Pages
 
+### 2026-12-05
+
+| Page | Source |
+| --- | --- |
+| [Fable 5.2 vs Gemini 4 Neon: three games in three hours, and a 17x bill](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-05/fable-5-2-vs-gemini-4-neon-cost-stefan-3d-ai.html) | Stefan 3D AI |
+
 ### 2026-12-04
 
 | Page | Source |
