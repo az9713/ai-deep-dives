@@ -18,6 +18,7 @@ https://az9713.github.io/ai-deep-dives/
 
 | Page | Source |
 | --- | --- |
+| [Build the actor, then build the scene: principles of a consistent AI character pipeline](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-04/ai-animated-character-pipeline-higgsfield.html) | Higgsfield Animation |
 | [Giving an agent 10,000 tools with Code Mode](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-04/cloudflare-code-mode-10000-tools-rhys-sullivan.html) | Cloudflare |
 | [Sandboxes 101: give your coding agent a place to run](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-04/vercel-sandboxes-101-rini-vasan.html) | Vercel |
 | [Beyond 2x: Seven tools for scaling your ambition with AI agents](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-04/agent-ambition-seven-tools-bart-slodyczka.html) | Bart Slodyczka |

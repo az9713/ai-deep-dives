@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="The principles behind consistent AI animated characters: approved designs, video character cards, controlled variations, reference roles, and performance review. Explained through Higgsfield Animation examples.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>AI animated characters: principles of a production pipeline</title>
+<style>
+:root{--bg:#151b27;--surface:#202a3b;--ink:#edf1f8;--muted:#b9c4d6;--line:#43506a;--blue:#a6c8ff;--gold:#f1d39a;--teal:#9bd6ca;--serif:Constantia,Georgia,serif;--sans:Calibri,"Segoe UI",sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:24px}body{margin:0;background:var(--bg);color:var(--ink);font:19px/1.65 var(--sans)}a{color:var(--blue);text-underline-offset:4px}a:hover{color:#fff}a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:5px}.skip{position:absolute;left:20px;top:-100px;background:var(--surface);padding:10px}.skip:focus{top:10px}main{max-width:1120px;margin:auto;padding:30px 34px 80px}.top{display:flex;justify-content:space-between;gap:20px;font-size:16px;margin-bottom:65px}.top p{margin:0;color:var(--muted)}header{max-width:870px}h1{font:normal clamp(2.4rem,6vw,4.6rem)/1.08 var(--serif);letter-spacing:-.035em;margin:0 0 28px}h2{font:normal clamp(1.8rem,3.5vw,2.5rem)/1.2 var(--serif);margin:0 0 22px;max-width:820px}h3{font-size:1.14rem;margin:22px 0 8px}p{max-width:75ch;margin:0 0 19px}.intro{font-size:1.4rem;line-height:1.45;color:#d7e3f8;max-width:700px}.byline,.small{font-size:16px;color:var(--muted)}.byline{margin-top:26px}.thesis{margin:35px 0 24px;padding:20px 25px;border-left:4px solid var(--gold);background:var(--surface);max-width:850px}.thesis p{margin:0}.contents{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:16px;border-top:1px solid var(--line);padding-top:19px;margin:35px 0}.flow{margin:40px 0 48px;padding:25px;border:1px solid var(--line)}.flow figcaption{font-size:16px;color:var(--muted);margin-top:16px}.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;list-style:none;padding:0;margin:0;counter-reset:stage}.steps li{counter-increment:stage;background:var(--surface);padding:16px;min-height:115px;line-height:1.35}.steps li::before{content:counter(stage) ". ";color:var(--gold)}.steps span{display:block;font-size:16px;color:var(--muted);margin-top:8px}.chapter{display:grid;grid-template-columns:60px minmax(0,1fr);gap:20px;border-top:1px solid var(--line);padding-top:37px;margin-top:45px}.number{color:var(--gold);font:normal 2rem/1.2 var(--serif)}.body{min-width:0}.example{padding:18px 23px;background:var(--surface);margin:22px 0}.example p:last-child{margin:0}.example strong{color:var(--gold)}.principle{color:var(--teal);font-weight:600}.cite{font-size:16px}.table-wrap{overflow-x:auto;margin:22px 0}table{border-collapse:collapse;width:100%;font-size:17px;line-height:1.5;min-width:560px}th,td{text-align:left;vertical-align:top;padding:13px 14px;border-bottom:1px solid var(--line)}th{background:var(--surface);color:var(--gold);font-weight:600}td:first-child{font-weight:600;width:22%}ul,ol{padding-left:24px;max-width:76ch}li{margin:7px 0}.equation{font:normal clamp(1.1rem,2.8vw,1.55rem)/1.5 var(--serif);color:var(--gold);padding:18px 0}.compare{border:1px solid var(--line);padding:22px;margin:25px 0}.compare fieldset{border:0;padding:0;margin:0}.compare legend{font-weight:600;margin-bottom:15px}.choices{display:flex;flex-wrap:wrap;gap:10px 22px}.choices label{cursor:pointer}.choices input{accent-color:var(--blue);width:17px;height:17px}.reading{display:none;margin-top:18px;border-left:3px solid var(--teal);padding-left:16px}.reading p:last-child{margin-bottom:0}.compare:has(#still:checked) .for-still,.compare:has(#turn:checked) .for-turn,.compare:has(#ref-acting:checked) .for-acting{display:block}.note{border-left:3px solid var(--blue);padding-left:19px;margin:23px 0;color:#d2deef}details{border-top:1px solid var(--line);padding:18px 0}summary{cursor:pointer;font-weight:600;color:var(--blue)}details p{margin-top:15px}.checklist{list-style:none;padding:0}.checklist label{display:flex;gap:13px;align-items:flex-start;padding:7px 0;cursor:pointer}.checklist input{margin-top:8px;accent-color:var(--teal);width:18px;height:18px;flex-shrink:0}.source-list{font-size:17px}.source-list li{margin-bottom:15px}footer{border-top:1px solid var(--line);margin-top:45px;padding-top:25px;color:var(--muted);font-size:16px}.download{white-space:nowrap}.pill{color:var(--teal)}
+@media(max-width:700px){body{font-size:18px}main{padding:24px 20px 55px}.top{margin-bottom:43px;flex-direction:column;gap:5px}.chapter{grid-template-columns:1fr;gap:10px}.number{font-size:1.5rem}.steps{grid-template-columns:1fr}.steps li{min-height:0}.flow{padding:16px}.example{padding:16px}.intro{font-size:1.2rem}.contents{gap:9px 16px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{body{background:#fff;color:#111;font-size:11pt}main{max-width:none;padding:0}.top,.contents,.download,.compare,.checklist{display:none}h1{font-size:32pt}h2{font-size:21pt}.intro{color:#222}.byline,.small,footer,.flow figcaption{color:#444}.example,.thesis,th,.steps li{background:#f0f2f5;color:#111}.example strong,.principle,.number,th,.equation,a{color:#183d69}.chapter{break-inside:auto;grid-template-columns:35px 1fr;gap:12px}.flow,.example,tr{break-inside:avoid}.steps span{color:#333}.note{color:#222}details{display:block}details>*{display:block}}
+</style>
+</head>
+<body>
+<a class="skip" href="#principles">Skip to the principles</a>
+<main>
+<div class="top"><p>AI Deep Dives / Animation practice</p><a class="download" href="ai-animated-character-pipeline-higgsfield.html" download>Download this HTML</a></div>
+<header>
+<h1>Build the actor.<br>Then build the scene.</h1>
+<p class="intro">The principles behind a production pipeline for consistent AI animated characters, explained through Higgsfield Animation’s swimmer, hospital, and creature examples.</p>
+<p class="byline">Prepared December 4, 2026 · Based on the supplied article, video transcript, and selected saved images.</p>
+</header>
+<div class="thesis"><p><strong>The central idea:</strong> approve a reusable audiovisual character before generating scenes. Each scene inherits a chosen appearance, movement vocabulary, performance style, and voice.</p></div>
+<p class="small">The requested framing, “The Only Industry-Level Pipeline for AI Animated Characters,” is stronger than the evidence. The sources demonstrate a useful workflow; they do not establish exclusivity, universal superiority, or guaranteed continuity.</p>
+<nav class="contents" aria-label="Page sections"><a href="#pipeline">Pipeline</a><a href="#principles">Seven principles</a><a href="#test">Try the method</a><a href="#evidence">Evidence and limits</a><a href="#sources">Sources</a></nav>
+<figure class="flow" id="pipeline">
+<ol class="steps">
+<li>Define the brief<span>Story role, anatomy, silhouette, costume, and surface style.</span></li>
+<li>Choose a design<span>Compare sheets against explicit criteria; refine the selected asset.</span></li>
+<li>Build a video card<span>Turnaround, expression, characteristic action, and voice.</span></li>
+<li>Approve the card<span>Inspect identity through time before reusing it.</span></li>
+<li>Assemble the scene<span>Assign character, pose, prop, world, and camera responsibilities.</span></li>
+<li>Test and revise<span>Fix the reference when identity fails; revise the scene when staging fails.</span></li>
+</ol>
+<figcaption>A synthesis of the demonstrated workflow. Review creates a feedback loop: an upstream reference defect should be corrected before further scenes inherit it.</figcaption>
+</figure>
+
+<section class="chapter" id="principles"><div class="number" aria-hidden="true">1</div><div class="body">
+<h2>Resolve identity before telling the story.</h2>
+<p>A description specifies a family of plausible characters. A visual reference commits the production to one member of that family.</p>
+<div class="example"><p><strong>The breakfast experiment.</strong> A woman with a copper-red bob, freckles, and a smiley-face T-shirt makes breakfast. The next scene repeats her description but moves her into a bedroom. The creators identify changes in her face, eye shape, and T-shirt.</p></div>
+<p class="principle">Separate character design from scene generation. Reuse the approved design rather than asking the model to reconstruct it from prose each time.</p>
+<p>My technical interpretation: a reference reduces the unresolved choices left to the generator. Longer text can narrow the possibilities, but it does not supply all the missing visual information.</p>
+<p class="cite"><a href="https://www.youtube.com/watch?v=_m7oNOKvm_w&amp;t=204s">Video transcript: 3:24–5:09</a> · <a href="https://higgsfield.ai/@higgsfield.studio/blogs/how-to-create-consistent-ai-animated-characters#why-a-text-description-is-not-enough">Article example</a></p>
+</div></section>
+
+<section class="chapter" id="selection"><div class="number" aria-hidden="true">2</div><div class="body">
+<h2>Choose against a brief, with explicit acceptance criteria.</h2>
+<p>The same swimmer brief is sent to four image models: an athletic adult with strong shoulders, short black hair, a blue swimsuit, and dimensional painterly shading. The creators evaluate the results against that target.</p>
+<div class="table-wrap"><table><caption class="small">The creators’ assessments of the displayed samples, not a general model ranking.</caption><thead><tr><th scope="col">Candidate</th><th scope="col">What worked</th><th scope="col">Decision</th></tr></thead><tbody>
+<tr><td>Nano Banana 2</td><td>Readable; front and back match.</td><td>Flat fills and outlines conflict with the requested dimensional style.</td></tr>
+<tr><td>GPT Image 2.5</td><td>Follows many details; has volume.</td><td>Glossy, smooth surfaces lack the desired painted texture.</td></tr>
+<tr><td>Seedream 5.0 Pro</td><td>Appealing animated appearance.</td><td>Looks younger and slimmer; a wristband disappears in the back view.</td></tr>
+<tr><td>SOUL 2.0</td><td>Athletic silhouette, brushwork, painted volume.</td><td>Selected as the closest match to this brief.</td></tr>
+</tbody></table></div>
+<p>The missing wristband is a small but revealing failure: an attractive sheet can contain contradictory instructions. Downstream generation then has to choose which version to follow.</p>
+<p class="principle">Evaluate role, cross-view consistency, surface style, and readability separately. Beauty alone is an insufficient acceptance criterion.</p>
+<p class="cite"><a href="https://www.youtube.com/watch?v=_m7oNOKvm_w&amp;t=315s">Video transcript: 5:15–8:37</a> · <a href="https://higgsfield.ai/@higgsfield.studio/blogs/how-to-create-consistent-ai-animated-characters#creating-image-references">Article comparison</a></p>
+</div></section>
+
+<section class="chapter" id="card"><div class="number" aria-hidden="true">3</div><div class="body">
+<h2>Specify the character across viewpoints and time.</h2>
+<p>A still sheet supplies selected appearances. A video adds transitions between views and can demonstrate timing, gaze, breathing, expressions, gestures, and voice.</p>
+<div class="example"><p><strong>The swimmer turnaround.</strong> The request uses a neutral stance, a white studio, a stationary camera, unchanged lighting, and one full turn. Review focuses on her face and swimsuit straps throughout the rotation.</p></div>
+<p>Keeping the presentation controlled makes identity changes easier to detect. A moving camera, changing lighting, or elaborate pose could obscure whether the design itself is drifting.</p>
+<div class="compare">
+<fieldset><legend>What does each reference actually demonstrate?</legend><div class="choices">
+<label><input id="still" type="radio" name="reference" checked> Still sheet</label>
+<label><input id="turn" type="radio" name="reference"> Turnaround</label>
+<label><input id="ref-acting" type="radio" name="reference"> Acting and voice card</label>
+</div></fieldset>
+<div class="reading for-still"><p><strong>Selected appearances.</strong> Front, back, portrait, proportions, costume, and texture. The model must infer the missing transitions, movement, and vocal performance.</p></div>
+<div class="reading for-turn"><p><strong>Appearance through rotation.</strong> Intermediate views and continuity during a controlled turn. Characteristic emotional behavior and voice still need specification.</p></div>
+<div class="reading for-acting"><p><strong>A chosen performance sample.</strong> Appearance, movement, expression, timing, and vocal delivery in one reference. Transfer into a new situation still requires review.</p></div>
+<p class="small">Conceptual coverage comparison, not measured fidelity. A full card combines the turnaround and performance sample.</p>
+</div>
+<p>Jennie’s mother receives an expanded card: a turnaround followed by a close performance in which she notices her daughter, smiles subtly, and speaks with a soft, tired voice.</p>
+<p class="principle">A character’s identity includes characteristic behavior. A consistent face with a different voice and manner in every shot still produces an inconsistent character.</p>
+<p class="note">A video card is a conditioning reference. It does not establish an explicit 3D mesh, rig, or guarantee of geometric consistency.</p>
+<p class="cite"><a href="https://www.youtube.com/watch?v=_m7oNOKvm_w&amp;t=724s">Swimmer: 12:04 onward</a> · <a href="https://www.youtube.com/watch?v=_m7oNOKvm_w&amp;t=962s">Mother’s performance card: 16:02 onward</a></p>
+</div></section>
+
+<section class="chapter" id="variations"><div class="number" aria-hidden="true">4</div><div class="body">
+<h2>Change the state while preserving identity.</h2>
+<p>Each edit should distinguish the properties that must remain invariant from the properties permitted to change.</p>
+<div class="example"><p><strong>Removing the swimmer’s makeup.</strong> The creators report that image-model edits altered facial details, proportions, or painted surfaces. Their alternative generates a turnaround that preserves her face, body proportions, haircut, and swimsuit while removing makeup from the first frame.</p></div>
+<p>The transferable lesson is constrained transformation. The demonstration supports trying a video model for this edit; it does not prove that video models universally outperform image editors.</p>
+<h3>Give a change a physical cause.</h3>
+<p>For the <em>Passport Rush</em> heroine’s dishevelled look, a gust of wind disturbs her hair and clothes while her face and pose are held stable. Once the hair settles, a frame becomes the new reference. The model receives a trajectory from the approved design to the altered appearance.</p>
+<h3>Compare character states under controlled conditions.</h3>
+<p>Jennie’s mother appears in original, younger, and hospital versions in one nine-second video, three seconds per look, with the same framing and lighting. Facial features and painted style should persist while age, hair, and clothing change.</p>
+<p>The article adds an important production detail: the extracted younger and hospital references were finished with <strong>manual paintovers</strong>. Human refinement remains part of the demonstrated workflow.</p>
+<p class="principle">Keep identity stable; authorize specific changes in state. Approve each derived reference before it becomes a new source for scenes.</p>
+<p class="cite"><a href="https://www.youtube.com/watch?v=_m7oNOKvm_w&amp;t=625s">Makeup edit: 10:25–13:23</a> · <a href="https://www.youtube.com/watch?v=_m7oNOKvm_w&amp;t=810s">Wind and age variations: 13:30–15:35</a> · <a href="https://higgsfield.ai/@higgsfield.studio/blogs/how-to-create-consistent-ai-animated-characters#make-several-versions-of-a-character-in-one-video">Article: paintover detail</a></p>
+</div></section>
+
+<section class="chapter" id="roles"><div class="number" aria-hidden="true">5</div><div class="body">
+<h2>Give each reference a specific responsibility.</h2>
+<p>A turnaround contains both useful information and incidental information: the studio, turntable, lighting, standing pose, and camera behavior accompany the character.</p>
+<p>The source’s prompts explicitly select which properties should transfer. For the swimmer, use her appearance but exclude the studio, turntable, and silence. For the mother, use appearance and voice but keep her in bed. For the creature, exclude the studio and camera orbit.</p>
+<div class="table-wrap"><table><caption class="small">Reference responsibilities in the cockpit confrontation.</caption><thead><tr><th scope="col">Asset</th><th scope="col">Intended responsibility</th></tr></thead><tbody>
+<tr><td>Creature video card</td><td>Creature identity, movement, and vocal character.</td></tr>
+<tr><td>Jennie video card</td><td>Jennie’s identity and performance characteristics.</td></tr>
+<tr><td>Machine image</td><td>Mechanical design.</td></tr>
+<tr><td>Seated Jennie image</td><td>Cockpit pose and placement.</td></tr>
+<tr><td>Cave sheet</td><td>Environment.</td></tr>
+</tbody></table></div>
+<p class="equation">Scene = identity + current state + performance + environment + camera direction</p>
+<p class="small">An explanatory decomposition of the workflow, not a mathematical model of the generator.</p>
+<p class="principle">State what each asset controls. Explicit exclusions help keep incidental reference features from becoming unwanted scene instructions.</p>
+<p class="cite"><a href="https://higgsfield.ai/@higgsfield.studio/blogs/how-to-create-consistent-ai-animated-characters#compare-an-image-reference-with-a-video-reference">Hospital reference instructions</a> · <a href="https://higgsfield.ai/@higgsfield.studio/blogs/how-to-create-consistent-ai-animated-characters#the-creature-in-a-scene">Cockpit reference stack</a></p>
+</div></section>
+
+<section class="chapter" id="acting"><div class="number" aria-hidden="true">6</div><div class="body">
+<h2>Direct action and reaction, including sound.</h2>
+<p>The creature’s video card works like a short audition. It establishes how this invented anatomy expresses intention and effort.</p>
+<div class="example"><p><strong>The growl sequence.</strong> The creators describe its spines rising, belly glowing, and eyes narrowing before the growl. Its tendrils then spread and their tips light up. This sequence becomes part of its body language.</p></div>
+<p>For an invented species, anatomy alone cannot specify what preparation, aggression, hesitation, or exertion should look like. Those expressive rules must be chosen and reviewed.</p>
+<p>In the cockpit scene, the scream causes Jennie to cover her ears. Sound is part of the dramatic action, and its timing must work with her response.</p>
+<p>For the mother, a comparable direction is: she notices her daughter, takes a small breath, softens her expression, then speaks. Observable behavior supplies a more specific target than the adjective “emotional.”</p>
+<p class="principle">Treat performance as a sequence of motivated changes. Review anticipation, effort, timing, and reaction alongside anatomy and texture.</p>
+<p class="cite"><a href="https://www.youtube.com/watch?v=_m7oNOKvm_w&amp;t=1142s">Creature preparation: 19:02–21:12</a> · <a href="https://www.youtube.com/watch?v=_m7oNOKvm_w&amp;t=1302s">Sound and reaction: 21:42 onward</a></p>
+</div></section>
+
+<section class="chapter" id="review"><div class="number" aria-hidden="true">7</div><div class="body">
+<h2>Approve upstream assets, then test their transfer.</h2>
+<p>The article warns that a missed defect in the turnaround can follow a character into later shots. Review therefore asks two distinct questions:</p>
+<ul><li><strong>Reference review:</strong> is this the appearance and performance we want to reuse?</li><li><strong>Scene review:</strong> did the generation transfer the intended properties while obeying the new situation?</li></ul>
+<p>The swimmer and hospital comparisons replace a still reference with a video card and rerun the scene. These are useful demonstrations, though they are not rigorous benchmarks. The swimmer comparison also changes her makeup state, which prevents isolating the effect of reference format alone.</p>
+<p>Reusable cards are requested at 1080p, while several scene tests are requested at 480p. My production inference is to invest detail in assets reused across many shots and evaluate scene ideas economically before final output. The sources provide no measured savings.</p>
+<p>Claude and Higgsfield MCP provide orchestration: submitting requests, passing references, and returning results in one conversation. Asset selection, constraints, and review supply the artistic method.</p>
+<p class="principle">Correct a reusable defect at its source. Distinguish identity failures from failures of scene staging or performance.</p>
+<p class="cite"><a href="https://higgsfield.ai/@higgsfield.studio/blogs/how-to-create-consistent-ai-animated-characters#put-the-video-sheet-back-into-the-scene">Swimmer comparison</a> · <a href="https://www.youtube.com/watch?v=_m7oNOKvm_w&amp;t=63s">MCP orchestration: 1:03–1:14</a></p>
+</div></section>
+
+<section class="chapter" id="test"><div class="number" aria-hidden="true">+</div><div class="body">
+<h2>A small acceptance test for your own character.</h2>
+<p>This is an analyst extension to the demonstrated method. Use one approved card across three short tests before building a film around it:</p>
+<ol><li><strong>A frontal speaking shot:</strong> check facial identity, mouth performance, and voice.</li><li><strong>A profile or rear shot in motion:</strong> check silhouette, costume construction, and body proportions.</li><li><strong>A quiet emotional close-up:</strong> check gaze, breathing, timing, and restrained expression.</li></ol>
+<p>Review the dimensions separately. A beautiful frame should not hide a failed voice or a costume that changes during motion.</p>
+<ul class="checklist" aria-label="Manual character review checklist">
+<li><label><input type="checkbox">Face and silhouette remain recognizable across viewpoints.</label></li>
+<li><label><input type="checkbox">Costume details and body proportions persist through motion.</label></li>
+<li><label><input type="checkbox">Surface style remains compatible with the intended world.</label></li>
+<li><label><input type="checkbox">Voice and mannerisms fit the approved performance.</label></li>
+<li><label><input type="checkbox">Scene instructions override incidental studio or camera features.</label></li>
+</ul>
+<p class="small">Checklist selections are temporary and are not saved.</p>
+</div></section>
+
+<section class="chapter" id="evidence"><div class="number" aria-hidden="true">?</div><div class="body">
+<h2>What the evidence establishes.</h2>
+<p>The supplied materials are a saved Higgsfield article and a transcript of its companion video. Their examples explain the workflow; they are not independent corroboration.</p>
+<details open><summary>Coverage and verification</summary><p>The article and transcript were read, and selected saved character images were inspected. No local video files were available; the HTML points to remote videos. Claims about improved motion, sound, and emotional performance are attributed to the creators rather than independently confirmed by watching those clips.</p></details>
+<details><summary>The hospital examples differ between sources</summary><p>The article’s hospital scene instructs the mother to say “I’m glad you’re here.” The transcript presents a longer exchange ending with “It’s okay, sweetheart.” The reference-card example also uses the latter line. These should be treated as different documented examples rather than an exact replication record.</p></details>
+<details><summary>Demonstrations do not establish guarantees</summary><p>The materials provide no systematic multi-seed study, failure rate, cost comparison, or broad comparison with other production pipelines. The transcript’s suggestion that a reference could keep a character identical across thousands of scenes is unsupported by the examples. Likewise, the demonstrated makeup edit does not establish a universal rule against image editing.</p></details>
+<details><summary>Model names and capabilities are source-specific</summary><p>Names and settings are preserved as written in the supplied sources. This analysis does not independently verify current product availability, pricing, or editing capabilities. The durable principles are approved assets, controlled transformations, explicit reference roles, and repeated review.</p></details>
+</div></section>
+
+<section class="chapter" id="sources"><div class="number" aria-hidden="true">S</div><div class="body">
+<h2>Sources and provenance.</h2>
+<ol class="source-list">
+<li><a href="https://higgsfield.ai/@higgsfield.studio/blogs/how-to-create-consistent-ai-animated-characters">Higgsfield Animation: How to Create Consistent AI Animated Characters</a>. Analysis used the supplied saved HTML, including its requests, evaluations, and paintover detail.</li>
+<li><a href="https://www.youtube.com/watch?v=_m7oNOKvm_w">Companion video</a>. Analysis used the supplied timestamped transcript; links throughout this page open the relevant video positions.</li>
+</ol>
+<p class="small">All diagrams and conceptual decompositions on this page are explanatory reconstructions. No source video, full transcript, or original character artwork is redistributed in this standalone file.</p>
+</div></section>
+<footer><p>Prepared for AI Deep Dives · December 4, 2026</p><p>This HTML is self-contained: no external scripts, fonts, or media are required to read it offline. Source links require an internet connection.</p></footer>
+</main>
+</body>
+</html>
