@@ -18,6 +18,7 @@ https://az9713.github.io/ai-deep-dives/
 
 | Page | Source |
 | --- | --- |
+| [28 Claude Code Upgrades for 2027](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-05/claude-code-28-upgrades-simon-scrapes.html) | Simon Scrapes |
 | [Stop Prompting, Start Delegating](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-05/stop-prompting-start-delegating-factory.html) | AI Engineer · Factory |
 | [Fable 5.2 vs Gemini 4 Neon: three games in three hours, and a 17x bill](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-05/fable-5-2-vs-gemini-4-neon-cost-stefan-3d-ai.html) | Stefan 3D AI |
 
