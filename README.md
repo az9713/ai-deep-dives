@@ -18,7 +18,6 @@ https://az9713.github.io/ai-deep-dives/
 
 | Page | Source |
 | --- | --- |
-| [Exotic four-spheres: the smooth 4D Poincaré conjecture and OpenAI's claimed disproof](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-06/smooth-4d-poincare-exotic-four-spheres-openai.html) | OpenAI |
 | [Inference engineering for coding agents: route first, then optimize the system](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-06/inference-engineering-coding-agents-philip-kiely-baseten.html) | AI Engineer · Baseten |
 | [MiniMax M4 vs Opus 5.5 on 3D and games: about 3.7x cheaper, 1.7x slower](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-06/minimax-m4-vs-opus-3d-games-stefan-3d-ai.html) | Stefan 3D AI |
 | [Unlimited SVG: an OCR model that learned to draw](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-06/unlimited-svg-ocr-learns-to-draw-sam-witteveen.html) | Sam Witteveen |
