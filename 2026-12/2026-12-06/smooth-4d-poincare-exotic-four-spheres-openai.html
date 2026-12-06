@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smooth 4D Poincaré Conjecture: Exotic Four-Spheres</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+/* VOICE: a careful graduate-seminar handout, sober and exact.
+   IDEA: a topology lecture note with margin boxes for status and checks.
+   PICTURE: two drawn mechanisms (surface in a ball; the torus-filled log surface).
+   COLOUR and TYPE: the ai-deep-dives house palette, system sans, KaTeX math.
+   LAYOUT: one 860px column, TL;DR, contents, numbered sections, notes. */
+:root{--bg:#f7f6f2;--fg:#1d1c1a;--muted:#6b675f;--card:#ffffff;--line:#e2ded5;--accent:#c4552d;--note-bg:#eef3f7;--note-line:#3d6f99;--note-fg:#1f3a52;--quote:#5b574f;--ok:#2f7a4a;--warn:#a5671a;--bad:#a83a32;--fill:#ece8df;--fill2:#dfe8ef}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#161513;--fg:#ebe8e1;--muted:#a39e93;--card:#1f1e1b;--line:#34322d;--accent:#ef7e56;--note-bg:#18232d;--note-line:#5f9bd0;--note-fg:#cfe2f3;--quote:#bdb7ab;--ok:#6cc08a;--warn:#e0a24f;--bad:#e7766c;--fill:#2a2824;--fill2:#1f2b35}}
+:root[data-theme="dark"]{--bg:#161513;--fg:#ebe8e1;--muted:#a39e93;--card:#1f1e1b;--line:#34322d;--accent:#ef7e56;--note-bg:#18232d;--note-line:#5f9bd0;--note-fg:#cfe2f3;--quote:#bdb7ab;--ok:#6cc08a;--warn:#e0a24f;--bad:#e7766c;--fill:#2a2824;--fill2:#1f2b35}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;overflow-x:clip}
+main{max-width:860px;margin:0 auto;padding:32px 16px 80px}
+h1{font-size:1.9rem;line-height:1.2;margin:0 0 8px;text-wrap:balance}
+h2{font-size:1.35rem;margin:56px 0 4px;padding-top:12px;border-top:1px solid var(--line)}
+h3{font-size:1.05rem;margin:28px 0 6px}
+.meta{color:var(--muted);font-size:.92rem}
+a{color:var(--accent)}
+blockquote{margin:12px 0;padding:4px 14px;border-left:3px solid var(--line);color:var(--quote);font-style:italic}
+.note{background:var(--note-bg);border-left:4px solid var(--note-line);color:var(--note-fg);padding:12px 16px;border-radius:4px;margin:20px 0}
+.note b.lbl{display:block;font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px}
+.note ul{margin:6px 0 0;padding-left:20px}
+ul,ol{padding-left:22px}li{margin:4px 0}
+.toc{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 18px;margin:24px 0}
+.toc ol{margin:6px 0;padding-left:20px}
+.tldr{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px 18px;margin:20px 0}
+table{border-collapse:collapse;width:100%;font-size:.92rem;margin:10px 0}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{background:var(--card)}
+.scroll{overflow-x:auto}
+.legend{font-size:.88rem;color:var(--muted)}
+code,pre{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.86em}
+code{overflow-wrap:anywhere}
+pre{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 14px;overflow-x:auto;line-height:1.45}
+figure{margin:18px 0;background:var(--card);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+figure svg{display:block;width:100%;height:auto}
+figcaption{padding:8px 12px;font-size:.86rem;color:var(--muted);border-top:1px solid var(--line)}
+.tag{display:inline-block;font-size:.74rem;font-weight:600;padding:0 6px;border-radius:4px;border:1px solid currentColor;white-space:nowrap;vertical-align:1px}
+.t-ok{color:var(--ok)}.t-rep{color:var(--warn)}.t-no{color:var(--bad)}
+.aha{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 16px;margin:14px 0}
+.aha h3{margin:0 0 6px}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding:2px 0}
+svg text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;fill:var(--fg)}
+svg .mut{fill:var(--muted)}
+svg .ln{stroke:var(--fg);fill:none}
+svg .acc{stroke:var(--accent);fill:none}
+svg .f1{fill:var(--fill);stroke:var(--fg)}
+svg .f2{fill:var(--fill2);stroke:var(--note-line)}
+@media(max-width:600px){table{font-size:13px}h1{font-size:1.55rem}}
+</style>
+</head>
+<body>
+<main>
+<h1>Exotic four-spheres: the smooth 4D Poincaré conjecture and OpenAI's claimed disproof</h1>
+<div class="meta">A tutorial on the conjecture, its history, and what OpenAI's six December 4, 2026 manuscripts (OpenAI Math Release, family 381, 465 pages) and the accompanying Lean proof actually establish · Sources: <a href="https://github.com/openai/math/blob/main/history.md">openai/math history.md</a> at commit 231fff3 · Prepared 6 Dec 2026</div>
+
+<p class="legend">How to read this: math background is standard textbook material. Statements about OpenAI's work are taken from the papers' own abstracts and introductions, which I read in the repository. Status tags mark what kind of evidence stands behind a claim: <span class="tag t-ok">read in source</span> means I read it in the primary file; <span class="tag t-rep">reported</span> means a named third party says it, and I did not rerun it; <span class="tag t-no">unverified</span> means nobody outside OpenAI has checked it yet. Blue boxes are my own commentary. I did not read the 465 pages in referee depth or build the Lean proof.</p>
+
+<div class="tldr"><b>The short version</b>
+<ul>
+<li><b>The conjecture</b>: every closed smooth 4-manifold homotopy equivalent to $S^4$ is diffeomorphic to $S^4$. It was the last open case of the generalized Poincaré conjecture.</li>
+<li><b>OpenAI's claim</b>: it is <b>false</b>. There are smooth 4-manifolds homeomorphic but not diffeomorphic to $S^4$ (exotic $S^4$s), in fact infinitely many.</li>
+<li><b>Two independent routes in the papers</b>: (A) Khovanov skein lasagna modules see an infinite-dimensional span of null-homologous tori, impossible on $S^4$; (B) nonabelian "Airy" monopoles force negative scalar curvature, giving Yamabe invariant $-8\sqrt2\,\pi$ against $+8\sqrt6\,\pi$ for the round sphere.</li>
+<li><b>Is it solved?</b> The bare existence of an exotic $S^4$ has a Lean proof that four outside groups report builds with only Lean's three standard axioms, against a statement frozen by Google DeepMind's Formal Conjectures project in September. If that holds, the conjecture is false. <span class="tag t-rep">reported</span></li>
+<li><b>But</b> the Lean proof follows a <b>third</b> argument, different from both papers' routes. The Khovanov route, the exact Yamabe value, infinitely many spheres and the other results are human-unrefereed. <span class="tag t-no">unverified</span></li>
+<li><b>Still open</b>: the smooth 4D Schoenflies conjecture. The new spheres also answer Kirby's Problem 4.18 negatively and come with a smoothly knotted 2-sphere with knot group $\mathbb Z$.</li>
+</ul>
+</div>
+
+<div class="toc"><b>Contents</b>
+<ol>
+<li><a href="#s1">The conjecture, stated precisely</a></li>
+<li><a href="#s2">Why dimension four is different</a></li>
+<li><a href="#s3">A century of history and failed candidates</a></li>
+<li><a href="#s4">Route A: Khovanov homology and skein lasagna</a></li>
+<li><a href="#s5">Route B: monopoles and scalar curvature</a></li>
+<li><a href="#s6">What else the six papers claim</a></li>
+<li><a href="#s7">The Lean proof: what it certifies</a></li>
+<li><a href="#s8">So did they solve it?</a></li>
+<li><a href="#s9">Seven aha moments</a></li>
+<li><a href="#s10">Open questions</a></li>
+<li><a href="#s11">Sources and further reading</a></li>
+</ol>
+</div>
+
+<h2 id="s1">1. The conjecture, stated precisely</h2>
+<p>A <b>homotopy $n$-sphere</b> is a closed manifold $M$ with a homotopy equivalence $M \simeq S^n$. For a closed simply connected 4-manifold this is cheap to check: if $\pi_1 M = 1$ and the Euler characteristic is $\chi(M) = 2$, then $H_2(M)=0$, so $M$ is a homology sphere, and Hurewicz plus Whitehead give $M \simeq S^4$. Remember this; OpenAI's constructions are certified as homotopy spheres exactly this way.</p>
+<p>There are three versions of "every homotopy sphere is a sphere," one per category:</p>
+$$\begin{aligned}
+&\textbf{(TOP)}\quad M \simeq S^n \;\Rightarrow\; M \cong_{\text{homeo}} S^n\\
+&\textbf{(DIFF)}\quad M \text{ smooth},\ M \simeq S^n \;\Rightarrow\; M \cong_{\text{diffeo}} S^n
+\end{aligned}$$
+<p>(PL is a third, equivalent to DIFF in dimension 4.) The <b>smooth 4-dimensional Poincaré conjecture (S4PC)</b> is DIFF with $n=4$. Freedman proved TOP for $n=4$ in 1982, so a counterexample to S4PC is precisely an <b>exotic $S^4$</b>: a smooth structure on the topological 4-sphere that is not diffeomorphic to the standard one.</p>
+
+<div class="scroll"><table>
+<thead><tr><th>Dimension $n$</th><th>Topological PC</th><th>Smooth PC</th></tr></thead>
+<tbody>
+<tr><td>1, 2</td><td>classical</td><td>true</td></tr>
+<tr><td>3</td><td>Perelman 2002–03</td><td>true (TOP = DIFF in dim 3, Moise)</td></tr>
+<tr><td><b>4</b></td><td><b>Freedman 1982</b></td><td><b>open until now; OpenAI claims false</b></td></tr>
+<tr><td>$\ge 5$</td><td>Smale 1961 (also Stallings, Zeeman, Newman)</td><td>true iff the Kervaire–Milnor group $\Theta_n$ is trivial; e.g. false for $n=7$ ($\Theta_7 \cong \mathbb Z/28$, Milnor 1956), true for $n = 5, 6, 12, 56, 61$</td></tr>
+</tbody></table></div>
+<p>In every dimension $n \ne 4$, the homotopy $n$-spheres form a <b>finite abelian group</b> $\Theta_n$ under connected sum. Dimension 4 had been the one place where nobody knew if there was even a second element.</p>
+
+<h2 id="s2">2. Why dimension four is different</h2>
+<ul>
+<li><b>The Whitney trick fails.</b> Smale's h-cobordism theorem cancels handles by pushing 2-disks off each other in a 5-dimensional cobordism. In dimension 4 those disks generically meet in points, and you cannot remove the points smoothly. Freedman's insight was that you can remove them <i>topologically</i> with infinite towers (Casson handles), which is why TOP works and DIFF stayed open.</li>
+<li><b>Gauge theory sees the difference between TOP and DIFF.</b> Donaldson (1983) showed smooth definite intersection forms must be diagonal, so Freedman's $E_8$-manifold has no smooth structure. Consequences: $\mathbb R^4$ has uncountably many smooth structures (Gompf, Taubes), while $\mathbb R^n$ for $n\ne4$ has exactly one.</li>
+<li><b>But a homotopy 4-sphere is invisible to the classical tools.</b> Its intersection form has rank zero. $H^2(M;\mathbb Z)=0$, so every complex line bundle is trivial and there is no $\mathrm{Spin}^c$ structure with a Chern class to feed Seiberg–Witten theory, and $b_2^+=0$ kills the usual Donaldson and Seiberg–Witten invariants anyway. The Dirac index, a function of the signature, also vanishes. Every standard invariant returns the same answer on every homotopy 4-sphere.</li>
+</ul>
+<div class="note"><b class="lbl">Analyst note</b>The whole problem reduces to one question: <i>what can see smooth structure on a manifold with no homology?</i> OpenAI's two answers are (A) null-homologous surfaces evaluated by a TQFT built from Khovanov homology, and (B) nonabelian $SU(2)$ bundles, whose second Chern number can be any integer even when $H^2 = 0$. Keep this in mind; it is the conceptual heart of both proofs.</div>
+
+<h2 id="s3">3. A century of history and failed candidates</h2>
+<ul>
+<li><b>1904</b> Poincaré poses the 3-dimensional question.</li>
+<li><b>1956</b> Milnor finds exotic 7-spheres. <b>1961</b> Smale proves TOP (indeed DIFF up to $\Theta_n$) for $n\ge5$. <b>1963</b> Kervaire and Milnor compute $\Theta_n$ in terms of stable homotopy.</li>
+<li><b>1962</b> Gluck defines the <b>Gluck twist</b>: remove a neighbourhood $S^2\times D^2$ of a knotted 2-sphere in $S^4$ and reglue by the nontrivial loop in $SO(3)$. The result is a homotopy 4-sphere; it became a standard source of candidates.</li>
+<li><b>1976</b> Cappell and Shaneson build homotopy 4-spheres (and exotic $\mathbb{RP}^4$s) from torus bundles. These were the most famous candidates for decades.</li>
+<li><b>1982–83</b> Freedman: TOP in dimension 4. Donaldson: smooth and topological 4-manifolds differ.</li>
+<li><b>1990s–2010</b> Candidate after candidate dies. Akbulut and Gompf showed families of Cappell–Shaneson spheres are standard (Akbulut, <i>Annals</i> 2010; Gompf, <i>AGT</i> 2010). Cha and Kim later showed Calegari's spheres from fibered knots are standard.</li>
+<li><b>2010</b> Freedman, Gompf, Morrison and Walker propose a <b>Khovanov strategy</b>: find a knot $K$ with Rasmussen invariant $s(K)\ne0$ that bounds a smooth disk in a punctured homotopy sphere. Since $|s(K)|\le 2g_4(K)$ in the standard $B^4$, that would prove the puncture exotic.</li>
+<li><b>2019–2023</b> Manolescu, Marengon, Sarkar and Willis show $s$ vanishes on all disk boundaries in punctured Gluck twists, closing that door. Manolescu and Piccirillo produce five knots, any one of which being slice would give an exotic sphere; per OpenAI's literature review, Nakamura then proved none of the five is slice.</li>
+<li><b>2019–2024</b> Morrison, Walker and Wedrich define <b>skein lasagna modules</b>, a 4-manifold invariant built from Khovanov–Rozansky homology. Ren and Willis use them to distinguish exotic smooth structures on knot traces (compact, with boundary). Manolescu asks at the ICM whether they can detect exotic structures on <i>closed</i> 4-manifolds (his Question 6.5).</li>
+<li><b>Dec 4, 2026</b> OpenAI posts six manuscripts and a Lean proof. <span class="tag t-ok">read in source</span></li>
+</ul>
+
+<h2 id="s4">4. Route A: Khovanov homology and skein lasagna</h2>
+<p>Paper: <i>Exotic four-spheres detected by Khovanov homology</i> (177 pp.), with its foundation <i>Gluing, sweep operators and skein width in dimension four</i> (90 pp.). <span class="tag t-ok">read in source</span> (abstracts and introductions)</p>
+
+<h3>The invariant</h3>
+<p>The $\mathfrak{gl}_2$ skein lasagna module $\mathcal S(X)$ of a 4-manifold is spanned by <b>fillings</b>: a framed oriented surface $\Sigma$ in $X$ minus some small 4-balls, where each ball is labelled by a class in the Khovanov homology of the link $\Sigma\cap\partial B$. The relation: any piece inside a ball can be replaced by its evaluation there. It is a local, TQFT-style invariant of the smooth structure.</p>
+
+<figure>
+<svg viewBox="0 0 760 250" role="img" aria-label="On the standard sphere any surface misses a point and so lies in one ball">
+ <circle cx="190" cy="125" r="100" class="f1"/>
+ <text x="190" y="22" text-anchor="middle" font-size="15" font-weight="600">standard S⁴</text>
+ <circle cx="190" cy="125" r="72" class="acc" stroke-dasharray="5 4" stroke-width="2"/>
+ <ellipse cx="170" cy="115" rx="30" ry="14" class="ln" stroke-width="2"/>
+ <ellipse cx="212" cy="140" rx="22" ry="11" class="ln" stroke-width="2"/>
+ <circle cx="270" cy="60" r="4" fill="var(--accent)"/>
+ <text x="282" y="58" font-size="13" class="mut">missed point</text>
+ <text x="190" y="240" text-anchor="middle" font-size="13" class="mut">surfaces fit in one ball, so every filling = scalar · empty</text>
+ <circle cx="570" cy="125" r="100" class="f2"/>
+ <text x="570" y="22" text-anchor="middle" font-size="15" font-weight="600">knot-bar sphere Xᵢ</text>
+ <path d="M500 125 q70 -70 140 0 q-70 70 -140 0z" class="ln" stroke-width="1.5"/>
+ <ellipse cx="570" cy="125" rx="58" ry="20" class="acc" stroke-width="2"/>
+ <ellipse cx="570" cy="125" rx="46" ry="14" class="acc" stroke-width="2"/>
+ <text x="570" y="190" text-anchor="middle" font-size="13" class="mut">j pairs of opposite parallel tori</text>
+ <text x="570" y="240" text-anchor="middle" font-size="13" class="mut">classes 1, t, t², … are linearly independent</text>
+</svg>
+<figcaption>Why the skein module detects $S^4$: on the standard sphere a compact surface misses a point, so it lies in a copy of $\mathbb R^4$ and evaluates to a multiple of the empty surface. The module is one-dimensional. On OpenAI's spheres, pairs of tori span an infinite-dimensional space.</figcaption>
+</figure>
+
+<p>On standard $S^4$ any filling misses a point, so it sits inside a 4-ball, so it evaluates to a scalar times the empty surface (the "vacuum"). Thus $\dim \mathcal S(S^4)\otimes\mathbb Q = 1$ in the relevant degree. <b>If you can find a homotopy sphere where some surfaces are linearly independent from the vacuum, it is exotic.</b> Every such surface is null-homologous, which is exactly why homology-based invariants could never see it.</p>
+
+<h3>The construction: knot-bar spheres</h3>
+<p>Take two knots $K_0, K_1$. Each enters as the exterior of two parallel strands of a long knot, crossed with a circle; OpenAI calls such a piece a <b>knot bar</b>. Glue knot bars, a product bar and a cable bar to a piece built from a bundle of four-holed spheres, and cap with four copies of $T^2\times D^2$. For every choice of knots, the result $X(K_0,K_1)$ is a homotopy sphere (their Prop. 2.3). For detection they use satellites $K(p)$ with $(2,p)$ torus-knot companions and a sequence of prime pairs:</p>
+$$X_i = X\big(K(p_{i1}),\,K(p_{i2})\big),\qquad i\ge 1.$$
+
+<h3>The mechanism: a pair of tori computes a trace</h3>
+<p>Inside a slice $S^1\times U$ ($U$ a surface with boundary), a loop $\gamma\subset U$ gives a torus $S^1\times\gamma$. Two parallel copies with opposite orientations evaluate (their Section 4) to the regular function on the $PGL_2$ character variety of $\pi_1 U$:</p>
+$$t(\gamma) \;=\; \operatorname{tr}(G)\,\operatorname{tr}(G^{-1}) \;=\; \frac{\operatorname{tr}(G)^2}{\det G},$$
+<p>where $G$ is any matrix lifting the projective holonomy around $\gamma$. Where $t$ is non-constant, $1, t, t^2,\dots$ are linearly independent. The catch, which the paper states bluntly: every local system on a simply connected closed manifold is trivial, so <i>how can a varying trace survive gluing?</i> Their answer separates <b>rational</b> from <b>formal</b> deformations: along rational curves the knot-piece characters are rigid, but formal arcs still move the matching traces on a smooth surface with nonzero differential. The first property limits which links appear on the cut; the second controls the morphisms between them; an estimate on the four-holed-sphere side shows gluing adds no relation among the powers of $t$.</p>
+
+<h3>Main theorem (their Theorem 1.1)</h3>
+<ol>
+<li>There is a framed torus in $X_i$ such that $j$ oppositely oriented parallel pairs, $j\ge0$, are linearly independent in the rational $\mathfrak{gl}_2$ skein lasagna module.</li>
+<li>For every oriented smooth homotopy sphere $S$, $X_i\# S$ is homeomorphic but not diffeomorphic to $S^4$, and <b>every handle decomposition needs both a 1-handle and a 3-handle</b>.</li>
+<li>Removing a ball gives an <b>exotic compact $B^4$ that embeds in no standard $S^4$</b>.</li>
+</ol>
+<p>Item 1 answers Manolescu's ICM question affirmatively. Item 2 answers Kirby's Problem 4.18 (can 1-handles, or both 1- and 3-handles, be omitted from a simply connected closed 4-manifold?) negatively. The handle obstruction comes from the gluing paper's Theorem F:6.9: if a homotopy sphere has a handle decomposition without 1-handles, the empty surface spans the cohomology of its puncture evaluation. <span class="tag t-no">unverified</span></p>
+
+<h2 id="s5">5. Route B: monopoles and scalar curvature</h2>
+<p>Papers: <i>The exact Yamabe invariant of an exotic four-sphere</i> (61 pp.) and <i>Polynomial monopole degrees and infinitely many exotic four-spheres</i> (57 pp.). <span class="tag t-ok">read in source</span> (abstracts and introductions)</p>
+
+<h3>Curvature as a smooth invariant</h3>
+<p>For a closed 4-manifold, the Yamabe constant of a conformal class and the smooth Yamabe invariant are</p>
+$$Y(M,[g]) = \inf_{u>0}\frac{\int_M \big(6|du|_g^2 + R_g u^2\big)\,dV_g}{\big(\int_M u^4\,dV_g\big)^{1/2}},\qquad Y(M)=\sup_{[g]} Y(M,[g]).$$
+<p>$Y(M)>0$ iff $M$ carries a metric of positive scalar curvature. The round sphere has $R=12$ and volume $8\pi^2/3$, giving the maximal possible value $Y(S^4)=12\sqrt{8\pi^2/3}=8\sqrt6\,\pi$. So if a homotopy sphere admits <i>no</i> positive-scalar-curvature metric, it is exotic. On spin 4-manifolds the Lichnerowicz/Dirac-index obstruction is useless here (it is determined by the signature, which is zero), and line-bundle Seiberg–Witten theory is dead ($H^2=0$). A new obstruction was needed.</p>
+
+<h3>Airy monopoles</h3>
+<p>OpenAI uses generalized Seiberg–Witten equations with gauge group $G=SU(2)^4$: the spinor lives in the tensor product of the defining doublets of the first three factors and the adjoint (triplet) of the fourth:</p>
+$$D_A\psi = 0,\qquad F_A^+ = \mu(\psi).$$
+<p>Two facts drive everything. With $q$ the vector of second Chern numbers, the Fredholm index vanishes at $q_*=(-1,-1,-1,0)$; and the quadratic moment map satisfies the sharp inequality $|\mu(\psi)|^2\ge|\psi|^4/24$. Chern–Weil gives $\|F_A^+\|_2^2\ge12\pi^2$ at any $q\le q_*$, and the Weitzenböck/Dirac identity then forces, for any metric carrying a solution,</p>
+$$\int_X (R_g^-)^2\,dV_g \;\ge\; 128\,\pi^2,\qquad\text{i.e.}\qquad \|R_g^-\|_{L^2}\ge 8\sqrt2\,\pi .$$
+<p>If the signed count of solutions is nonzero, solutions exist for <i>every</i> metric, and no metric of positive scalar curvature can exist. The name "Airy" refers to Lagrangian tangent spaces of a distinguished orbit of the complexified group in this representation.</p>
+
+<h3>The sphere: algebraic geometry builds a topological sphere</h3>
+<figure>
+<svg viewBox="0 0 760 270" role="img" aria-label="Construction of the Yamabe sphere: Kähler–Einstein core with eight faces, four bars joining faces in pairs, four torus fillings">
+ <rect x="250" y="70" width="260" height="130" rx="22" class="f2" stroke-width="2"/>
+ <text x="380" y="125" text-anchor="middle" font-size="14" font-weight="600">compact core of S ∖ D</text>
+ <text x="380" y="146" text-anchor="middle" font-size="12" class="mut">complete Kähler–Einstein, Ric = −g</text>
+ <text x="380" y="164" text-anchor="middle" font-size="12" class="mut">8 faces: circle bundles over pants</text>
+ <g stroke-width="2">
+  <path d="M250 95 C170 95 170 175 250 175" class="acc"/>
+  <path d="M510 95 C590 95 590 175 510 175" class="acc"/>
+  <path d="M290 70 C290 20 360 20 360 70" class="acc"/>
+  <path d="M400 200 C400 250 470 250 470 200" class="acc"/>
+ </g>
+ <text x="150" y="140" text-anchor="end" font-size="12" class="mut">bar</text>
+ <text x="610" y="140" font-size="12" class="mut">bar</text>
+ <text x="325" y="20" text-anchor="middle" font-size="12" class="mut">bar</text>
+ <text x="435" y="262" text-anchor="middle" font-size="12" class="mut">bar</text>
+ <g>
+  <rect x="40" y="20" width="110" height="40" rx="8" class="f1"/><text x="95" y="45" text-anchor="middle" font-size="12">T² × D²</text>
+  <rect x="610" y="20" width="110" height="40" rx="8" class="f1"/><text x="665" y="45" text-anchor="middle" font-size="12">T² × D²</text>
+  <rect x="40" y="210" width="110" height="40" rx="8" class="f1"/><text x="95" y="235" text-anchor="middle" font-size="12">T² × D²</text>
+  <rect x="610" y="210" width="110" height="40" rx="8" class="f1"/><text x="665" y="235" text-anchor="middle" font-size="12">T² × D²</text>
+ </g>
+ <path d="M150 50 L230 85" class="ln" stroke-dasharray="4 4"/><path d="M610 50 L530 85" class="ln" stroke-dasharray="4 4"/>
+ <path d="M150 220 L230 185" class="ln" stroke-dasharray="4 4"/><path d="M610 220 L530 185" class="ln" stroke-dasharray="4 4"/>
+</svg>
+<figcaption>Schematic of the Yamabe sphere $E$ (not to scale; combinatorics from the paper's §1.2). Four bars join the eight faces in pairs; the four leftover 3-tori are filled by $T^2\times D^2$, whose meridians kill $\pi_1$. With $\chi=2$ the result is a homotopy 4-sphere.</figcaption>
+</figure>
+<p>Start from the degree-5 del Pezzo surface $\overline{M}_{0,5}$. Blow up an intersection point of two boundary curves and contract their strict transforms. The other eight boundary curves form a divisor $D$ on the resulting orbifold $S$, with $K_S+D$ ample and $(K_S+D)^2=4$. That gives a complete Kähler–Einstein metric with $\mathrm{Ric}=-g$ on $S\setminus D$: scalar curvature $-4$, volume $2\pi^2\cdot4=8\pi^2$. Truncate the cusps, join faces with bars, fill with tori as in the figure. The KE geometry is used twice: to compute a monopole degree, and to produce metrics whose $\|R^-\|_2^2$ tends to $16\cdot 8\pi^2=128\pi^2$.</p>
+
+<h3>Theorems</h3>
+<ul>
+<li><b>Exact Yamabe invariant</b> (their Thm 1.1): there is a homotopy sphere $E$ with $Y(E)=-8\sqrt2\,\pi$, and every conformal class has $Y(E,[g])<-8\sqrt2\,\pi$ (the supremum is not attained). Upper bound: a clean endpoint with monopole degree $\pm1 \bmod 3$ (Thm 10.3), and a holonomy argument ruling out equality. Lower bound: metrics converging on compacta to the KE metric. <span class="tag t-no">unverified</span></li>
+<li><b>Infinitely many</b> (Polynomial degrees, Thm 1.1): a rational invariant $\nu$ that agrees with the signed count at every clean endpoint and is <b>polynomial in the multiplicities</b> of summands of a connected sum. Since $\nu(S^4)=0$ (round metric, no solutions) and $\nu(E)\ne0$, the polynomial $r\mapsto\nu(\#^rE)$ is non-constant, so the spheres $\#^rE$ are pairwise non-diffeomorphic, each with $Y\le-8\sqrt2\,\pi$. The same holds for spins of lens spaces $L(n,1)$, $n$ odd. <span class="tag t-no">unverified</span></li>
+</ul>
+<div class="note"><b class="lbl">Analyst note</b>This also gives counterexamples to Rosenberg's conjecture on positive scalar curvature with $b_2=0$, spin, and strictly negative Yamabe invariant. Nobody had a technique that could even state such a bound on a homotopy sphere before; the trick of using bundles of higher rank, where $c_2$ is free even though $H^2=0$, is the step to remember.</div>
+
+<h2 id="s6">6. What else the six papers claim</h2>
+<div class="scroll"><table>
+<thead><tr><th>Paper (pages)</th><th>Main claim</th><th>Status</th></tr></thead>
+<tbody>
+<tr><td>Exotic four-spheres detected by Khovanov homology (177)</td><td>Disproof via skein lasagna; Kirby 4.18 negative; exotic $B^4$ not embeddable in $S^4$</td><td><span class="tag t-no">unverified</span></td></tr>
+<tr><td>Gluing, sweep operators and skein width in dimension four (90)</td><td>Derived gluing theory for framed Khovanov skein lasagna modules; puncture evaluation of loop surgeries has cohomology of dimension $|H_1(W;\mathbb Z)|$</td><td><span class="tag t-no">unverified</span></td></tr>
+<tr><td>The exact Yamabe invariant of an exotic four-sphere (61)</td><td>$Y(E)=-8\sqrt2\,\pi$, unattained</td><td><span class="tag t-no">unverified</span></td></tr>
+<tr><td>Polynomial monopole degrees and infinitely many exotic four-spheres (57)</td><td>Infinitely many exotic $S^4$s; same for spun lens spaces</td><td><span class="tag t-no">unverified</span></td></tr>
+<tr><td>The connected-sum monoid of smooth homotopy four-spheres (37)</td><td>The monoid $\mathcal S$ has a free cyclic submonoid and is <b>not finitely generated</b></td><td><span class="tag t-no">unverified</span></td></tr>
+<tr><td>A smoothly knotted two-sphere with infinite cyclic knot group (43)</td><td>Disproves the smooth unknotting conjecture for 2-knots (Kirby 1.55(A)); gives an exotic $S^1\times S^3$ not of the form $(S^1\times S^3)\#\Sigma$; universal cover of the knot complement is an exotic $\mathbb R^4$; contradicts Kawauchi's Corollary 1.3 in genus zero</td><td><span class="tag t-no">unverified</span></td></tr>
+</tbody></table></div>
+<p>All six list "OpenAI" as sole author; no human or model is named. The repository README calls the release "raw research data" and warns that results not checked by computer could have issues. In October 2026 OpenAI withdrew some earlier AI-written papers after errors were found (reported by Quanta and MadRobot).</p>
+
+<h2 id="s7">7. The Lean proof: what it certifies</h2>
+<p>The target theorem, in <code>lean/ComparatorChallenges/SmoothPoincare.lean</code> at commit 231fff3: <span class="tag t-ok">read in source</span> (by an earlier check)</p>
+<pre><code>def SmoothConjectureFor (n : ℕ) : Prop :=
+  ∀ (M : Type u) [TopologicalSpace M] [T2Space M] [ChartedSpace (ℝ^n) M]
+    [IsManifold (𝓡 n) ∞ M], M ≃ₕ 𝕊ⁿ → Nonempty (M ≃ₘ⟮𝓡 n, 𝓡 n⟯ 𝕊ⁿ)
+
+theorem smooth_dimension_four_false : ¬ SmoothConjectureFor.{u} 4</code></pre>
+<ul>
+<li><b>Faithful.</b> Boundaryless $C^\infty$ manifold modelled on $\mathbb R^4$, Hausdorff, homotopy equivalent to the unit sphere, with a $C^\infty$ diffeomorphism as the conclusion. Compactness and second countability are not assumed, but they follow: a connected non-compact $n$-manifold has $H_n(\,\cdot\,;\mathbb Z/2)=0$.</li>
+<li><b>The trap that was closed.</b> Mathlib's own version at the pinned commit omits <code>T2Space</code>, which makes it trivially false: $\mathbb R^4$ with a doubled origin is a non-Hausdorff smooth "manifold" homotopy equivalent to $S^4$. OpenAI's statement includes Hausdorffness.</li>
+<li><b>Not written by OpenAI.</b> The definition is character-for-character Google DeepMind's Formal Conjectures entry, with the <code>T2Space</code> fix merged there on Sep 10, 2026, about three months before the result.</li>
+<li><b>Only standard axioms.</b> The comparator config allows <code>propext</code>, <code>Quot.sound</code>, <code>Classical.choice</code>, and no definition holes.</li>
+<li><b>Outside builds.</b> Qiuyu Ren (Stanford), the "Go Check Yourself" audit (with <code>leanchecker</code>, the Rust kernel <code>nanoda</code>, and <code>lean4lean</code>), the Maxirex/TARSKI audit (four kernels) and an "Is it solved?" tracker each report the proof builds and checks with only those axioms. OpenAI's own pull request says Lean and Comparator were not run while preparing it. <span class="tag t-rep">reported</span></li>
+<li><b>A different proof.</b> OpenAI's scope note <code>lean/docs/381.md</code>: "The formalized proof differs from the arguments in the accompanying papers." It shares the torus-filling construction with the Yamabe paper, but rules out a diffeomorphism directly by a nonabelian monopole count, never computing the Yamabe invariant. The homeomorphism to $S^4$ comes from a sphere-recognition theorem inside the development (<code>homeomorphic_of_homotopy</code>), not from a citation of Freedman. <span class="tag t-ok">read in source</span></li>
+</ul>
+
+<h2 id="s8">8. So did they solve it?</h2>
+<p><b>Probably yes, for the headline question; no, for most of the rest.</b></p>
+<ul>
+<li><b>Existence of an exotic $S^4$, i.e. S4PC is false</b>: supported by a kernel-checked Lean proof of a faithful, independently written statement, with four outside parties reporting clean builds. The residual trust is in Lean's kernel (mitigated by several independent kernels) and Mathlib's definitions of manifolds, diffeomorphisms and homotopy equivalence. That is a very strong standard, arguably stronger than a single human referee report. <span class="tag t-rep">reported</span></li>
+<li><b>The papers' own arguments</b>: not machine-checked and not refereed. Paul Wedrich (Hamburg) told Nature his group had "just started to look at the details"; Ciprian Manolescu (Stanford) said the work builds partly on his own and "involves some new ideas" (both as quoted by The Decoder and MadRobot; I could not open Nature's page). Kim Morrison has started a public blueprint to formalize the lasagna route. <span class="tag t-no">unverified</span></li>
+<li><b>Independent corroboration</b>: Nature reports that Levent Alpöge (Anthropic) obtained similar results and did not post them; Alpöge wrote on X that he sent "a monopole argument to pton experts mid november." Not public. <span class="tag t-rep">reported</span></li>
+</ul>
+<div class="note"><b class="lbl">Analyst note</b>The striking thing is the shape of the evidence. Historically, a disproof of S4PC would be a single paper read by a handful of experts over a year. Here the theorem is (reportedly) certified within 48 hours, while <i>understanding</i> lags: no human has yet read the 417,000-line formal proof or the 465 pages in referee depth, and the certified argument is not the one written up in any of the papers. The theorem is likely settled; the mathematics of why is not yet absorbed.</div>
+
+<h2 id="s9">9. Seven aha moments</h2>
+<div class="aha"><h3>1. Homology is blind, so look at what homology cannot see</h3>
+<p>A homotopy 4-sphere has no $H_2$, no line bundles, zero signature. Both routes escape through a door that stays open when $H^2=0$: <b>null-homologous surfaces</b> (Route A) and <b>$SU(2)$ bundles with $c_2\ne0$</b> (Route B). The second Chern number of an $SU(2)$ bundle on a homotopy 4-sphere can be any integer.</p></div>
+<div class="aha"><h3>2. The weakness of $S^4$: everything fits in a ball</h3>
+<p>Any compact configuration in $S^4$ misses a point and so lives in $\mathbb R^4$. So any local, ball-replacement invariant of $S^4$ collapses to scalars. An infinite-dimensional skein module is therefore an obstruction by pure pigeonhole, no computation on $S^4$ needed.</p></div>
+<div class="aha"><h3>3. Two tori compute a character function</h3>
+<p>Two oppositely oriented copies of $S^1\times\gamma$ evaluate to $t(\gamma)=\operatorname{tr}(G)\operatorname{tr}(G^{-1})$ on the $PGL_2$ character variety. A topological object (a surface) becomes an algebraic one (a regular function), and linear independence of $1,t,t^2,\dots$ is just non-constancy of $t$. The hard part is surviving the gluing despite trivial local systems, done by distinguishing rational curves (rigid) from formal arcs (flexible).</p></div>
+<div class="aha"><h3>4. Scalar curvature tells two spheres apart</h3>
+<p>Same topological sphere, two smooth structures: one carries the round metric, $Y=8\sqrt6\,\pi$; the other cannot carry any metric of positive scalar curvature, $Y=-8\sqrt2\,\pi$. The number is not decorative: $128\pi^2=16\cdot8\pi^2$ is (scalar curvature $-4$)$^2$ times the Kähler–Einstein volume of an open algebraic surface.</p></div>
+<div class="aha"><h3>5. One nonzero count gives infinitely many spheres</h3>
+<p>If an invariant is polynomial in connected-sum multiplicities, vanishes on $S^4$ and is nonzero on $E$, then $\#^rE$ are pairwise distinct: a non-constant polynomial cannot take equal values on an arithmetic progression. Contrast $n\ge5$, where homotopy spheres form a <i>finite group</i>. In dimension 4 there is no h-cobordism theorem, so no inverses: the monoid is infinite and not even finitely generated.</p></div>
+<div class="aha"><h3>6. Algebraic geometry manufactures a topological sphere</h3>
+<p>The Yamabe sphere starts from $\overline M_{0,5}$, the moduli space of five points on $\mathbb P^1$. A log-general-type open surface, cut along cusps and closed up with torus fillings, becomes a homotopy 4-sphere, and its Kähler–Einstein metric controls the curvature. Classic LeBrun-style Yamabe computations on surfaces of general type are the precedent.</p></div>
+<div class="aha"><h3>7. Formalization changed the proof, not just checked it</h3>
+<p>The certified argument is not either paper's: it keeps the Yamabe paper's torus fillings but replaces the curvature computation with a direct monopole count, and it gets "homeomorphic to $S^4$" from a recognition theorem inside the development rather than by citing Freedman. Machine verification here was not transcription; it took the most formalizable path to the theorem.</p></div>
+
+<h2 id="s10">10. Open questions</h2>
+<ul>
+<li><b>Smooth 4D Schoenflies conjecture</b>: still open. The Khovanov paper says its exotic balls cannot sit on either side of a smooth $S^3\subset S^4$. Equivalently (Gompf), are the units of the monoid $\mathcal S$ trivial?</li>
+<li>Are the classical candidates (remaining Cappell–Shaneson spheres, Gluck twists) exotic? Can the new invariants decide them?</li>
+<li>Are the knot-bar spheres' own powers $\#^m X_i$ distinct? The monoid paper leaves this open.</li>
+<li>How many smooth structures does $S^4$ have: countably infinite? What is the structure of $\mathcal S$?</li>
+<li>Do surface classes in the skein module survive arbitrary connected sums? The Khovanov paper says it does not know.</li>
+<li>Does every closed smooth 4-manifold admit infinitely many smooth structures (Kirby Problems 4.1, 4.2)?</li>
+<li>Referee-level human verification of the Khovanov and Yamabe routes, and formalization of the lasagna route (Morrison's blueprint; Ren and Wedrich's Khovanov formalization group at IPAM, as reported).</li>
+</ul>
+
+<h2 id="s11">11. Sources and further reading</h2>
+<ul>
+<li>OpenAI, family 381 manuscripts and <a href="https://github.com/openai/math/blob/main/history.md">history.md</a>, <a href="https://github.com/openai/math/blob/main/lean/docs/381.md">Lean scope note 381.md</a>, <a href="https://github.com/openai/math/blob/main/preprints/Exotic-four-spheres-detected-by-Khovanov-homology-December-4-2026/paper.pdf">Khovanov paper PDF</a> (commit 231fff3, Dec 4, 2026). Primary source for §§4–7.</li>
+<li>Google DeepMind, Formal Conjectures, <code>FormalConjectures/Millennium/Poincare.lean</code> (source of the Lean statement).</li>
+<li>Coverage: <a href="https://the-decoder.com/an-openai-model-could-close-a-chapter-in-mathematics-spanning-more-than-a-century-if-its-claimed-proof-holds-up/">The Decoder, Dec 6</a>; <a href="https://madrobot.blog/2026/12/05/openai-smooth-poincare-conjecture-exotic-four-sphere/">MadRobot, Dec 5</a>; <a href="https://i10x.ai/news/openai-smooth-4d-poincare-conjecture-exotic-four-spheres-lean">i10x, Dec 5</a>. Nature's report (Dec 5–6) is quoted via these.</li>
+<li>Background: M. Freedman, <i>The topology of four-dimensional manifolds</i>, J. Diff. Geom. 17 (1982); S. Donaldson, J. Diff. Geom. 18 (1983); R. Gompf and A. Stipsicz, <i>4-Manifolds and Kirby Calculus</i> (AMS, 1999); A. Scorpan, <i>The Wild World of 4-Manifolds</i> (AMS, 2005).</li>
+<li>Khovanov route background: J. Rasmussen, <i>Khovanov homology and the slice genus</i>, Invent. Math. 182 (2010); Freedman–Gompf–Morrison–Walker, <i>Man and machine thinking about the smooth 4-dimensional Poincaré conjecture</i> (2010); Morrison–Walker–Wedrich, skein lasagna modules; Ren–Willis, <i>Khovanov homology and exotic 4-manifolds</i>; C. Manolescu, <i>From knots to four-manifolds</i> (ICM 2026 proceedings).</li>
+<li>Curvature background: C. LeBrun's Yamabe invariant computations for complex surfaces; Gromov–Lawson, Schoen–Yau, Stolz on positive scalar curvature.</li>
+</ul>
+<p class="legend">Not verified by me: the papers' proofs beyond their introductions, the Lean build, and Nature's article text (fetch failed; quoted via secondary outlets). Everything marked <span class="tag t-rep">reported</span> rests on the named parties.</p>
+</main>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+ if(!window.renderMathInElement)return;
+ renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],ignoredTags:['script','noscript','style','textarea','pre','code'],throwOnError:false});
+});
+</script>
+</body>
+</html>
