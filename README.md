@@ -14,6 +14,12 @@ https://az9713.github.io/ai-deep-dives/
 
 ## Pages
 
+### 2026-12-06
+
+| Page | Source |
+| --- | --- |
+| [Unlimited SVG: an OCR model that learned to draw](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-06/unlimited-svg-ocr-learns-to-draw-sam-witteveen.html) | Sam Witteveen |
+
 ### 2026-12-05
 
 | Page | Source |
