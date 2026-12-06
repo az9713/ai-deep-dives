@@ -18,6 +18,7 @@ https://az9713.github.io/ai-deep-dives/
 
 | Page | Source |
 | --- | --- |
+| [MiniMax M4 vs Opus 5.5 on 3D and games: about 3.7x cheaper, 1.7x slower](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-06/minimax-m4-vs-opus-3d-games-stefan-3d-ai.html) | Stefan 3D AI |
 | [Unlimited SVG: an OCR model that learned to draw](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-06/unlimited-svg-ocr-learns-to-draw-sam-witteveen.html) | Sam Witteveen |
 
 ### 2026-12-05
