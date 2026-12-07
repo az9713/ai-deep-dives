@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A caption-grounded recap of the first 30 minutes of Meet Grok Build, with six timestamped workshop screenshots.">
+  <title>Grok Build workshop | AI Deep Dives</title>
+  <style>
+    :root { color-scheme: dark; font: 17px/1.65 system-ui, sans-serif; background: #111219; color: #eeedf4; }
+    body { margin: 0; }
+    main { width: min(56rem, calc(100% - 2rem)); margin: 2.7rem auto 5rem; }
+    h1, h2 { line-height: 1.17; text-wrap: balance; }
+    h1 { font-size: clamp(2.5rem, 7vw, 4.6rem); letter-spacing: -.045em; margin: .35em 0; }
+    h2 { font-size: clamp(1.55rem, 4vw, 2.15rem); margin-top: 2.1em; }
+    a { color: #aee9d4; text-underline-offset: .16em; }
+    a:focus-visible { outline: 2px solid #aee9d4; outline-offset: 4px; }
+    .scope, figcaption { color: #c2c0d0; }
+    .lede { font-size: 1.2rem; max-width: 67ch; }
+    code { color: #f5d7ac; }
+    nav { border-block: 1px solid #373544; padding: .8rem 0; margin-top: 1.8rem; display: flex; flex-wrap: wrap; gap: .35rem 1.1rem; }
+    figure { margin: 1.45em 0 1.9em; }
+    img { display: block; width: 100%; height: auto; border-radius: .45rem; }
+    figcaption { font-size: .91rem; margin: .45rem 0 0; }
+    li + li { margin-top: .45em; }
+  </style>
+</head>
+<body>
+<main>
+  <a href="../../index.html">AI Deep Dives</a>
+  <h1>Meet Grok Build</h1>
+  <p class="scope">Workshop recap · 00:00–30:00 · Timestamped YouTube transcript and six workshop screenshots</p>
+  <p class="lede">Grok Build brings Cursor’s desktop app and the two coding CLIs under one name. The workshop shows three changes that matter in practice: a desktop runtime that stays responsive while agents stream, a terminal that can show and steer parallel work, and Projects that retain shared context across workers and teammates.</p>
+  <p>The host flagged that some features shown were in beta or forthcoming. Performance, usage, and productivity figures below are the team’s internal reports. Screenshots have been cropped and redacted to remove identifying information. <a href="https://www.youtube.com/watch?v=UkbI8NI83zg&amp;t=20s">00:20</a> · <a href="https://www.youtube.com/watch?v=UkbI8NI83zg&amp;t=68s">01:08</a></p>
+  <nav aria-label="Sections">
+    <a href="#agents-window">Agents Window</a>
+    <a href="#rewrite">The rewrite</a>
+    <a href="#terminal">Terminal</a>
+    <a href="#memory">Memory and workflows</a>
+    <a href="#learn">/learn and interoperability</a>
+    <a href="#projects">Team Projects</a>
+  </nav>
+
+  <section id="agents-window">
+    <h2>03:13–07:32 · The Agents Window gets a new runtime</h2>
+    <p>Short, one-off chats had grown into sessions with thousands of turns and dozens or hundreds of pull requests. The redesign had to keep typing and chat switching responsive while local, SSH, and cloud agents streamed concurrently, with lower CPU and memory use.</p>
+    <p>The UI draws and handles input. A background engine owns chat state, networking, formatting, and caches. A separate Agent Host process runs the agent loop, tools, and chat storage. The slide specifies at most one update per frame for the UI. <a href="https://www.youtube.com/watch?v=UkbI8NI83zg&amp;t=384s">06:24</a></p>
+    <figure>
+      <img src="grok-build-workshop-images/arch.jpg" width="929" height="522" alt="Architecture slide showing the original single UI thread and three new components: UI, Engine, and Agent Host.">
+      <figcaption>The division of labor keeps agent execution and chat processing off the renderer. <a href="https://www.youtube.com/watch?v=UkbI8NI83zg&amp;t=400s">Workshop frame at 06:40</a></figcaption>
+    </figure>
+  </section>
+
+  <section id="rewrite">
+    <h2>07:33–14:42 · How the team built the rewrite</h2>
+    <ul>
+      <li><strong>One shared Project.</strong> An early prototype used hundreds of agents and reached roughly 70–80% feature parity in a couple of weeks, with the speaker reporting more than 10× speed on several prototype metrics. A core team of about five continued the rewrite while the existing window kept receiving features. <a href="https://www.youtube.com/watch?v=UkbI8NI83zg&amp;t=453s">07:33</a></li>
+      <li><strong>Corrections became checks.</strong> The team described roughly 150 rules in its framework, including banned code patterns and budgets for timing and caches. A pull request touching the renderer needed a performance benchmark. Agents were expected to run it proactively, and review agents withheld approval if the benchmark was missing. <a href="https://www.youtube.com/watch?v=UkbI8NI83zg&amp;t=655s">10:55</a> · <a href="https://www.youtube.com/watch?v=UkbI8NI83zg&amp;t=826s">13:46</a></li>
+      <li><strong>Features built on the runtime.</strong> The speaker listed Remote Control, Projects, replies, language-server support, Tab, voice, design annotations with batched comments, and computer and browser use. <a href="https://www.youtube.com/watch?v=UkbI8NI83zg&amp;t=726s">12:06</a></li>
+    </ul>
+  </section>
+
+  <section id="terminal">
+    <h2>14:43–17:22 · One terminal UI and Pager Mode</h2>
+    <p>The former Cursor CLI and Grok Build CLI move onto a shared harness. The TUI controls the whole terminal using the alternate screen buffer, which gives it room to display interactive panes. You can inspect a parallel subagent’s full trace, talk to it from its modal, and return to the main session. The presentation also shows an interactive plan renderer, inline images and video, and a dashboard for agent sessions. The speaker described cloud and remote-control sessions in that dashboard as future additions. <a href="https://www.youtube.com/watch?v=UkbI8NI83zg&amp;t=883s">14:43</a> · <a href="https://www.youtube.com/watch?v=UkbI8NI83zg&amp;t=1022s">17:02</a></p>
+    <figure>
+      <img src="grok-build-workshop-images/terminal.jpg" width="929" height="522" loading="lazy" alt="Pager Mode slide showing a subagent trace, an editable plan, inline game artwork, and the agent session dashboard.">
+      <figcaption>Left to right are the subagent trace, plan renderer, inline media, and session dashboard. <a href="https://www.youtube.com/watch?v=UkbI8NI83zg&amp;t=982s">Workshop frame at 16:22</a></figcaption>
+    </figure>
+  </section>
+
+  <section id="memory">
+    <h2>17:23–21:10 · Memory, code mode, and workflows</h2>
+    <p><strong>Memory captures recurring preferences.</strong> In the example, a correction about newly added inline comments became a persistent repository preference. A background process writes local Markdown notes. <code>/dream</code> consolidates notes across sessions, and users can inspect and edit the files. <a href="https://www.youtube.com/watch?v=UkbI8NI83zg&amp;t=1058s">17:38</a></p>
+    <figure>
+      <img src="grok-build-workshop-images/memory.jpg" width="929" height="522" loading="lazy" alt="Memory slide showing a correction about inline comments and the corresponding saved repository preference.">
+      <figcaption>The highlighted correction at the top becomes a durable repository note at the bottom. <a href="https://www.youtube.com/watch?v=UkbI8NI83zg&amp;t=1073s">Workshop frame at 17:53</a></figcaption>
+    </figure>
+    <p><strong>Code mode makes orchestration programmable.</strong> The model can write JavaScript that calls harness functions. It can, for example, define a prompt once and vary its parameters across workers. A dynamic workflow saves a larger procedure as staged JavaScript. The team’s code-review example fans work out across files, checks whether the change addresses the task, and runs another pass for duplication and comment quality. <a href="https://www.youtube.com/watch?v=UkbI8NI83zg&amp;t=1128s">18:48</a> · <a href="https://www.youtube.com/watch?v=UkbI8NI83zg&amp;t=1206s">20:06</a></p>
+    <figure>
+      <img src="grok-build-workshop-images/workflow.jpg" width="929" height="522" loading="lazy" alt="Dynamic Workflows and Code Mode slide with a terminal view of a running workflow.">
+      <figcaption>The terminal shows workflow execution while the slide describes the JavaScript interface to the harness. <a href="https://www.youtube.com/watch?v=UkbI8NI83zg&amp;t=1230s">Workshop frame at 20:30</a></figcaption>
+    </figure>
+  </section>
+
+  <section id="learn">
+    <h2>21:11–25:33 · /learn, Remote Control, and CLI interoperability</h2>
+    <ul>
+      <li><strong><code>/learn</code> reviews the instructions themselves.</strong> It sends workers through prior sessions, compares actual usage with existing skills, spots stale or unused material, and proposes skills for requests users keep repeating. The team’s slide reports about 2,300 input tokens saved per model call by pruning unused entries in its measured example. <a href="https://www.youtube.com/watch?v=UkbI8NI83zg&amp;t=1271s">21:11</a></li>
+      <li><strong><code>/remote</code> exposes a terminal session to mobile control.</strong> The presenter tied this to the desktop and CLI sharing a backend. <a href="https://www.youtube.com/watch?v=UkbI8NI83zg&amp;t=1372s">22:52</a></li>
+      <li><strong>Existing workflows carry forward.</strong> The team described retaining sessions, skills, and models from both predecessor CLIs, and importing settings, MCPs, hooks, and skills from other tools. The demo discussion also describes resuming sessions from another CLI. <a href="https://www.youtube.com/watch?v=UkbI8NI83zg&amp;t=1398s">23:18</a></li>
+    </ul>
+    <figure>
+      <img src="grok-build-workshop-images/learn.jpg" width="929" height="522" loading="lazy" alt="Internal slash-learn results showing token savings, outcomes from flagged stale skill loads, and next-day reuse of new skills.">
+      <figcaption>The three cards measure separate outcomes. The middle card’s 29% refers to flagged skill loads that failed or needed fixes. <a href="https://www.youtube.com/watch?v=UkbI8NI83zg&amp;t=1341s">Workshop frame at 22:21</a></figcaption>
+    </figure>
+  </section>
+
+  <section id="projects">
+    <h2>25:34–30:00 · From one coordinator to multiplayer Projects</h2>
+    <p><strong>Start with a goal and work through the coordinator.</strong> The coordinator starts workers, tracks work across sessions, and can keep tasks moving overnight. The speaker describes reviewing computer-use recordings before inspecting code and using a Project to watch rollout errors so workers can prepare fixes. The team reported roughly 22,000 agents and nearly 8,000 merged PRs for the rewrite, with a core team of about five. <a href="https://www.youtube.com/watch?v=UkbI8NI83zg&amp;t=1549s">25:49</a> · <a href="https://www.youtube.com/watch?v=UkbI8NI83zg&amp;t=1633s">27:13</a></p>
+    <p><strong>Multiplayer adds a shared task list and shared memory.</strong> Each teammate can message their coordinator, see what others are working on, and let agents use the same Project context. The example is an on-call rotation: the incoming person inherits the active tasks and PRs, with less need for a separate briefing. The shared task view also helps people spot duplicate work. <a href="https://www.youtube.com/watch?v=UkbI8NI83zg&amp;t=1726s">28:46</a> · <a href="https://www.youtube.com/watch?v=UkbI8NI83zg&amp;t=1787s">29:47</a></p>
+    <figure>
+      <img src="grok-build-workshop-images/projects.jpg" width="929" height="522" loading="lazy" alt="Team Projects slide calling out teammate invitations, shared context, shared tasks, and coordinator access. Identities in the invite window are masked.">
+      <figcaption>Look for the four callouts around the app: invitations, shared context, shared tasks, and direct coordinator access. <a href="https://www.youtube.com/watch?v=UkbI8NI83zg&amp;t=1748s">Workshop frame at 29:08</a></figcaption>
+    </figure>
+  </section>
+</main>
+</body>
+</html>

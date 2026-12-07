@@ -18,6 +18,7 @@ https://az9713.github.io/ai-deep-dives/
 
 | Page | Source |
 | --- | --- |
+| [Grok Build workshop: Agents Window, terminal, and multiplayer Projects](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-06/grok-build-workshop.html) | Grok Build |
 | [100x Engineer Skill: how the verification loop works](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-06/100x-engineer-skill-ai-labs.html) | AI LABS |
 | [P vs NP and Impagliazzo's five worlds, after the AI proof wave](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-06/p-vs-np-five-worlds-roughgarden-a16z.html) | a16z Frontier |
 | [Inference engineering for coding agents: route first, then optimize the system](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-06/inference-engineering-coding-agents-philip-kiely-baseten.html) | AI Engineer · Baseten |
