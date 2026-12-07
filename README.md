@@ -18,6 +18,7 @@ https://az9713.github.io/ai-deep-dives/
 
 | Page | Source |
 | --- | --- |
+| [AI Samson’s Claude Code and Blender workflow for consistent AI video](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-07/samson-claude-blender-workflow.html) | AI Samson |
 | [Claude Code crash course: build The Oak & Barrel](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-07/claude-code-crash-course-leon-van-zyl.html) | Leon van Zyl |
 
 ### 2026-12-06
