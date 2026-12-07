@@ -18,6 +18,7 @@ https://az9713.github.io/ai-deep-dives/
 
 | Page | Source |
 | --- | --- |
+| [These AI Coding Habits Are Holding Frontier Models Back](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-07/ai-coding-agents-beyond-manual-approval.html) | [Prompt Engineering](https://www.youtube.com/watch?v=aMRrKa24V84) |
 | [HappyWan vs. Seedance 2.5](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-07/happywan-vs-seedance-2-5.html) | [Video review](https://www.youtube.com/watch?v=ipL474G8HrY) |
 | [Where a solo operator can sell AI video](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-07/ai-video-opportunities-solo-rourke-heath.html) | Nate Herk · Rourke Heath |
 | [AI Samson’s Claude Code and Blender workflow for consistent AI video](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-07/samson-claude-blender-workflow.html) | AI Samson |
