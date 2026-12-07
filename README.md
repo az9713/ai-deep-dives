@@ -18,6 +18,7 @@ https://az9713.github.io/ai-deep-dives/
 
 | Page | Source |
 | --- | --- |
+| [HappyWan vs. Seedance 2.5](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-07/happywan-vs-seedance-2-5.html) | [Video review](https://www.youtube.com/watch?v=ipL474G8HrY) |
 | [Where a solo operator can sell AI video](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-07/ai-video-opportunities-solo-rourke-heath.html) | Nate Herk · Rourke Heath |
 | [AI Samson’s Claude Code and Blender workflow for consistent AI video](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-07/samson-claude-blender-workflow.html) | AI Samson |
 | [Claude Code crash course: build The Oak & Barrel](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-07/claude-code-crash-course-leon-van-zyl.html) | Leon van Zyl |
