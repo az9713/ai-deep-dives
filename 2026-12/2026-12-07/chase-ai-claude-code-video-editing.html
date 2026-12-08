@@ -21,7 +21,7 @@ figure{margin:1rem 0 2rem}img{width:100%;height:auto;display:block;border-radius
 <h1>Chase AI’s Six-Step Claude Code Video Editing Workflow</h1>
 <p class="lede">Approve the spoken timing and visual direction before rendering the edit. Then render each beat as a separate clip so revisions only rebuild the affected beat.</p>
 <p class="source">Based on the YouTube transcript of <a href="https://www.youtube.com/watch?v=EYzW3slyG24">The #1 Claude Video Editing Workflow Just Dropped</a>. Screenshots come from the same video. The <a href="https://www.youtube.com/watch?v=EYzW3slyG24&amp;t=75s">first trap at 1:15</a> is reviewing timing only after graphics and sound are in place, when changes require more rework.</p>
-<p class="source">The prompt callouts paraphrase Chase’s spoken examples from the captions. The rough-cut and storyboard requests are both part of his setup prompt. The screenshots show the review tools and their outputs.</p>
+<p class="source">Each callout includes a short verbatim excerpt from the YouTube captions and a timestamp. The accompanying summaries paraphrase the longer instructions. The rough-cut and storyboard requests both appear in the setup prompt.</p>
 </header>
 <nav aria-label="Workflow steps"><a href="#setup">1. Setup</a><a href="#rough-cut">2. Rough cut</a><a href="#storyboard">3. Storyboard</a><a href="#edit">4. Edit and notes</a><a href="#sound">5. Sound design</a><a href="#render">6. Final render</a></nav>
 <section id="setup">
@@ -30,6 +30,9 @@ figure{margin:1rem 0 2rem}img{width:100%;height:auto;display:block;border-radius
 <p>Chase uses <strong>faster-whisper</strong> for word-level timestamps, <strong>HyperFrames</strong> for code-driven motion graphics, <strong>Playwright</strong> for screenshots used in visual checks, and <strong>FFmpeg</strong> for cutting, cropping, and assembling video.</p>
 <p class="source"><a href="https://www.youtube.com/watch?v=EYzW3slyG24&amp;t=233s">3:53 · Toolchain</a> · <a href="https://www.youtube.com/watch?v=EYzW3slyG24&amp;t=273s">4:33 · Setup</a></p>
 <aside class="prompt"><h3>Chase’s setup prompt</h3>
+<p><strong>Verbatim caption excerpt</strong> <q>until I&#x27;ve approved both</q> <a href="https://www.youtube.com/watch?v=EYzW3slyG24&amp;t=390s">6:30</a></p>
+<p>Spoken setup prompt. Chase asks for a rough cut and a parallel storyboard, with approval of both before rendering.</p>
+<h4>Paraphrased instructions</h4>
 <p><strong>Identify the footage and set the style.</strong> The footage to edit is in the RAW folder. Use these references and follow this creative direction. If one reference is the target, match the look of that video. <span class="source"><a href="https://www.youtube.com/watch?v=EYzW3slyG24&amp;t=337s">5:37–6:01</a></span></p>
 <p><strong>Queue both drafts.</strong> Strip dead air and filler from the footage. Show me a rough-cut player in the browser pane so I can trim it myself. While I review the cut, plan the motion graphics beat by beat and anchor them to my spoken words. Wait for my approval of both drafts before rendering the edit. <span class="source"><a href="https://www.youtube.com/watch?v=EYzW3slyG24&amp;t=361s">6:01–6:30</a></span></p>
 </aside>
@@ -39,6 +42,9 @@ figure{margin:1rem 0 2rem}img{width:100%;height:auto;display:block;border-radius
 <p>Claude removes dead air and filler from the original recording. Listen through the cut in the browser pane and adjust trims on the waveform timeline. Chase checks for clipped words, pauses worth keeping, and lip-sync problems. If your camera and microphone record separately, he suggests clapping at the start to give both tracks a common sync point. Approve the cut once the timing sounds natural.</p>
 <p class="source"><a href="https://www.youtube.com/watch?v=EYzW3slyG24&amp;t=392s">6:32 · Rough cut</a></p>
 <aside class="prompt"><h3>Chase’s rough-cut instructions</h3>
+<p><strong>Verbatim caption excerpt</strong> <q>I&#x27;ve approved the rough cut</q> <a href="https://www.youtube.com/watch?v=EYzW3slyG24&amp;t=474s">7:54</a></p>
+<p>Spoken approval example. The cut itself is requested during setup. No separate rough-cut prompt is dictated in the rough-cut chapter. The screenshot shows the review player.</p>
+<h4>Paraphrased instructions</h4>
 <p><strong>The rough-cut request is part of setup.</strong> Remove dead air and fillers, then show the cut in a browser player with a timeline I can trim manually. <span class="source"><a href="https://www.youtube.com/watch?v=EYzW3slyG24&amp;t=361s">6:01–6:19</a></span></p>
 <p><strong>Approve after listening.</strong> I’ve approved the rough cut. <span class="source"><a href="https://www.youtube.com/watch?v=EYzW3slyG24&amp;t=474s">7:54–8:02</a></span></p>
 <p><strong>If using separate camera and mic recordings.</strong> Check whether the picture and audio are in sync. <span class="source"><a href="https://www.youtube.com/watch?v=EYzW3slyG24&amp;t=490s">8:10–8:19</a></span></p>
@@ -50,6 +56,9 @@ figure{margin:1rem 0 2rem}img{width:100%;height:auto;display:block;border-radius
 <p>Claude divides the transcript into beats, each a short stretch with a distinct visual idea. Each beat has timing, spoken words, on-screen directions, and a few stills. Chase describes a draft of 53 beats for a ten-minute video. He shows how to request a brighter treatment for the code-and-chat view in beat 10 and replace a full-screen face shot in beat 11. Changing the stills and plan is cheaper than generating the clips and revising afterward.</p>
 <p class="source"><a href="https://www.youtube.com/watch?v=EYzW3slyG24&amp;t=514s">8:34 · Storyboard</a></p>
 <aside class="prompt"><h3>Chase’s storyboard prompt and example notes</h3>
+<p><strong>Verbatim caption excerpt</strong> <q>very muddied</q> <a href="https://www.youtube.com/watch?v=EYzW3slyG24&amp;t=570s">9:30</a></p>
+<p>Spoken feedback on beat 10, which shows chat and code. Chase gives beat-specific notes here. The original storyboard request is part of setup, and this chapter gives no new standalone storyboard prompt. The screenshot shows the storyboard output.</p>
+<h4>Paraphrased instructions</h4>
 <p><strong>Start the storyboard in parallel.</strong> While I review the cut, plan the graphics one beat at a time and tie each visual to the words I say so my trims don’t throw off the timing. <span class="source"><a href="https://www.youtube.com/watch?v=EYzW3slyG24&amp;t=379s">6:19–6:30</a></span></p>
 <p><strong>Beat 10.</strong> The chat-and-code scene looks muddy against the dark background. Can you change how it looks? <span class="source"><a href="https://www.youtube.com/watch?v=EYzW3slyG24&amp;t=562s">9:22–9:30</a></span></p>
 <p><strong>Beat 11.</strong> Change the framing here so my face doesn’t take up the whole screen. <span class="source"><a href="https://www.youtube.com/watch?v=EYzW3slyG24&amp;t=570s">9:30–9:39</a></span></p>
@@ -61,6 +70,9 @@ figure{margin:1rem 0 2rem}img{width:100%;height:auto;display:block;border-radius
 <p>Claude renders every approved beat as its own clip with HyperFrames. A fresh subagent inspects rendered frames for visual defects. Then you watch the assembled preview, jump between beats, and leave notes at exact times. Chase batches those notes and asks Claude to apply them together. If you change a graphic in a 15-second beat, Claude can rebuild that clip alone. The review player shown here has 46 beats.</p>
 <p class="source"><a href="https://www.youtube.com/watch?v=EYzW3slyG24&amp;t=644s">10:44 · Edit and notes</a></p>
 <aside class="prompt"><h3>Chase’s edit prompt and review notes</h3>
+<p><strong>Verbatim caption excerpt</strong> <q>every beat as its own clip</q> <a href="https://www.youtube.com/watch?v=EYzW3slyG24&amp;t=652s">10:52</a></p>
+<p>Spoken instruction from the edit prompt. The screenshot shows the beat player where Chase can review the edit and leave notes.</p>
+<h4>Paraphrased instructions</h4>
 <p><strong>Build and verify the edit.</strong> Use HyperFrames to build the approved storyboard. Render a separate clip for each beat so a change only requires rendering that beat again. Ask a fresh subagent who didn’t build it to check the rendered frames. Open the whole edit in the browser pane with a beat timeline that lets me jump to a beat and leave a note at a precise time. <span class="source"><a href="https://www.youtube.com/watch?v=EYzW3slyG24&amp;t=652s">10:52–11:18</a></span></p>
 <p><strong>Example note.</strong> Add more motion at this point. <span class="source"><a href="https://www.youtube.com/watch?v=EYzW3slyG24&amp;t=802s">13:22</a></span></p>
 <p><strong>Apply notes in a batch.</strong> I’ve left notes in the player. Go through them and apply the changes. <span class="source"><a href="https://www.youtube.com/watch?v=EYzW3slyG24&amp;t=808s">13:28–13:43</a></span></p>
@@ -72,6 +84,9 @@ figure{margin:1rem 0 2rem}img{width:100%;height:auto;display:block;border-radius
 <p>Chase prefers giving Claude a library such as Earshot to relying on its generated sound effects. He suggests making a browser player to audition the library and keeping about 10–15 effects you’d actually use. After picture approval, have Claude place sounds from the shortlist in the same review player so you can hear them against the edit.</p>
 <p class="source"><a href="https://www.youtube.com/watch?v=EYzW3slyG24&amp;t=896s">14:56 · Sound design</a></p>
 <aside class="prompt"><h3>Chase’s sound design prompts</h3>
+<p><strong>Verbatim caption excerpt</strong> <q>the picture is approved</q> <a href="https://www.youtube.com/watch?v=EYzW3slyG24&amp;t=974s">16:14</a></p>
+<p>Spoken opening of the sound-design prompt.</p>
+<h4>Paraphrased instructions</h4>
 <p><strong>Choose the sound source.</strong> Use Earshot as the sound library for our effects. <span class="source"><a href="https://www.youtube.com/watch?v=EYzW3slyG24&amp;t=925s">15:25–15:33</a></span></p>
 <p><strong>Apply effects after picture approval.</strong> I’ve approved the picture. Use the sound library I gave you to add effects and put them in the same video player so I can listen through. <span class="source"><a href="https://www.youtube.com/watch?v=EYzW3slyG24&amp;t=974s">16:14–16:28</a></span></p>
 </aside>
@@ -81,6 +96,9 @@ figure{margin:1rem 0 2rem}img{width:100%;height:auto;display:block;border-radius
 <p>Specify the target, such as 4K at 30 fps or 1080p. Ask Claude to inspect your hardware and choose a render path that suits it. Chase’s example is a capable NVIDIA GPU sitting idle while Claude defaults to a slow CPU path. The finished video goes in the deliverables folder.</p>
 <p class="source"><a href="https://www.youtube.com/watch?v=EYzW3slyG24&amp;t=988s">16:28 · Final render</a></p>
 <aside class="prompt"><h3>Chase’s final render prompt</h3>
+<p><strong>Verbatim caption excerpt</strong> <q>check my hardware</q> <a href="https://www.youtube.com/watch?v=EYzW3slyG24&amp;t=1014s">16:54</a></p>
+<p>Spoken instruction from the final-render prompt.</p>
+<h4>Paraphrased instructions</h4>
 <p><strong>Set the target and ask for a hardware check.</strong> The edit is finished. I want to export at 4K and 30 fps, or at 1080p. Inspect my hardware and research the best way to render at the target I choose. <span class="source"><a href="https://www.youtube.com/watch?v=EYzW3slyG24&amp;t=1006s">16:46–17:02</a></span></p>
 </aside>
 </section>
