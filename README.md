@@ -14,6 +14,12 @@ https://az9713.github.io/ai-deep-dives/
 
 ## Pages
 
+### 2026-12-08
+
+| Page | Source |
+| --- | --- |
+| [12 Claude projects from RoboNuggets](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-08/12-claude-projects-robonuggets.html) | [RoboNuggets](https://www.youtube.com/watch?v=XGyc4Q7wAVE) |
+
 ### 2026-12-07
 
 | Page | Source |
