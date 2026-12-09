@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="Timestamped prompts from a Google Colab MCP tutorial covering six cloud GPU workflows in T3 Code.">
+  <title>Google Colab MCP Workflow Prompts | AI Deep Dives</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --background: #0f172a;
+      --panel: #182437;
+      --quote: #101a2c;
+      --line: #35465d;
+      --text: #e2e8f0;
+      --muted: #b1c0d4;
+      --accent: #5eead4;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--background); color: var(--text); font: 1rem/1.65 system-ui, sans-serif; }
+    main { max-width: 56rem; margin: auto; padding: clamp(1.2rem, 4vw, 3rem) clamp(1rem, 4vw, 2.5rem) 4rem; }
+    a { color: var(--accent); text-underline-offset: .2em; }
+    a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+    h1 { margin: 1rem 0 .65rem; font-size: clamp(2rem, 5vw, 3.55rem); line-height: 1.09; letter-spacing: -.035em; }
+    h2 { margin: 2.6rem 0 .8rem; line-height: 1.2; }
+    h3 { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .2rem 1rem; margin: 0 0 .7rem; font-size: 1.1rem; }
+    p { margin-block: .6rem; }
+    .lede { font-size: 1.12rem; color: var(--muted); }
+    .note { color: var(--muted); font-size: .94rem; }
+    .sources { display: flex; flex-wrap: wrap; gap: .4rem 1.25rem; margin-block: .85rem 1.2rem; }
+    nav ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); gap: .3rem 1rem; margin: 0; padding: 0; list-style: none; }
+    nav a { display: inline-block; padding: .15rem 0; }
+    nav a span { color: var(--muted); margin-right: .45em; }
+    article { scroll-margin-top: 1rem; background: var(--panel); border: 1px solid var(--line); border-radius: .75rem; margin: .9rem 0; padding: clamp(.9rem, 3vw, 1.4rem); }
+    article:target { border-color: var(--accent); }
+    blockquote { margin: 0; background: var(--quote); border-left: 3px solid var(--accent); padding: .85rem 1rem; border-radius: 0 .4rem .4rem 0; }
+    blockquote p { margin: 0; }
+    article .note { margin-bottom: 0; }
+    .timestamp, nav a span { font: .95rem ui-monospace, monospace; white-space: nowrap; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { text-align: left; vertical-align: top; padding: .55rem .7rem; border-bottom: 1px solid var(--line); }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <a href="../../index.html">AI Deep Dives index</a>
+      <h1>Google Colab MCP Workflow Prompts</h1>
+      <p class="lede">Nine prompts read aloud across T3 Code setup and six cloud GPU workflows, with links to the source timestamps.</p>
+      <p class="sources"><a href="https://www.youtube.com/watch?v=p8z7mUx4uck">Watch the tutorial</a><a href="https://github.com/googlecolab/colab-mcp">Google Colab MCP repository</a></p>
+      <p class="note">Prompt wording comes from the supplied transcript. Caption breaks, punctuation, and obvious transcription errors were cleaned up. Folder names are the generic names spoken in the examples.</p>
+    </header>
+
+    <nav aria-labelledby="contents">
+      <h2 id="contents">Jump to a prompt</h2>
+      <ul>
+        <li><a href="#install-t3-code"><span>01:25</span> Install T3 Code</a></li>
+        <li><a href="#restore-video"><span>02:03</span> Restore blurry footage to 4K at 60 fps</a></li>
+        <li><a href="#clean-and-clone-voice"><span>04:06</span> Clean a recording and clone a voice</a></li>
+        <li><a href="#vertical-shorts"><span>05:52</span> Turn one video into three vertical Shorts</a></li>
+        <li><a href="#invoice-ocr"><span>07:24</span> Extract and reconcile scanned invoices</a></li>
+        <li><a href="#edit-video"><span>10:12</span> Edit and render a video on Colab</a></li>
+        <li><a href="#trade-show-booth"><span>13:15</span> Design and animate a 3D trade-show booth</a></li>
+        <li><a href="#floor-plan-tour"><span>13:49</span> Turn a floor plan into a 4K property tour</a></li>
+        <li><a href="#cabinet-assembly"><span>14:21</span> Animate step-by-step cabinet assembly</a></li>
+      </ul>
+    </nav>
+
+    <section aria-labelledby="spoken">
+      <h2 id="spoken">Prompts read aloud</h2>
+      <article id="install-t3-code">
+        <h3>Install T3 Code <a class="timestamp" href="https://www.youtube.com/watch?v=p8z7mUx4uck&amp;t=85s"><time datetime="PT85S">01:25</time></a></h3>
+        <blockquote><p>Install this for me.</p></blockquote>
+        <p class="note">Paste the T3 Code repository into the chat first. The request refers to that repository.</p>
+      </article>
+
+      <article id="restore-video">
+        <h3>Restore blurry footage to 4K at 60 fps <a class="timestamp" href="https://www.youtube.com/watch?v=p8z7mUx4uck&amp;t=123s"><time datetime="PT123S">02:03</time></a></h3>
+        <blockquote><p>Take the blurry clip in my old video folder and restore it to a sharp 4K at 60 frames per second. Use real AI upscaling and face restoration rather than a basic resize and smooth out the choppy motion between frames. Run this on my Google Colab GPU when resources are available.</p></blockquote>
+        <p class="note">The presenter also asks the agent to save the clip. The destination is unspecified in the transcript.</p>
+      </article>
+
+      <article id="clean-and-clone-voice">
+        <h3>Clean a recording and clone a voice <a class="timestamp" href="https://www.youtube.com/watch?v=p8z7mUx4uck&amp;t=246s"><time datetime="PT246S">04:06</time></a></h3>
+        <blockquote><p>Take the noisy recording in my voice folder and separate my clean voice from the background music. Then open Voice Studio, clone my voice from the 30-second sample into a saved profile and have it read my script. Run this on my Google Cloud GPU when resources are available. Save both the clean audio files to my finished folder and show me the time and cost in cents.</p></blockquote>
+      </article>
+
+      <article id="vertical-shorts">
+        <h3>Turn one video into three vertical Shorts <a class="timestamp" href="https://www.youtube.com/watch?v=p8z7mUx4uck&amp;t=352s"><time datetime="PT352S">05:52</time></a></h3>
+        <blockquote><p>Take the video in my video folder, transcribe it word by word, and pick the three strongest self-contained moments to cut into vertical shorts. Track my face so I stay centered in every frame and add bold, readable captions below my face with the active word highlighted. Run this on my Google Colab GPU whenever resources are available and save all three shorts to my finished folder and show me the time and cost in cents.</p></blockquote>
+      </article>
+
+      <article id="invoice-ocr">
+        <h3>Extract and reconcile scanned invoices <a class="timestamp" href="https://www.youtube.com/watch?v=p8z7mUx4uck&amp;t=444s"><time datetime="PT444S">07:24</time></a></h3>
+        <blockquote><p>Take the scanned invoices in this folder and read every page with AI text recognition, pulling out the vendor, date, line items, tax, and total from each one. Double check that the math on every invoice adds up. Then run this on my Google Cloud GPU so nothing goes to an outside website. Save one clean spreadsheet to my finished folder and show me the grand total, time, and cost in cents.</p></blockquote>
+      </article>
+
+      <article id="edit-video">
+        <h3>Edit and render a video on Colab <a class="timestamp" href="https://www.youtube.com/watch?v=p8z7mUx4uck&amp;t=612s"><time datetime="PT612S">10:12</time></a></h3>
+        <blockquote><p>Go pull the original file from the original folder. And then transcribe and clean all the audio using my Google Cloud GPU. Cut out the retakes and dead air, blur any sensitive details on screen, and add simple motion cards with HyperFrames. For custom B-roll clips, use my Higgsfield MCP so the edit feels less formulaic. Then render the finished video on Colab as well.</p></blockquote>
+        <p class="note">The presenter says to name the screen-recording software in the request. The narration also describes checking lip sync and requesting a timing and cost breakdown.</p>
+      </article>
+
+      <article id="trade-show-booth">
+        <h3>Design and animate a 3D trade-show booth <a class="timestamp" href="https://www.youtube.com/watch?v=p8z7mUx4uck&amp;t=795s"><time datetime="PT795S">13:15</time></a></h3>
+        <blockquote><p>Design a 20 × 20 trade show booth in Forma with a hanging sign, demo wall, four kiosks, and a back lounge. Render the 3D sweeps in Blender on Colab. Then turn them into conventional hall photos, animate a walkthrough with the Higgsfield MCP and upscale to 4K on Colab.</p></blockquote>
+        <p class="note">The caption reads “conventional hall photos.” The booth context suggests “convention hall photos.”</p>
+      </article>
+
+      <article id="floor-plan-tour">
+        <h3>Turn a floor plan into a 4K property tour <a class="timestamp" href="https://www.youtube.com/watch?v=p8z7mUx4uck&amp;t=829s"><time datetime="PT829S">13:49</time></a></h3>
+        <blockquote><p>Build a clean 3D model of this two-level floor plan in Forma and render room angles in Blender on Colab. Turn those frames into daytime photos and animate a walkthrough and upscale to 4K on Colab.</p></blockquote>
+        <p class="note">Attach a floor plan or property photos, per the narration.</p>
+      </article>
+
+      <article id="cabinet-assembly">
+        <h3>Animate step-by-step cabinet assembly <a class="timestamp" href="https://www.youtube.com/watch?v=p8z7mUx4uck&amp;t=861s"><time datetime="PT861S">14:21</time></a></h3>
+        <blockquote><p>Model every panel, shelf, door, and hinge of this cabinet in Forma. Then animate a clean step-by-step 3D assembly video in Blender on my Colab GPU, showing exactly how each piece snaps together.</p></blockquote>
+        <p class="note">Attach photos of the assembly instructions, per the narration.</p>
+      </article>
+    </section>
+
+    <section aria-labelledby="described">
+      <h2 id="described">Requests described in the narration</h2>
+      <table>
+        <thead><tr><th scope="col">Timestamp</th><th scope="col">Summarized request</th></tr></thead>
+        <tbody>
+          <tr><td><a class="timestamp" href="https://www.youtube.com/watch?v=p8z7mUx4uck&amp;t=44s"><time datetime="PT44S">00:44</time></a> · <a class="timestamp" href="https://www.youtube.com/watch?v=p8z7mUx4uck&amp;t=572s"><time datetime="PT572S">09:32</time></a></td><td>Install and configure Colab MCP on the laptop and check that it works with the existing Google subscription.</td></tr>
+          <tr><td><a class="timestamp" href="https://www.youtube.com/watch?v=p8z7mUx4uck&amp;t=161s"><time datetime="PT161S">02:41</time></a></td><td>If a GPU is unavailable, ask the agent to keep retrying for 10–15 minutes.</td></tr>
+          <tr><td><a class="timestamp" href="https://www.youtube.com/watch?v=p8z7mUx4uck&amp;t=196s"><time datetime="PT196S">03:16</time></a></td><td>Launch the open-source Voice Studio app on the cloud GPU.</td></tr>
+          <tr><td><a class="timestamp" href="https://www.youtube.com/watch?v=p8z7mUx4uck&amp;t=270s"><time datetime="PT270S">04:30</time></a></td><td>Ask Gemini how many Colab Compute Units are included in the current plan.</td></tr>
+          <tr><td><a class="timestamp" href="https://www.youtube.com/watch?v=p8z7mUx4uck&amp;t=318s"><time datetime="PT318S">05:18</time></a></td><td>Transcribe the video and use waveform analysis to distinguish speech from breathing when selecting clips.</td></tr>
+          <tr><td><a class="timestamp" href="https://www.youtube.com/watch?v=p8z7mUx4uck&amp;t=421s"><time datetime="PT421S">07:01</time></a></td><td>Use Python to anonymize names in documents before passing them to an AI chat. Restore the real names in the finished result.</td></tr>
+          <tr><td><a class="timestamp" href="https://www.youtube.com/watch?v=p8z7mUx4uck&amp;t=688s"><time datetime="PT688S">11:28</time></a></td><td>Ask for a table of elapsed time and compute cost for each editing stage.</td></tr>
+          <tr><td><a class="timestamp" href="https://www.youtube.com/watch?v=p8z7mUx4uck&amp;t=754s"><time datetime="PT754S">12:34</time></a></td><td>Have Gemini write down the exact room or product measurements for Forma to turn into a 3D asset.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section aria-labelledby="examples">
+      <h2 id="examples">Examples without a spoken prompt</h2>
+      <ul>
+        <li>Render a café space once on Colab, then show a client three versions of the buildout. <a class="timestamp" href="https://www.youtube.com/watch?v=p8z7mUx4uck&amp;t=879s"><time datetime="PT879S">14:39</time></a></li>
+        <li>Turn a rough 3D bottle render into a finished luxury product ad. <a class="timestamp" href="https://www.youtube.com/watch?v=p8z7mUx4uck&amp;t=890s"><time datetime="PT890S">14:50</time></a></li>
+      </ul>
+      <p>The presenter says the video description links to longer versions of the prompts. <a class="timestamp" href="https://www.youtube.com/watch?v=p8z7mUx4uck&amp;t=913s"><time datetime="PT913S">15:13</time></a></p>
+    </section>
+  </main>
+</body>
+</html>
