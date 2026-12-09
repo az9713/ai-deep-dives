@@ -18,6 +18,7 @@ https://az9713.github.io/ai-deep-dives/
 
 | Page | Source |
 | --- | --- |
+| [What AI can automate in video editing](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-08/ai-video-editing-scarlet.html) | [Video](https://www.youtube.com/watch?v=FKAAgghZliI) |
 | [12 Claude projects from RoboNuggets](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-08/12-claude-projects-robonuggets.html) | [RoboNuggets](https://www.youtube.com/watch?v=XGyc4Q7wAVE) |
 
 ### 2026-12-07

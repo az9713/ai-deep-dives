@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="A timestamped, transcript-grounded look at AI-assisted video editing, human review, and the workflow behind Scarlet.">
+  <title>What AI can automate in video editing | AI Deep Dives</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --background: #0f172a;
+      --panel: #172235;
+      --border: #334155;
+      --text: #e2e8f0;
+      --muted: #bdc9d9;
+      --accent: #5eead4;
+      --heading: #fdba74;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--background);
+      color: var(--text);
+      font: 1rem/1.65 system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+    main { max-width: 52rem; margin: 0 auto; padding: 2rem 1rem 4rem; }
+    a { color: var(--accent); text-underline-offset: 0.18em; }
+    a:focus-visible { outline: 2px solid var(--heading); outline-offset: 4px; }
+    header { margin: 2.4rem 0 2rem; }
+    header p { max-width: 68ch; }
+    h1, h2, h3 { line-height: 1.2; }
+    h1 { margin: 0 0 1rem; font-size: clamp(2.25rem, 6vw, 3.75rem); letter-spacing: -0.045em; }
+    h2 { color: var(--heading); font-size: 1.35rem; margin: 2.25rem 0 1rem; }
+    h3 { margin: 0; font-size: 1.15rem; }
+    .lede { font-size: 1.14rem; }
+    .card, .note { background: var(--panel); border: 1px solid var(--border); border-radius: 0.65rem; }
+    .card { padding: 1rem 1.15rem; margin-bottom: 0.75rem; }
+    .card p { margin: 0.65rem 0 0; }
+    .card .sources { font-size: 0.9rem; }
+    .time {
+      display: inline-block;
+      margin-top: 0.45rem;
+      font-size: 0.9rem;
+      font-variant-numeric: tabular-nums;
+    }
+    .note { padding: 0 1.15rem 1rem; margin-top: 2rem; }
+    .note h2 { margin: 1.15rem 0 0.55rem; }
+    .note p { margin: 0; }
+    .source-note { color: var(--muted); font-size: 0.9rem; margin-top: 2rem; }
+  </style>
+</head>
+<body>
+  <main>
+    <nav aria-label="Site"><a href="../../">AI Deep Dives index</a></nav>
+
+    <header>
+      <h1>What AI can automate in video editing</h1>
+      <p class="lede">AI can handle much of the first pass. The editor still decides what to keep, how to pace it, and whether the story works. The presenter explains how his YouTube team now uses an agent for the first cut and reviews its decisions before publishing.</p>
+      <p><a href="https://www.youtube.com/watch?v=FKAAgghZliI">Watch the source video</a></p>
+    </header>
+
+    <section aria-labelledby="summary">
+      <h2 id="summary">Timestamped summary</h2>
+
+      <article class="card">
+        <h3>Agents drive the editing tools</h3>
+        <a class="time" href="https://www.youtube.com/watch?v=FKAAgghZliI&amp;t=47s" aria-label="Watch Agents drive the editing tools, 0:47 to 2:08">0:47–2:08</a>
+        <p>An agent can edit existing footage by operating other tools. The presenter cites a launch video made with Fable using FFmpeg, Figma, and Remotion, spanning tasks such as transcription, color grading, and graphics.</p>
+      </article>
+
+      <article class="card">
+        <h3>First cut, then review</h3>
+        <a class="time" href="https://www.youtube.com/watch?v=FKAAgghZliI&amp;t=316s" aria-label="Watch First cut, then review, 5:16 to 7:54">5:16–7:54</a>
+        <p>The agent finds silences and retakes and cuts them. A human reviews each cut. The agent can also suggest zooms and B-roll or take a first pass at placing them. The editor decides what to keep. Earlier in the channel’s history, an hour of recording could take five to seven hours to edit.</p>
+      </article>
+
+      <article class="card">
+        <h3>The editor becomes a creative director</h3>
+        <a class="time" href="https://www.youtube.com/watch?v=FKAAgghZliI&amp;t=482s" aria-label="Watch The editor becomes a creative director, 8:02 to 10:48">8:02–10:48</a>
+        <p>The presenter draws a parallel with AI-assisted software development. As agents take on more execution, editors can spend more time directing the work, checking results, and deciding how to make the footage clear and compelling.</p>
+      </article>
+
+      <article class="card">
+        <h3>How far automation goes depends on the format</h3>
+        <a class="time" href="https://www.youtube.com/watch?v=FKAAgghZliI&amp;t=743s" aria-label="Watch How far automation goes depends on the format, 12:23 to 14:26">12:23–14:26</a>
+        <p>A recurring talking-head video, podcast, or tutorial follows recognizable editing conventions. A feature film involves more interdependent decisions about what to show, when to reveal it, and how long a shot should hold. The presenter expects repeatable formats to be easier to automate end to end.</p>
+      </article>
+
+      <article class="card">
+        <h3>Who judges which ideas are worth keeping?</h3>
+        <a class="time" href="https://www.youtube.com/watch?v=FKAAgghZliI&amp;t=874s" aria-label="Watch Who judges which ideas are worth keeping, 14:34 to 17:10">14:34–17:10</a>
+        <p>The presenter argues that generating many variations leaves someone with the work of selecting the meaningful ones. His team counters with AlphaGo’s unconventional Move 37, which helped it win the second game of its 2016 match. The segment also mentions the Riemann Hypothesis. The Clay Mathematics Institute acknowledged the announcement of a formally verified proof and said it would monitor the work toward rigorous human understanding.</p>
+        <p class="sources"><a href="https://deepmind.google/research/alphago/">Google DeepMind’s account of Move 37</a> · <a href="https://www.claymath.org/news/millennium-prize-problems-update/">Clay Mathematics Institute’s update</a></p>
+      </article>
+
+      <article class="card">
+        <h3>Editing jobs, training, and Scarlet</h3>
+        <a class="time" href="https://www.youtube.com/watch?v=FKAAgghZliI&amp;t=1165s" aria-label="Watch Editing jobs and training, 19:25 to 24:46">19:25–24:46</a>
+        <p>The presenter predicts fewer editors per video and sees room for more projects as production costs fall. He acknowledges that attention is limited and expects junior editors to learn more about pacing and storytelling from senior editors.</p>
+        <p>He says his team used <strong>Scarlet</strong> to edit this video. Scarlet is an open-source editor in which an agent changes the cut list and the editor can preview, adjust, or undo those changes.</p>
+        <p class="sources"><a href="https://www.youtube.com/watch?v=FKAAgghZliI&amp;t=1458s">Jump to the Scarlet segment at 24:18</a> · <a href="https://github.com/Forward-Future/scarlet">Scarlet repository</a></p>
+      </article>
+    </section>
+
+    <aside class="note" aria-labelledby="next">
+      <h2 id="next">What’s next</h2>
+      <p>How much time does an agent save once the editor has reviewed its work? The presenter gives a historical manual-editing baseline. A comparison using the same raw footage could measure time to an approved cut, how often the editor reverses an AI cut, and which reversals restore meaning or pacing.</p>
+    </aside>
+
+    <footer class="source-note">Based on the source video’s timestamped transcript.</footer>
+  </main>
+</body>
+</html>
