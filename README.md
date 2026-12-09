@@ -18,6 +18,7 @@ https://az9713.github.io/ai-deep-dives/
 
 | Page | Source |
 | --- | --- |
+| [Moonbase demos with Grok Bot and Grok Build](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-09/moonbase-grok-workshop.html) | [Video](https://www.youtube.com/watch?v=0NLQWzSFz_k) |
 | [Build a 3D scrolling website with Nano Banana 3](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-09/nano-banana-3-scroll-website.html) | [Video](https://www.youtube.com/watch?v=c9K_dIDFLrU) |
 
 ### 2026-12-08
