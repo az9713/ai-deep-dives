@@ -47,6 +47,17 @@
     .note { padding: 0 1.15rem 1rem; margin-top: 2rem; }
     .note h2 { margin: 1.15rem 0 0.55rem; }
     .note p { margin: 0; }
+    .evidence { margin: 1.25rem 0 0; }
+    .evidence h4 { margin: 0 0 0.65rem; font-size: 1rem; }
+    figure { margin: 0 0 0.85rem; }
+    figure img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+      border: 1px solid var(--border);
+      border-radius: 0.35rem;
+    }
+    figcaption { color: var(--muted); font-size: 0.9rem; margin-top: 0.45rem; }
     .source-note { color: var(--muted); font-size: 0.9rem; margin-top: 2rem; }
   </style>
 </head>
@@ -67,12 +78,32 @@
         <h3>Agents drive the editing tools</h3>
         <a class="time" href="https://www.youtube.com/watch?v=FKAAgghZliI&amp;t=47s" aria-label="Watch Agents drive the editing tools, 0:47 to 2:08">0:47–2:08</a>
         <p>An agent can edit existing footage by operating other tools. The presenter cites a launch video made with Fable using FFmpeg, Figma, and Remotion, spanning tasks such as transcription, color grading, and graphics.</p>
+
+        <section class="evidence" aria-labelledby="visible-examples">
+          <h4 id="visible-examples">On-screen examples and references</h4>
+
+          <figure>
+            <a href="ai-video-editing-scarlet-images/01m00s-fable-examples.jpg"><img src="ai-video-editing-scarlet-images/01m00s-fable-examples.jpg" width="850" height="307" alt="Three redacted social posts with video previews shown during the Fable 5.2 discussion"></a>
+            <figcaption>The montage shows creator examples. The left post reports that Fable 5.2 edited a video in 40 minutes. The other two show video outputs. <a href="https://www.youtube.com/watch?v=FKAAgghZliI&amp;t=60s">Watch at 1:00</a></figcaption>
+          </figure>
+
+          <figure>
+            <a href="ai-video-editing-scarlet-images/01m32s-fable-launch-workflow.jpg"><img src="ai-video-editing-scarlet-images/01m32s-fable-launch-workflow.jpg" width="374" height="68" loading="lazy" alt="Cropped workflow note naming transcription, FFmpeg, color grading, Figma MCP, Remotion, and rendering"></a>
+            <figcaption>The on-screen note lists the toolchain used to make the launch video. Fable wrote code and made tool calls for transcription, FFmpeg, color grading, Figma MCP, and Remotion, then rendered the result. <a href="https://www.youtube.com/watch?v=FKAAgghZliI&amp;t=92s">Watch at 1:32</a></figcaption>
+          </figure>
+
+          <figure>
+            <a href="ai-video-editing-scarlet-images/02m00s-premiere-announcement.jpg"><img src="ai-video-editing-scarlet-images/02m00s-premiere-announcement.jpg" width="320" height="180" loading="lazy" alt="Adobe announcement about AI features for generating, editing, and searching footage in Premiere Pro"></a>
+            <figcaption>The presenter shows an Adobe announcement while discussing how established editors are adding AI features. <a href="https://www.youtube.com/watch?v=FKAAgghZliI&amp;t=120s">Watch at 2:00</a></figcaption>
+          </figure>
+        </section>
       </article>
 
       <article class="card">
         <h3>First cut, then review</h3>
         <a class="time" href="https://www.youtube.com/watch?v=FKAAgghZliI&amp;t=316s" aria-label="Watch First cut, then review, 5:16 to 7:54">5:16–7:54</a>
         <p>The agent finds silences and retakes and cuts them. A human reviews each cut. The agent can also suggest zooms and B-roll or take a first pass at placing them. The editor decides what to keep. Earlier in the channel’s history, an hour of recording could take five to seven hours to edit.</p>
+        <p class="sources">The presenter describes the silence and retake pass, human review, and B-roll suggestions on camera. <a href="https://www.youtube.com/watch?v=FKAAgghZliI&amp;t=432s">Watch the workflow explanation at 7:12</a></p>
       </article>
 
       <article class="card">
@@ -99,7 +130,7 @@
         <a class="time" href="https://www.youtube.com/watch?v=FKAAgghZliI&amp;t=1165s" aria-label="Watch Editing jobs and training, 19:25 to 24:46">19:25–24:46</a>
         <p>The presenter predicts fewer editors per video and sees room for more projects as production costs fall. He acknowledges that attention is limited and expects junior editors to learn more about pacing and storytelling from senior editors.</p>
         <p>He says his team used <strong>Scarlet</strong> to edit this video. Scarlet is an open-source editor in which an agent changes the cut list and the editor can preview, adjust, or undo those changes.</p>
-        <p class="sources"><a href="https://www.youtube.com/watch?v=FKAAgghZliI&amp;t=1458s">Jump to the Scarlet segment at 24:18</a> · <a href="https://github.com/Forward-Future/scarlet">Scarlet repository</a></p>
+        <p class="sources">The Scarlet segment is an on-camera explanation. The interface and cut list are described in the project documentation. <a href="https://www.youtube.com/watch?v=FKAAgghZliI&amp;t=1458s">Watch the Scarlet segment at 24:18</a> · <a href="https://github.com/Forward-Future/scarlet">Scarlet repository</a></p>
       </article>
     </section>
 
@@ -108,7 +139,7 @@
       <p>How much time does an agent save once the editor has reviewed its work? The presenter gives a historical manual-editing baseline. A comparison using the same raw footage could measure time to an approved cut, how often the editor reverses an AI cut, and which reversals restore meaning or pacing.</p>
     </aside>
 
-    <footer class="source-note">Based on the source video’s timestamped transcript.</footer>
+    <footer class="source-note">Based on the source video’s timestamped transcript and on-screen frames. Social account details are obscured in the screenshots.</footer>
   </main>
 </body>
 </html>
