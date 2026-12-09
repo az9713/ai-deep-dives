@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="A transcript-grounded walkthrough of Kenshi Arasaki’s agent departments, Slack dispatch, feedback, memory, and paid user acquisition.">
+  <title>How three founders run nine AI departments</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --background: #101720;
+      --foreground: #e6ecf2;
+      --heading: #f4f7fa;
+      --muted: #acbccb;
+      --accent: #91dfcc;
+      --rule: #334453;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--background);
+      color: var(--foreground);
+      font: 1.0625rem/1.72 system-ui, sans-serif;
+    }
+    main {
+      max-width: 53rem;
+      margin: auto;
+      padding: clamp(2rem, 7vw, 5rem) clamp(1rem, 5vw, 3.5rem) 4rem;
+    }
+    h1, h2, h3 { color: var(--heading); line-height: 1.16; text-wrap: balance; }
+    h1 {
+      margin: .7rem 0 1rem;
+      font: 600 clamp(2.55rem, 7vw, 4.85rem)/1.02 Georgia, serif;
+      letter-spacing: -.038em;
+    }
+    h2 { margin: 0 0 1.25rem; font-size: clamp(1.55rem, 4vw, 2rem); }
+    h3 { margin: 1.65rem 0 .4rem; font-size: 1.2rem; }
+    p { margin: 0 0 1rem; }
+    section { padding: 1.7rem 0 1rem; border-top: 1px solid var(--rule); }
+    .meta, .timestamps { color: var(--muted); font-size: .94rem; }
+    .intro { font-size: clamp(1.12rem, 2.8vw, 1.3rem); }
+    a { color: var(--accent); text-underline-offset: .21em; }
+    a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    @media print {
+      :root {
+        color-scheme: light;
+        --background: #fff;
+        --foreground: #222;
+        --heading: #101010;
+        --muted: #444;
+        --accent: #10574b;
+        --rule: #a1a1a1;
+      }
+      main { padding: 0; }
+      h2, h3 { break-after: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <a class="meta" href="../../index.html">AI Deep Dives</a>
+      <h1>How three founders run nine AI departments</h1>
+      <p class="meta">Greg Isenberg interviews Kenshi Arasaki · <a href="https://www.youtube.com/watch?v=oYPrhYiPaMY">Watch the episode</a></p>
+      <p class="intro">Kenshi Arasaki and two co-founders use nine AI departments to handle work from customer support to ad production. The founders set priorities, explain why work needs revision, and decide when an agent can handle a step independently.</p>
+      <p>The episode opens with a reported <strong>$80 million annualized revenue run rate in seven months</strong>. Later, Arasaki cites a Sensor Tower estimate that he interprets as roughly <strong>$70 million in annualized gross revenue</strong> based on the preceding 30 days. The interview gives no profit figure.</p>
+      <p class="timestamps"><a href="https://www.youtube.com/watch?v=oYPrhYiPaMY&amp;t=83s">01:23 · Headline figure</a> · <a href="https://www.youtube.com/watch?v=oYPrhYiPaMY&amp;t=1737s">28:57 · Revenue discussion</a></p>
+    </header>
+
+    <section aria-labelledby="operations">
+      <h2 id="operations">How the departments operate</h2>
+
+      <h3>Slack routes work to cloud workers</h3>
+      <p>The founders set priorities in a daily sync. Each department has a Slack channel, and each task gets a thread. A dispatcher checks Slack every ten seconds and assigns tasks to available cloud workers. The workers use the same setup scripts and a separate Git worktree for each task, which lets them work on multiple requests in parallel.</p>
+      <p>The nine departments cover customer support, product performance, Creative Ops, Chat QA, Marketing Ops, UGC Ops, SEO Ops, LLM Ops, and New Agent. LLM Ops monitors provider quality, cost, and median and 90th-percentile latency.</p>
+      <p class="timestamps"><a href="https://www.youtube.com/watch?v=oYPrhYiPaMY&amp;t=188s">03:08 · Department overview</a> · <a href="https://www.youtube.com/watch?v=oYPrhYiPaMY&amp;t=1215s">20:15 · Slack and cloud workers</a></p>
+
+      <h3>Agents earn autonomy one decision at a time</h3>
+      <p>At first, Arasaki reviewed each ad idea, script, set of assets, and final ad. Creative Ops now handles those stages, and he makes the launch decision. He gives feedback on why an output failed and which principle to apply next time. He recalls outputs becoming passable around the sixth iteration and exceeding his own performance on narrow tasks around the twentieth. Spending and external publishing generally require approval, with autonomy varying by department.</p>
+      <p class="timestamps"><a href="https://www.youtube.com/watch?v=oYPrhYiPaMY&amp;t=291s">04:51 · Review and approval</a> · <a href="https://www.youtube.com/watch?v=oYPrhYiPaMY&amp;t=439s">07:19 · Feedback and iteration</a></p>
+
+      <h3>Git holds the lessons and Postgres makes them searchable</h3>
+      <p>Each department has skills, a configurable model, scheduled jobs, and memory. It stores the memory as Markdown in Git, with facts to load every run, a logbook of past work, and lessons or rules from feedback. A small local embedding model indexes the files in Postgres so each task can retrieve relevant history and lessons. When departments disagree because they used different sources, a founder identifies the authoritative source.</p>
+      <p class="timestamps"><a href="https://www.youtube.com/watch?v=oYPrhYiPaMY&amp;t=489s">08:09 · Department anatomy</a> · <a href="https://www.youtube.com/watch?v=oYPrhYiPaMY&amp;t=836s">13:56 · Conflicting sources</a></p>
+
+      <h3>New Agent interviews a founder before creating a department</h3>
+      <p>New Agent first checks whether the job belongs in an existing department. Its interview helps define the mission, tasks, data sources, tools, decision authority, guardrails, schedules, and success metrics. A new department gets its own Slack channel and can share information with other departments. Arasaki used Garry Tan’s G-Brain as inspiration for searching accumulated Markdown and repeatedly asked his coding agent to simplify the design.</p>
+      <p class="timestamps"><a href="https://www.youtube.com/watch?v=oYPrhYiPaMY&amp;t=698s">11:38 · Department creation</a> · <a href="https://www.youtube.com/watch?v=oYPrhYiPaMY&amp;t=861s">14:21 · Building the system</a></p>
+
+      <h3>Arasaki reports about $1,700 a day in operating costs for the agents</h3>
+      <p>The team uses a mix of frontier models and pays for API usage at scale. Arasaki estimates that the departments perform work equivalent to roughly 60 full-time roles. The interview provides his estimate without a task-by-task comparison.</p>
+      <p class="timestamps"><a href="https://www.youtube.com/watch?v=oYPrhYiPaMY&amp;t=1369s">22:49 · Costs and estimated capacity</a></p>
+    </section>
+
+    <section aria-labelledby="growth">
+      <h2 id="growth">What drove growth</h2>
+      <p>Arasaki had spent 13 years building games for women. He saw an opportunity to turn prewritten branching stories into free-form conversations. Players swipe through fictional characters and discover their backstories by chatting with them.</p>
+      <p>Distribution came primarily from <strong>paid user acquisition</strong>. The founders used their mobile-gaming experience to judge creative ideas and increased spend when return on ad spend justified it. Arasaki says the team launches <strong>about 3,000 ad creatives a month</strong>. The agents gave the team the capacity to produce and test at that volume.</p>
+      <p>His starting point for a new advertiser is to review ads from competitors and adjacent categories in the Meta Ad Library, ask an agent to analyze their creative patterns, and have it generate variations. He suggests using simulated audience judges for early feedback, then testing the resulting ads.</p>
+      <p class="timestamps"><a href="https://www.youtube.com/watch?v=oYPrhYiPaMY&amp;t=1473s">24:33 · Product and audience</a> · <a href="https://www.youtube.com/watch?v=oYPrhYiPaMY&amp;t=2026s">33:46 · Paid acquisition</a> · <a href="https://www.youtube.com/watch?v=oYPrhYiPaMY&amp;t=2275s">37:55 · Starting with ad research</a></p>
+    </section>
+
+    <section aria-labelledby="next">
+      <h2 id="next">What’s Next</h2>
+      <p>Test whether the lesson files improve a single recurring workflow. Give two runs the same model, rubric, and unseen tasks, and let only one retrieve lessons from earlier human corrections. Compare first-pass acceptance, repeat errors, and reviewer time.</p>
+    </section>
+  </main>
+</body>
+</html>
