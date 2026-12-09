@@ -14,6 +14,12 @@ https://az9713.github.io/ai-deep-dives/
 
 ## Pages
 
+### 2026-12-09
+
+| Page | Source |
+| --- | --- |
+| [Build a 3D scrolling website with Nano Banana 3](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-09/nano-banana-3-scroll-website.html) | [Video](https://www.youtube.com/watch?v=c9K_dIDFLrU) |
+
 ### 2026-12-08
 
 | Page | Source |
