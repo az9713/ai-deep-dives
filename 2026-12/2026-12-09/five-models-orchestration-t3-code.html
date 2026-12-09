@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Orchestrating five AI models with T3 Code</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --background: #101720;
+      --foreground: #e6ecf2;
+      --heading: #f4f7fa;
+      --muted: #acbccb;
+      --accent: #91dfcc;
+      --rule: #334453;
+      --panel: #192630;
+    }
+
+    * { box-sizing: border-box; }
+    html { background: var(--background); }
+    body {
+      margin: 0;
+      color: var(--foreground);
+      font: 1.0625rem/1.72 system-ui, sans-serif;
+    }
+    main {
+      max-width: 53rem;
+      margin: auto;
+      padding: clamp(2rem, 7vw, 5rem) clamp(1rem, 5vw, 3.5rem) 4rem;
+    }
+    header { padding-bottom: 1.6rem; }
+    h1, h2, h3 {
+      color: var(--heading);
+      line-height: 1.16;
+      text-wrap: balance;
+    }
+    h1 {
+      margin: 0 0 1rem;
+      font: 600 clamp(2.55rem, 7vw, 4.85rem)/1.02 Georgia, serif;
+      letter-spacing: -.038em;
+    }
+    h2 { margin: 0 0 1.25rem; font-size: clamp(1.55rem, 4vw, 2rem); }
+    h3 { margin: 1.65rem 0 .4rem; font-size: 1.2rem; }
+    p { margin: 0 0 1rem; }
+    section { padding: 1.7rem 0 1rem; border-top: 1px solid var(--rule); }
+    section > :last-child, header > :last-child { margin-bottom: 0; }
+    .meta { color: var(--muted); font-size: .94rem; }
+    .intro { font-size: clamp(1.12rem, 2.8vw, 1.3rem); }
+    .evidence { font-size: .85em; white-space: nowrap; }
+    .takeaway {
+      background: var(--panel);
+      border-left: .22rem solid var(--accent);
+      padding: 1rem 1.15rem;
+    }
+    a { color: var(--accent); text-underline-offset: .21em; }
+    a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    @media print {
+      :root {
+        color-scheme: light;
+        --background: #fff;
+        --foreground: #222;
+        --heading: #101010;
+        --muted: #444;
+        --accent: #10574b;
+        --rule: #a1a1a1;
+        --panel: #f5f5f5;
+      }
+      main { padding: 0; }
+      h2, h3 { break-after: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Orchestrating five AI models with T3 Code</h1>
+      <p class="meta">Transcript summary · Recorded December 6, 2026 · <a href="https://www.youtube.com/watch?v=wJohWU0w6bE">Original video</a></p>
+      <p class="intro">The presenter usually talks to Gemini 4 Neon, Claude Fable 5.2, or Claude Opus 5.5. Neon makes projects easy to steer, Fable brings clever plans and workarounds, and Opus does the sustained implementation and verification. He calls in GPT‑6.2 Sol and Astra when he wants an aggressive review of a diff or codebase. He uses T3 Code to hand off those jobs from the conversation he is already in. <a class="evidence" href="https://www.youtube.com/watch?v=wJohWU0w6bE&amp;t=868s">14:28</a> · <a class="evidence" href="https://www.youtube.com/watch?v=wJohWU0w6bE&amp;t=1379s">22:59</a></p>
+    </header>
+
+    <section>
+      <h2>The presenter’s assessment of each model</h2>
+
+      <h3>Gemini 4 Neon</h3>
+      <p>Neon has become the presenter’s near-default for everyday interaction. He finds it eager, clear, and coherent, and he prefers how it asks questions and explains what is happening. He reaches for it to get project status, change copy, or talk through a problem. He puts it close to Opus in capability and revises his initial estimate of Opus’s edge down to roughly 10%, while guessing Neon is 20–30% more pleasant to use. Those percentages are personal impressions. He mostly keeps Neon in the main thread, where its communication helps him give feedback and make decisions. He occasionally uses it as a reviewer or alternative planner and brings in other models when a Neon-led project needs deeper reasoning. <a class="evidence" href="https://www.youtube.com/watch?v=wJohWU0w6bE&amp;t=109s">1:49–2:51</a> · <a class="evidence" href="https://www.youtube.com/watch?v=wJohWU0w6bE&amp;t=544s">9:04–10:09</a> · <a class="evidence" href="https://www.youtube.com/watch?v=wJohWU0w6bE&amp;t=1164s">19:24</a></p>
+
+      <h3>Claude Fable 5.2</h3>
+      <p>The presenter treats Fable as an oracle. He asks it to plan difficult work, spot a clever workaround, or review a solution. He regards its raw intelligence as exceptional, but says it can take a plausible shot at a coding problem, declare success, and leave before doing the thorough follow-through. A Fable-led thread can therefore do very little of the implementation itself. In his typical pairing, Fable sets direction and delegates to Opus, which spends the tokens doing and checking the work. In his live demo, he also calls Fable into a Neon-led thread to review a preview. <a class="evidence" href="https://www.youtube.com/watch?v=wJohWU0w6bE&amp;t=472s">7:52–9:04</a> · <a class="evidence" href="https://www.youtube.com/watch?v=wJohWU0w6bE&amp;t=1273s">21:13</a></p>
+
+      <h3>Claude Opus 5.5</h3>
+      <p>Opus is the workhorse the presenter trusts to carry an implementation through and check it. He rates it below Fable for cleverness and above Neon for capability. Although Fable leads most of his threads, Opus accounts for far more of his tokens because it handles so much of the coding and verification. He also considers it a viable daily driver and uses it to lead the five-model connectivity test. What makes him less inclined to chat with it is the recurring Claude phrasing he calls “Claudisms,” which he finds grating after working with Neon. If he could pay for only one subscription, he says he would pick the Claude plan that gives him both Opus and Fable. <a class="evidence" href="https://www.youtube.com/watch?v=wJohWU0w6bE&amp;t=79s">1:19–2:33</a> · <a class="evidence" href="https://www.youtube.com/watch?v=wJohWU0w6bE&amp;t=393s">6:33</a> · <a class="evidence" href="https://www.youtube.com/watch?v=wJohWU0w6bE&amp;t=504s">8:24–9:12</a> · <a class="evidence" href="https://www.youtube.com/watch?v=wJohWU0w6bE&amp;t=1172s">19:32</a></p>
+
+      <h3>GPT‑6.2 Sol</h3>
+      <p>Sol is one of the presenter’s hard-nosed reviewers. He groups it with Astra as a model that will comb through a diff or a whole codebase, find small defects, and fix them. His distinct use for Sol is Ultrafast computer use on bounded chores. He describes using it for document retrieval, form completion, and itinerary entry. He values the speed for those jobs and generally treats computer use as a last resort. For open-ended work, he normally keeps the main conversation on Neon, Fable, or Opus. <a class="evidence" href="https://www.youtube.com/watch?v=wJohWU0w6bE&amp;t=876s">14:36–14:56</a> · <a class="evidence" href="https://www.youtube.com/watch?v=wJohWU0w6bE&amp;t=1016s">16:56–17:56</a> · <a class="evidence" href="https://www.youtube.com/watch?v=wJohWU0w6bE&amp;t=1386s">23:06</a></p>
+
+      <h3>GPT‑6.2 Astra</h3>
+      <p>The presenter gives Astra the same code-review role as Sol. He also singles out its ability to scale work across many Astra subagents when the task suits it. In his experience, a same-model swarm adds capacity but tends to retain the original model’s approach over long runs. He brings in Claude or Gemini when he wants a genuinely different design direction. His main concern with Astra as a lead is judgment about what the user wanted. In the phone-stand example, Astra produced a design and renders that looked good to him, yet treated a solid, filament-heavy block as intentional and passed that assumption to the reviewers. <a class="evidence" href="https://www.youtube.com/watch?v=wJohWU0w6bE&amp;t=617s">10:17–11:19</a> · <a class="evidence" href="https://www.youtube.com/watch?v=wJohWU0w6bE&amp;t=876s">14:36–14:56</a> · <a class="evidence" href="https://www.youtube.com/watch?v=wJohWU0w6bE&amp;t=1296s">21:36–23:13</a></p>
+
+      <h3>Muse Wonder, a guest in one experiment</h3>
+      <p>The presenter calls Wonder underrated for how it interacted with him. In his rough comparison, it delivered about 95% of Neon’s interaction quality and around 60% of its capability. He included it to get another perspective on a UI redesign and says he has mostly retired it from his routine since Neon arrived. <a class="evidence" href="https://www.youtube.com/watch?v=wJohWU0w6bE&amp;t=734s">12:14–12:54</a></p>
+    </section>
+
+    <section>
+      <h2>How he orchestrates them</h2>
+      <p>The presenter opens a project in T3 Code, often in a remote Linux workspace, and picks the model he wants to talk to. From that thread he names the subagent model, the reasoning level, and the work he wants it to do. T3 Code handles the delegation across the available harnesses. In an empty temporary directory, he asks Opus in plain language to call one subagent of each of the five models and check that they all respond. He uses the prompt itself to dispatch them. He reserves skills for persistent reference information, such as what machines exist and what each is for. He says he normally leaves the models on high reasoning and shows Neon running in a new remote Git worktree. <a class="evidence" href="https://www.youtube.com/watch?v=wJohWU0w6bE&amp;t=305s">5:05–7:52</a> · <a class="evidence" href="https://www.youtube.com/watch?v=wJohWU0w6bE&amp;t=989s">16:29–16:56</a></p>
+      <p>On a real task, he selects the subagents according to the work. Fable can lead a hard problem and delegate implementation to Opus. Neon can lead an interactive project and ask Fable for design input or a preview review. Sol or Astra can inspect the changes for defects. He mixes model families when he wants different plans, designs, or critiques. He also shows a Neon thread on another machine finding the inbox project’s remote thread from a screenshot and reporting the work and test status back to him. In the sponsored segment, he describes Upsy as a shared layer for connected services, permissions, and activity logs. The model-to-model delegation he demonstrates happens in T3 Code. <a class="evidence" href="https://www.youtube.com/watch?v=wJohWU0w6bE&amp;t=193s">3:13–4:58</a> · <a class="evidence" href="https://www.youtube.com/watch?v=wJohWU0w6bE&amp;t=504s">8:24–11:19</a> · <a class="evidence" href="https://www.youtube.com/watch?v=wJohWU0w6bE&amp;t=868s">14:28–14:56</a> · <a class="evidence" href="https://www.youtube.com/watch?v=wJohWU0w6bE&amp;t=1401s">23:21–25:02</a></p>
+
+      <h3>The Interleave inbox shows his normal pattern</h3>
+      <p>The presenter wants a shared inbox for questions from agents running across machines and interfaces. He dictates an instruction for Neon to explore the codebase, work toward a minimal implementation, consult Fable on high reasoning, and ask him questions as needed. Neon asks about the workflow, and he decides that conversations should be threaded, hide after a reply, and resurface when a new message comes in. He rejects copying tokens into a UI and asks for browser approval through a device-code flow. When he realizes the dictation omitted the Fable instruction, he adds it in the middle of the run. Neon updates the plan and launches Fable with project context to check the preview. By the time he opens it, Neon reports that it has applied review fixes across the front end, back end, and CLI and done verification. He inspects the preview and still asks for UI changes, including moving the inbox button and retaining the main sidebar. <a class="evidence" href="https://www.youtube.com/watch?v=wJohWU0w6bE&amp;t=896s">14:56–16:47</a> · <a class="evidence" href="https://www.youtube.com/watch?v=wJohWU0w6bE&amp;t=1085s">18:05–19:32</a> · <a class="evidence" href="https://www.youtube.com/watch?v=wJohWU0w6bE&amp;t=1203s">20:03–21:36</a> · <a class="evidence" href="https://www.youtube.com/watch?v=wJohWU0w6bE&amp;t=1470s">24:30–26:30</a></p>
+
+      <h3>Where more models help, and where they fall short</h3>
+      <p>For the fleet-monitor redesign, the presenter starts with a vague brief and lets Neon gather ideas from Fable, Astra, Opus, and Wonder. Neon synthesizes their work, opens a pull request, and provides before-and-after screenshots. He thinks the first result is worse than the original. He gives Neon visual inspiration and asks it to try a different direction. The second pass comes closer to what he wants. The extra models widened the design search, and the presenter’s feedback gave it direction. <a class="evidence" href="https://www.youtube.com/watch?v=wJohWU0w6bE&amp;t=688s">11:28–14:28</a></p>
+      <p class="takeaway">The phone stand shows a different failure. The presenter asked the reviewers to check measurements and printability, and both Fable and Gemini approved the design. The print consumed an entire spool because Astra had treated the solid block as a requirement and presented it that way to the reviewers. In the presenter’s account, the reviewers were thorough within the context they received. Their agreement carried little information about the assumption they shared. <a class="evidence" href="https://www.youtube.com/watch?v=wJohWU0w6bE&amp;t=1296s">21:36–23:13</a></p>
+    </section>
+
+    <section>
+      <h2>What’s Next</h2>
+      <p>A way to test that explanation would be to give two reviewers the same phone-stand model and slicing estimates. Give one the builder’s handoff and the other the original brief. See which reviewer flags expected filament use and asks whether the solid interior is required. The result would help distinguish the value of changing reviewer models from the value of changing what the reviewer sees.</p>
+    </section>
+  </main>
+</body>
+</html>
