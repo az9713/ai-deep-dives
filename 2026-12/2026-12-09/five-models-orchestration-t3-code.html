@@ -55,6 +55,25 @@
     }
     a { color: var(--accent); text-underline-offset: .21em; }
     a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    .table-scroll { overflow-x: auto; }
+    .table-scroll:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    .model-table {
+      width: 100%;
+      min-width: 36rem;
+      border-collapse: collapse;
+      font-size: .94rem;
+      line-height: 1.55;
+    }
+    .model-table th, .model-table td {
+      padding: .72rem .85rem;
+      border-bottom: 1px solid var(--rule);
+      text-align: left;
+      vertical-align: top;
+    }
+    .model-table thead { background: var(--panel); }
+    .model-table th { color: var(--heading); }
+    .model-table th[scope="row"] { width: 22%; }
+    .model-table td:nth-child(2) { width: 34%; }
     @media print {
       :root {
         color-scheme: light;
@@ -78,6 +97,48 @@
       <p class="meta">Transcript summary · Recorded December 6, 2026 · <a href="https://www.youtube.com/watch?v=wJohWU0w6bE">Original video</a></p>
       <p class="intro">The presenter usually talks to Gemini 4 Neon, Claude Fable 5.2, or Claude Opus 5.5. Neon makes projects easy to steer, Fable brings clever plans and workarounds, and Opus does the sustained implementation and verification. He calls in GPT‑6.2 Sol and Astra when he wants an aggressive review of a diff or codebase. He uses T3 Code to hand off those jobs from the conversation he is already in. <a class="evidence" href="https://www.youtube.com/watch?v=wJohWU0w6bE&amp;t=868s">14:28</a> · <a class="evidence" href="https://www.youtube.com/watch?v=wJohWU0w6bE&amp;t=1379s">22:59</a></p>
     </header>
+
+    <section aria-labelledby="which-model-for-what">
+      <h2 id="which-model-for-what">Which model for what</h2>
+      <div class="table-scroll" role="region" aria-labelledby="which-model-for-what" tabindex="0">
+        <table class="model-table">
+          <thead>
+            <tr>
+              <th scope="col">Model</th>
+              <th scope="col">What he uses it for</th>
+              <th scope="col">When he chooses it</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Gemini 4 Neon</th>
+              <td>Day-to-day conversation, project status, copy edits, clarifying questions, and coordinating subagents.</td>
+              <td>When he wants to understand what’s happening and steer the work. Neon led the Interleave inbox build and brought in Fable to review the preview. <a class="evidence" href="https://www.youtube.com/watch?v=wJohWU0w6bE&amp;t=544s">9:04</a> · <a class="evidence" href="https://www.youtube.com/watch?v=wJohWU0w6bE&amp;t=1273s">21:13</a></td>
+            </tr>
+            <tr>
+              <th scope="row">Claude Fable 5.2</th>
+              <td>Planning difficult work, finding clever workarounds, and reviewing designs or previews.</td>
+              <td>When the problem needs deeper reasoning. Fable can lead the thread and delegate implementation to Opus. <a class="evidence" href="https://www.youtube.com/watch?v=wJohWU0w6bE&amp;t=472s">7:52</a></td>
+            </tr>
+            <tr>
+              <th scope="row">Claude Opus 5.5</th>
+              <td>Sustained implementation and verification.</td>
+              <td>When the plan needs to become working code and the result needs careful checking. Opus uses more of his tokens even though Fable leads most of his threads. <a class="evidence" href="https://www.youtube.com/watch?v=wJohWU0w6bE&amp;t=504s">8:24</a></td>
+            </tr>
+            <tr>
+              <th scope="row">GPT‑6.2 Sol</th>
+              <td>Detailed code review and fast computer use in Ultrafast mode.</td>
+              <td>When he wants a diff or codebase checked for small defects, or a bounded task such as form completion handled quickly. <a class="evidence" href="https://www.youtube.com/watch?v=wJohWU0w6bE&amp;t=876s">14:36</a> · <a class="evidence" href="https://www.youtube.com/watch?v=wJohWU0w6bE&amp;t=1026s">17:06</a></td>
+            </tr>
+            <tr>
+              <th scope="row">GPT‑6.2 Astra</th>
+              <td>Detailed code review and scaling a suitable task across many Astra subagents.</td>
+              <td>When he wants more capacity on work Astra already handles well. He brings in other model families for a different design direction. <a class="evidence" href="https://www.youtube.com/watch?v=wJohWU0w6bE&amp;t=617s">10:17</a> · <a class="evidence" href="https://www.youtube.com/watch?v=wJohWU0w6bE&amp;t=876s">14:36</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
 
     <section>
       <h2>The presenter’s assessment of each model</h2>
