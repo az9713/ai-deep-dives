@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="A timestamped summary of Suhail Doshi and Logan Kilpatrick on GPU kernel optimization, coding-agent feedback loops, and Gemini 4 Neon.">
+  <title>Gemini 4 Neon, GPU kernels, and coding-agent loops</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --background: #101720;
+      --foreground: #e6ecf2;
+      --heading: #f4f7fa;
+      --muted: #acbccb;
+      --accent: #91dfcc;
+      --rule: #334453;
+      --panel: #192630;
+    }
+
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--background); color: var(--foreground); font: 1.0625rem/1.7 system-ui, sans-serif; }
+    main { max-width: 53rem; margin: auto; padding: clamp(2rem, 7vw, 5rem) clamp(1rem, 5vw, 3.5rem) 4rem; }
+    h1, h2 { color: var(--heading); line-height: 1.15; text-wrap: balance; }
+    h1 { margin: 1rem 0; font: 600 clamp(2.35rem, 7vw, 4.35rem)/1.04 Georgia, serif; letter-spacing: -.035em; }
+    h2 { margin: 0 0 1rem; font-size: clamp(1.4rem, 4vw, 1.9rem); }
+    p { margin: 0 0 1rem; }
+    a { color: var(--accent); text-underline-offset: .18em; }
+    header { padding-bottom: 1.5rem; }
+    section { padding: 1.6rem 0 .65rem; border-top: 1px solid var(--rule); }
+    .intro { font-size: 1.19rem; }
+    .meta, .evidence { color: var(--muted); font-size: .9rem; }
+    table { width: 100%; border-collapse: collapse; margin: 0 0 1rem; }
+    th, td { text-align: left; vertical-align: top; padding: .55rem .7rem; border-bottom: 1px solid var(--rule); }
+    thead { background: var(--panel); }
+    @media (max-width: 28rem) { th, td { padding: .5rem .4rem; } }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <a href="../../index.html">AI Deep Dives</a>
+      <h1>Gemini 4 Neon, GPU kernels, and coding-agent loops</h1>
+      <p class="meta">Riley Brown with Suhail Doshi and Logan Kilpatrick · <a href="https://www.youtube.com/watch?v=VwKJVavqmqA">Watch the interview</a></p>
+      <p class="intro">Doshi says Gemini 4 Neon helped his five-person inference infrastructure team tackle GPU kernel work that had repeatedly stalled with earlier models. The experience changed how he thought about hiring a kernel specialist, what the team could build, and how much engineering work it could put into an automated loop.</p>
+      <p class="evidence"><a href="https://www.youtube.com/watch?v=VwKJVavqmqA&amp;t=128s">2:08–4:29</a> · <a href="https://www.youtube.com/watch?v=VwKJVavqmqA&amp;t=350s">5:50–6:30</a> · <a href="https://www.youtube.com/watch?v=VwKJVavqmqA&amp;t=1558s">25:58–26:13</a></p>
+    </header>
+
+    <section aria-labelledby="gpu">
+      <h2 id="gpu">What Neon did on GPU code</h2>
+      <p>Doshi recalls getting almost no visible progress for about 30 minutes. Neon then claimed a 5× speedup from seven changes. Doshi says the team inspected the work, merged it, and saw substantial improvements after shipping. He went on to run about nine rounds of autonomous GPU kernel optimization. The interview gives no kernel names, benchmark setup, or before-and-after measurements for the reported 5× result.</p>
+      <p class="evidence"><a href="https://www.youtube.com/watch?v=VwKJVavqmqA&amp;t=460s">7:40–9:29</a></p>
+      <p>His workaround for the long silence was to ask Neon to “communicate intermediate progress as you go.”</p>
+      <p class="evidence"><a href="https://www.youtube.com/watch?v=VwKJVavqmqA&amp;t=1174s">19:34–20:09</a></p>
+    </section>
+
+    <section aria-labelledby="loop">
+      <h2 id="loop">From vibe coding to a measurable loop</h2>
+      <p>In a prompt-by-prompt workflow, the human supplies feedback after each turn. In Doshi’s proposed workflow, the human defines the objective and how to measure progress, then the agent can change the code, run the evaluation, inspect the result, and try again. He calls this the beginning of recursive self-improvement. His example concerns repeated improvements to software under external feedback. He also describes experimenting with a harness that creates these loops.</p>
+      <p class="evidence"><a href="https://www.youtube.com/watch?v=VwKJVavqmqA&amp;t=277s">4:37–5:45</a> · <a href="https://www.youtube.com/watch?v=VwKJVavqmqA&amp;t=1293s">21:33–22:30</a> · <a href="https://www.youtube.com/watch?v=VwKJVavqmqA&amp;t=2506s">41:46–42:09</a></p>
+      <p><strong>Doshi’s team</strong> was starting to link agents together. One could identify a bug, another could fix it, and the change could ship if it met their criteria. A shared skills repository gives agents ways to consult metrics and find pull requests across the team’s tools.</p>
+      <p class="evidence"><a href="https://www.youtube.com/watch?v=VwKJVavqmqA&amp;t=1356s">22:36–23:15</a> · <a href="https://www.youtube.com/watch?v=VwKJVavqmqA&amp;t=2302s">38:22–40:26</a></p>
+      <p><strong>Inside Google</strong>, Kilpatrick says he now spins up Gemini bots with recurring feedback loops. Earlier bots produced half-baked fixes that could send engineers in the wrong direction. He says recent bots contribute changes engineers find useful and take on some coordination across internal systems. He imagines a future in which his bot can find and collaborate with a colleague’s bot directly.</p>
+      <p class="evidence"><a href="https://www.youtube.com/watch?v=VwKJVavqmqA&amp;t=1398s">23:18–25:25</a></p>
+    </section>
+
+    <section aria-labelledby="products">
+      <h2 id="products">Where Kilpatrick would start with Neon</h2>
+      <table>
+        <thead><tr><th scope="col">Tool</th><th scope="col">Use case</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Antigravity</th><td>Complex coding and agent workflows where he wants the most capability.</td></tr>
+          <tr><th scope="row">Google AI Studio</th><td>A more managed, batteries-included environment with a higher level of abstraction.</td></tr>
+          <tr><th scope="row">Gemini app</th><td>Everyday questions and general use. He describes Tasks as an early step toward agent workflows inside the app.</td></tr>
+        </tbody>
+      </table>
+      <p>Doshi uses Paseo because mobile access and remote SSH matter to his workflow.</p>
+      <p class="evidence"><a href="https://www.youtube.com/watch?v=VwKJVavqmqA&amp;t=862s">14:22–15:19</a> · <a href="https://www.youtube.com/watch?v=VwKJVavqmqA&amp;t=932s">15:32–16:25</a></p>
+      <p>Kilpatrick sees Neon as the Gemini 4 sweet spot for deep work because it balances speed and reliability. He describes Hydrogen as the fast, cheaper tier and Carbon as the successor to Argon in the large-model tier.</p>
+      <p class="evidence"><a href="https://www.youtube.com/watch?v=VwKJVavqmqA&amp;t=1023s">17:03–19:05</a></p>
+    </section>
+
+    <section aria-labelledby="next">
+      <h2 id="next">What’s next</h2>
+      <p>Test the loop on one measurable engineering problem. For a renderer, give the agent a fixed budget to reduce frame time while passing material, geometry, and temporal-quality checks. Let it iterate on development scenes and then measure its best candidate on held-out scenes. That checks whether the improvement generalizes beyond the cases the agent optimized.</p>
+    </section>
+  </main>
+</body>
+</html>
