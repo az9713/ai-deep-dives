@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="A timestamped summary of agent harness ablations, prompt overhead, deterministic checks, and guidance for smaller models.">
+  <title>When AI agents need fewer instructions | AI Deep Dives</title>
+  <style>
+    :root { color-scheme: dark; background: #0f172a; color: #e2e8f0; }
+    body { margin: 0; font: 1rem/1.65 system-ui, -apple-system, "Segoe UI", sans-serif; }
+    main { max-width: 46rem; margin: 0 auto; padding: clamp(1.5rem, 5vw, 4rem) 1.25rem; }
+    a { color: #5eead4; text-underline-offset: .2em; }
+    a:focus-visible { outline: 2px solid #5eead4; outline-offset: .25rem; }
+    header { margin: 2rem 0; }
+    h1, h2 { line-height: 1.2; }
+    h1 { font-size: clamp(2.15rem, 7vw, 3.8rem); letter-spacing: -.04em; margin: 0 0 1rem; }
+    h2 { font-size: 1.35rem; margin: 0 0 .8rem; }
+    p { margin: 0 0 .9rem; }
+    .lede { color: #cbd5e1; font-size: 1.125rem; }
+    .source, .timestamps { font-size: .9375rem; }
+    section { border-top: 1px solid #334155; padding-top: 1.4rem; margin: 1.6rem 0; }
+    .timestamps { display: flex; flex-wrap: wrap; gap: .4rem 1rem; padding: 0; margin: .8rem 0 0; list-style: none; }
+    time { font-variant-numeric: tabular-nums; }
+    code { color: #e2e8f0; background: #1e293b; padding: .1em .25em; border-radius: .2em; }
+  </style>
+</head>
+<body>
+  <main>
+    <nav aria-label="Site"><a href="../../index.html">AI Deep Dives index</a></nav>
+    <article>
+      <header>
+        <h1>When AI agents need fewer instructions</h1>
+        <p class="lede">An instruction that helps one model can make its successor slower and more expensive. Give the model a clear goal, test which instructions still earn their place, and enforce measurable requirements with code.</p>
+        <p class="source"><a href="https://www.youtube.com/watch?v=wxKtyHbCT1w">Watch the source video</a>. The comparisons below are reported in the video transcript.</p>
+      </header>
+
+      <section aria-labelledby="claude-code">
+        <h2 id="claude-code">Claude Code cut about 80% of its system prompt</h2>
+        <p>Claude Code’s creator says much of its system prompt corrected behaviors that Opus 5 had learned to handle on its own. The video reports that performance held after the cut. The team also tried a stripped-down mode as an <em>ablation</em> to see what the model could do after removing instructions.</p>
+        <ul class="timestamps" aria-label="Video timestamps">
+          <li><a href="https://www.youtube.com/watch?v=wxKtyHbCT1w&amp;t=0s"><time datetime="PT0M0S">0:00</time> · Reported result</a></li>
+          <li><a href="https://www.youtube.com/watch?v=wxKtyHbCT1w&amp;t=135s"><time datetime="PT2M15S">2:15</time> · Claude Code talk</a></li>
+          <li><a href="https://www.youtube.com/watch?v=wxKtyHbCT1w&amp;t=191s"><time datetime="PT3M11S">3:11</time> · Simple mode ablation</a></li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="over-prompting">
+        <h2 id="over-prompting">Repeated checks can increase cost</h2>
+        <p>In the Anthropic examples discussed, a generic double-check instruction led to repeated tool calls and cost about <strong>23% more</strong> without a measured performance gain. A reviewer setup cost <strong>nearly 90% more</strong>. Intermediate reviews had helped Opus 4.5 on long tasks. With Opus 4.6, the team moved the evaluator to a single check at completion. The presenter also found that a measurable goal, such as reducing app load time, often gave the model enough direction to keep working without <code>/goal</code>.</p>
+        <ul class="timestamps" aria-label="Video timestamps">
+          <li><a href="https://www.youtube.com/watch?v=wxKtyHbCT1w&amp;t=436s"><time datetime="PT7M16S">7:16</time> · Cost of rechecking</a></li>
+          <li><a href="https://www.youtube.com/watch?v=wxKtyHbCT1w&amp;t=451s"><time datetime="PT7M31S">7:31</time> · Review stages</a></li>
+          <li><a href="https://www.youtube.com/watch?v=wxKtyHbCT1w&amp;t=497s"><time datetime="PT8M17S">8:17</time> · Measurable goals</a></li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="thin-harnesses">
+        <h2 id="thin-harnesses">Simpler tools can reduce token use</h2>
+        <p>The presenter describes a Google DeepMind comparison of four harnesses across roughly 350 coding, knowledge-work, and terminal tasks. The video reports similar scores and about a <strong>40% difference in token use</strong>. In one example, dedicated tools led to more turns than Bash alone.</p>
+        <p>The video also cites Microsoft’s <em>Freehand</em>, a harness built around a shell, memory, and a usage meter. Across 11 reported settings, it averaged <strong>5.1 points higher</strong> at <strong>nearly half the cost</strong> of the corresponding first-party harnesses.</p>
+        <ul class="timestamps" aria-label="Video timestamps">
+          <li><a href="https://www.youtube.com/watch?v=wxKtyHbCT1w&amp;t=831s"><time datetime="PT13M51S">13:51</time> · Harness comparison</a></li>
+          <li><a href="https://www.youtube.com/watch?v=wxKtyHbCT1w&amp;t=940s"><time datetime="PT15M40S">15:40</time> · Freehand</a></li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="deterministic-checks">
+        <h2 id="deterministic-checks">Enforce measurable requirements in code</h2>
+        <p>Turn recurring corrections into tests, lint rules, or CI checks wherever the requirement is precise enough to evaluate automatically. The repository itself also gives the agent examples to follow. Agents can copy nearby workarounds and deprecated patterns into new code, so the quality of those examples matters.</p>
+        <ul class="timestamps" aria-label="Video timestamps">
+          <li><a href="https://www.youtube.com/watch?v=wxKtyHbCT1w&amp;t=1044s"><time datetime="PT17M24S">17:24</time> · Deterministic checks</a></li>
+          <li><a href="https://www.youtube.com/watch?v=wxKtyHbCT1w&amp;t=1169s"><time datetime="PT19M29S">19:29</time> · Patterns agents copy</a></li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="smaller-models">
+        <h2 id="smaller-models">Smaller models may still benefit from structure</h2>
+        <p>A less capable model may still benefit from explicit steps, tailored tools, and review stages. The presenter suggests revisiting prompts, skills, and context by model family. Save the current configuration before upgrading a model and compare it with a shorter version on the same tasks.</p>
+        <ul class="timestamps" aria-label="Video timestamps">
+          <li><a href="https://www.youtube.com/watch?v=wxKtyHbCT1w&amp;t=1232s"><time datetime="PT20M32S">20:32</time> · Smaller models</a></li>
+          <li><a href="https://www.youtube.com/watch?v=wxKtyHbCT1w&amp;t=1302s"><time datetime="PT21M42S">21:42</time> · Model-specific configuration</a></li>
+          <li><a href="https://www.youtube.com/watch?v=wxKtyHbCT1w&amp;t=1484s"><time datetime="PT24M44S">24:44</time> · Split-testing advice</a></li>
+        </ul>
+      </section>
+      <section aria-labelledby="next">
+        <h2 id="next">What’s Next</h2>
+        <p>Pick five recurring tasks and define a test or other acceptance check for each. Run them with the current <code>AGENTS.md</code> and with a shorter version. Compare pass rate, cost, and elapsed time. Repeat with a smaller model to see which instructions help each model.</p>
+      </section>
+    </article>
+  </main>
+</body>
+</html>
