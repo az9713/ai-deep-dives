@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="Nine Claude harness anti-patterns, practical fixes, and a caption-grounded walkthrough of the Claude Code prompt audit.">
+  <title>Claude harness anti-patterns and how to fix them</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --background: #0c1422;
+      --panel: #142133;
+      --text: #eaf1f8;
+      --muted: #b7c7d8;
+      --line: #34465d;
+      --link: #87e4d5;
+      --accent: #ffc184;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--background); color: var(--text); font: 1rem/1.65 system-ui, sans-serif; }
+    main { width: min(52rem, calc(100% - 2rem)); margin: auto; padding: 2rem 0 4rem; }
+    h1, h2, h3 { line-height: 1.17; text-wrap: balance; }
+    h1 { font-size: clamp(2.25rem, 7vw, 4.1rem); letter-spacing: -.045em; margin: 1.1rem 0; }
+    h2 { font-size: clamp(1.5rem, 4vw, 2rem); margin: 0 0 .85rem; }
+    h3 { font-size: 1.13rem; margin: 1.35rem 0 .4rem; }
+    p { margin: .65rem 0; }
+    a { color: var(--link); text-underline-offset: .2em; }
+    a:focus-visible { outline: 2px solid var(--accent); outline-offset: .2rem; }
+    code { color: var(--accent); overflow-wrap: anywhere; }
+    pre { background: var(--panel); padding: .85rem 1rem; border: 1px solid var(--line); border-radius: .55rem; overflow: auto; }
+    .lede { font-size: 1.16rem; max-width: 66ch; }
+    .sources, figcaption { color: var(--muted); font-size: .94rem; }
+    .callout { background: var(--panel); border-left: .2rem solid var(--accent); border-radius: .3rem; padding: .85rem 1rem; }
+    nav { display: flex; flex-wrap: wrap; gap: .35rem 1.2rem; padding: .75rem 0; }
+    section { border-top: 1px solid var(--line); padding: 1.4rem 0 1.7rem; scroll-margin-top: 1rem; }
+    figure { margin: 1rem 0 1.2rem; }
+    figure img { display: block; max-width: 100%; height: auto; border: 1px solid var(--line); border-radius: .45rem; }
+    figcaption { margin-top: .45rem; }
+    ul, ol { padding-left: 1.5rem; }
+    li + li { margin-top: .45rem; }
+  </style>
+</head>
+<body>
+<main>
+  <a href="../../index.html">AI Deep Dives</a>
+  <header>
+    <h1>Claude harness anti-patterns and how to fix them</h1>
+    <p class="lede">A harness is the layer around a model that supplies instructions, tools, and workflows. When a newer model can handle a decision on its own, an old rule may add calls, repeat work, or force an inefficient route. Start with a goal, the reason it matters, and a concrete check for completion.</p>
+    <p class="sources">The walkthrough follows the video’s English captions. Benchmark numbers and command syntax were checked against Anthropic’s playbook. The timestamped screenshots are cropped video frames, with workspace details redacted from the prompt audit. <a href="https://www.youtube.com/watch?v=QvQciQvf9Zo">Video and transcript</a> · <a href="https://claude.dev/blog/unhobbling-agent-harnesses/">Anthropic playbook</a></p>
+    <p class="callout">The 89% figure came from a reviewer model checking every tool call in Anthropic’s toy support-desk benchmark. Average cost increased from 1.81¢ to 3.42¢ per ticket, with unchanged accuracy. <a href="https://www.youtube.com/watch?v=QvQciQvf9Zo&amp;t=260s">4:20</a></p>
+  </header>
+
+  <nav aria-label="On this page">
+    <a href="#verification">Verification</a>
+    <a href="#process">Process and tools</a>
+    <a href="#audit">Prompt audit</a>
+    <a href="#delegation">Delegation</a>
+    <a href="#resources">Budgets and effort</a>
+    <a href="#evaluate">What to test</a>
+  </nav>
+
+  <section id="verification">
+    <h2>Check the finished work against explicit criteria</h2>
+
+    <h3>1. Verification rituals</h3>
+    <p>Vague instructions to double-check can prompt extra tool calls. In the benchmark, fetching the same order again after a refund or escalation raised cost by about 23%, from 1.59¢ to 1.95¢ per ticket, with no performance gain. The presenter’s fix is to define what good looks like and check those outcomes before handoff. For example, verify that a refund was issued for the intended order and amount. <a href="https://www.youtube.com/watch?v=QvQciQvf9Zo&amp;t=125s">2:05</a> · <a href="https://www.youtube.com/watch?v=QvQciQvf9Zo&amp;t=211s">3:31</a></p>
+    <figure>
+      <a href="https://www.youtube.com/watch?v=QvQciQvf9Zo&amp;t=205s"><img src="claude-harness-anti-patterns-assets/03-25-verification-ritual.jpg" width="250" height="93" alt="Anthropic’s chart compares cost per ticket before and after adding a repeated order lookup."></a>
+      <figcaption><a href="https://www.youtube.com/watch?v=QvQciQvf9Zo&amp;t=205s">3:25</a> · The extra lookup increased average ticket cost by about 23%. This frame comes from YouTube’s lower-resolution seek preview.</figcaption>
+    </figure>
+
+    <h3>2. Redundant intermediate reviewers</h3>
+    <p>A reviewer invoked on every tool call adds a second model to the execution path. The presenter recommends verifying the final artifact with a completion check, such as a test or a measurable <code>/goal</code> criterion. Feed concrete failures back to the agent and limit retries. Keep checks at intermediate steps where safety or correctness depends on them. <a href="https://www.youtube.com/watch?v=QvQciQvf9Zo&amp;t=236s">3:56</a> · <a href="https://www.youtube.com/watch?v=QvQciQvf9Zo&amp;t=683s">11:23</a></p>
+    <figure>
+      <a href="https://www.youtube.com/watch?v=QvQciQvf9Zo&amp;t=271s"><img src="claude-harness-anti-patterns-assets/04-31-per-call-review.jpg" width="500" height="185" loading="lazy" alt="The reviewer sits between Claude and its tools. The chart shows 1.81 cents per ticket without the reviewer and 3.42 cents with it."></a>
+      <figcaption><a href="https://www.youtube.com/watch?v=QvQciQvf9Zo&amp;t=271s">4:31</a> · Every tool call goes through the reviewer in the benchmark’s more expensive variant.</figcaption>
+    </figure>
+
+    <h3>3. Scripted reasoning</h3>
+    <p>Remove old instructions that require Claude to narrate each thinking step or follow a prescribed scratchpad format. Current thinking models can reason between tool calls. Use the model’s effort setting for reasoning depth and ask for any decisions or evidence the final deliverable needs. The presenter says his audit found no step-by-step thinking instructions. <a href="https://www.youtube.com/watch?v=QvQciQvf9Zo&amp;t=434s">7:14</a> · <a href="https://claude.dev/blog/unhobbling-agent-harnesses/">Anthropic playbook</a></p>
+  </section>
+
+  <section id="process">
+    <h2>Give Claude room to choose a route</h2>
+
+    <h3>4. Fixed steps</h3>
+    <p>A five-step skill can lock the model into a route that made sense on an older model. Describe the intended result, why it matters, the quality bar, and any action that requires a guardrail. Keep a prescribed sequence when order or completeness matters. The presenter suggests a script for workflows whose steps are already deterministic. <a href="https://www.youtube.com/watch?v=QvQciQvf9Zo&amp;t=271s">4:31</a> · <a href="https://www.youtube.com/watch?v=QvQciQvf9Zo&amp;t=760s">12:40</a></p>
+    <figure>
+      <a href="https://www.youtube.com/watch?v=QvQciQvf9Zo&amp;t=295s"><img src="claude-harness-anti-patterns-assets/04-55-fixed-path.jpg" width="479" height="176" loading="lazy" alt="A harness requiring all five tool steps in order, with a diagram that marks the start, intermediate steps, and finish."></a>
+      <figcaption><a href="https://www.youtube.com/watch?v=QvQciQvf9Zo&amp;t=295s">4:55</a> · The route is encoded in the harness even when the same goal admits other paths.</figcaption>
+    </figure>
+
+    <h3>5. Overly narrow tools</h3>
+    <p>Anthropic’s playbook adds a tool-design point. Overlapping single-purpose tools can restrict useful solutions. Offer a general interface where permissions allow it, such as a shared SQL database for agent coordination. Retain narrow tools that enforce a boundary or have proven value in evaluations. <a href="https://claude.dev/blog/unhobbling-agent-harnesses/">Anthropic playbook</a></p>
+  </section>
+
+  <section id="audit">
+    <h2>What the presenter’s prompt audit found</h2>
+    <p>He reports that his instructions had clear wording, few of the usual prompt rituals, and valid paths. The audit still surfaced three issues he describes aloud. <a href="https://www.youtube.com/watch?v=QvQciQvf9Zo&amp;t=425s">7:05</a> · <a href="https://www.youtube.com/watch?v=QvQciQvf9Zo&amp;t=448s">7:28</a></p>
+    <ol>
+      <li><strong>Three skills required sub-agents.</strong> Make delegation conditional on the work.</li>
+      <li><strong>About 33 skill descriptions exceeded 500 characters.</strong> Shorten the descriptions so the available skills are easier to discover. The count describes his setup.</li>
+      <li><strong>One-off lessons loaded every session.</strong> Move recurring, task-specific rules to the relevant skill. Use a deterministic check when the failure condition is machine-testable.</li>
+    </ol>
+    <figure>
+      <a href="https://www.youtube.com/watch?v=QvQciQvf9Zo&amp;t=463s"><img src="claude-harness-anti-patterns-assets/07-43-prompt-audit.jpg" width="589" height="220" loading="lazy" alt="Redacted prompt audit results showing forced sub-agents, long skill descriptions, and one-off lessons loaded every session."></a>
+      <figcaption><a href="https://www.youtube.com/watch?v=QvQciQvf9Zo&amp;t=463s">7:43</a> · The three findings discussed in the narration. Workspace-specific details are covered.</figcaption>
+    </figure>
+    <p>In Claude Code, update from the terminal and run the prompt audit inside a session. Inspect suggestions against the project’s real requirements before applying them. <a href="https://www.youtube.com/watch?v=QvQciQvf9Zo&amp;t=409s">6:49</a> · <a href="https://claude.dev/blog/unhobbling-agent-harnesses/">Command reference</a></p>
+    <pre><code># Terminal
+claude update
+claude
+
+# In the Claude Code session
+/doctor prompt-audit</code></pre>
+    <p>For a custom Claude Platform harness, Anthropic documents <code>/claude-api prompt-audit</code> for prompts, tool descriptions, and skills, and <code>/claude-api harness-audit</code> for harness code. <a href="https://claude.dev/blog/unhobbling-agent-harnesses/">Anthropic playbook</a> · <a href="https://github.com/anthropics/skills/blob/main/skills/claude-api/shared/prompt-audit.md">Prompt-audit workflow</a></p>
+  </section>
+
+  <section id="delegation">
+    <h2>Delegate when the task benefits from it</h2>
+
+    <h3>6. Mandatory sub-agents</h3>
+    <p>Requiring a specialist for fact-finding raised cost by about 55%, from 1.63¢ to 2.52¢ per ticket, relative to making the same specialist optional. The specialist ran lookups and the lead agent often repeated them. Make sub-agents available and describe when independent parallel work or separate context is useful. Let the lead agent do small or tightly coupled tasks directly. <a href="https://www.youtube.com/watch?v=QvQciQvf9Zo&amp;t=504s">8:24</a> · <a href="https://www.youtube.com/watch?v=QvQciQvf9Zo&amp;t=539s">8:59</a></p>
+    <figure>
+      <a href="https://www.youtube.com/watch?v=QvQciQvf9Zo&amp;t=546s"><img src="claude-harness-anti-patterns-assets/09-06-mandatory-delegation.jpg" width="498" height="183" loading="lazy" alt="The specialist does its own lookups while Claude’s lookups continue. The chart shows a 55 percent cost increase with mandatory delegation."></a>
+      <figcaption><a href="https://www.youtube.com/watch?v=QvQciQvf9Zo&amp;t=546s">9:06</a> · Two agents can duplicate the same lookup.</figcaption>
+    </figure>
+  </section>
+
+  <section id="resources">
+    <h2>Expose real limits and tune effort directly</h2>
+
+    <h3>7. Undersized token budgets</h3>
+    <p>Set a budget for the model and task, and make the remaining budget visible. With a visible 6,000-token countdown for a 12-ticket shift, Claude began writing handoff notes early. The article specifies the denominator: 37 of 90 late-shift tickets were resolved (41%), versus 90 of 90 with a 40,000-token countdown. Those are the final five tickets from each of 18 shifts. The countdowns were advisory. <a href="https://www.youtube.com/watch?v=QvQciQvf9Zo&amp;t=575s">9:35</a> · <a href="https://claude.dev/blog/unhobbling-agent-harnesses/">Benchmark details</a></p>
+    <figure>
+      <a href="https://www.youtube.com/watch?v=QvQciQvf9Zo&amp;t=601s"><img src="claude-harness-anti-patterns-assets/10-01-token-budget.jpg" width="771" height="293" loading="lazy" alt="Late-shift resolution fell from 100 percent at a 40,000-token budget to 41 percent at a 6,000-token budget."></a>
+      <figcaption><a href="https://www.youtube.com/watch?v=QvQciQvf9Zo&amp;t=601s">10:01</a> · The chart measures completion of late-shift tickets. The token values were budgets offered to the agent.</figcaption>
+    </figure>
+
+    <h3>8. Hidden deadlines</h3>
+    <p>A timeout can cut off work the agent had no reason to prioritize. Show the actual wall-clock limit and elapsed or remaining time. Say whether speed, completeness, or cost matters most. The presenter points out that an explicit deadline can favor parallel work, with possible cost and quality trade-offs. <a href="https://www.youtube.com/watch?v=QvQciQvf9Zo&amp;t=616s">10:16</a></p>
+
+    <h3>9. All-caps rules and vague boosters</h3>
+    <p>Rewrite emphatic boilerplate as a plain instruction with a concrete trigger and reason. In the benchmark, a generic instruction to be extra careful prompted an extra refund-history lookup and raised average cost from 1.59¢ to 1.77¢ per ticket, about 11%. For shallow work, the presenter plans to compare higher effort with his usual approach of adding more instructions. <a href="https://www.youtube.com/watch?v=QvQciQvf9Zo&amp;t=656s">10:56</a> · <a href="https://www.youtube.com/watch?v=QvQciQvf9Zo&amp;t=698s">11:38</a></p>
+    <figure>
+      <a href="https://www.youtube.com/watch?v=QvQciQvf9Zo&amp;t=667s"><img src="claude-harness-anti-patterns-assets/11-07-boosters.jpg" width="500" height="173" loading="lazy" alt="The generic booster adds a refund-history check and raises average cost from 1.59 to 1.77 cents per ticket."></a>
+      <figcaption><a href="https://www.youtube.com/watch?v=QvQciQvf9Zo&amp;t=667s">11:07</a> · An instruction about diligence changed tool behavior and therefore cost.</figcaption>
+    </figure>
+    <figure>
+      <a href="https://www.youtube.com/watch?v=QvQciQvf9Zo&amp;t=706s"><img src="claude-harness-anti-patterns-assets/11-46-effort-setting.jpg" width="474" height="127" loading="lazy" alt="The effort guidance highlights testing higher model effort when the work looks shallow."></a>
+      <figcaption><a href="https://www.youtube.com/watch?v=QvQciQvf9Zo&amp;t=706s">11:46</a> · Try the effort control and compare quality and cost on the same tasks.</figcaption>
+    </figure>
+  </section>
+
+  <section id="evaluate">
+    <h2>What’s next</h2>
+    <p>The presenter plans to revisit mandatory delegation and session-wide rules, and to try showing Claude token and time limits. He discusses comparing effort settings on repeated tasks. <a href="https://www.youtube.com/watch?v=QvQciQvf9Zo&amp;t=721s">12:01</a> · <a href="https://www.youtube.com/watch?v=QvQciQvf9Zo&amp;t=798s">13:18</a></p>
+    <p>To test a cleanup, replay the same representative tasks with and without one rule, using the same model, effort, tools, and completion checks. Record pass rate, total cost, elapsed time, and repeated tool calls. Inspect any failures for cases where the rule still protects a real requirement. Anthropic’s eight individually planted anti-patterns yielded an average 23% cost reduction after audit in its support-desk benchmark. Treat that as an illustration and measure the result on your own tasks. <a href="https://claude.dev/blog/unhobbling-agent-harnesses/">Anthropic audit evaluation</a></p>
+  </section>
+</main>
+</body>
+</html>
