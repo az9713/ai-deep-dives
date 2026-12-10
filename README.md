@@ -18,6 +18,7 @@ https://az9713.github.io/ai-deep-dives/
 
 | Page | Source |
 | --- | --- |
+| [Qwen 4 vs Inkling 2 Mini on a 36 GB Mac](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-09/qwen-4-vs-inkling-2-mini.html) | [Video](https://www.youtube.com/watch?v=gGMM0_vrN8o) |
 | [Nine System Design Rules Under Load](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-09/nine-system-design-rules-eric-tech.html) | [Eric Tech](https://www.youtube.com/watch?v=IQwSgelScFc) |
 | [Moonbase demos with Grok Bot and Grok Build](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-09/moonbase-grok-workshop.html) | [Video](https://www.youtube.com/watch?v=0NLQWzSFz_k) |
 | [Build a 3D scrolling website with Nano Banana 3](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-09/nano-banana-3-scroll-website.html) | [Video](https://www.youtube.com/watch?v=c9K_dIDFLrU) |
