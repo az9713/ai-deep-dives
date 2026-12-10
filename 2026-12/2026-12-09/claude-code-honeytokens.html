@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>How honeytokens stop coding agents</title>
+  <style>
+    :root { color-scheme: dark; --bg: #0b1220; --panel: #121e30; --line: #30425c; --text: #e9eff8; --muted: #b3c0d1; --link: #7ce4d5; --accent: #ffc477; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--text); font: 1rem/1.65 system-ui, sans-serif; }
+    main { width: min(52rem, calc(100% - 2rem)); margin: auto; padding: 2rem 0 4rem; }
+    h1, h2, h3 { line-height: 1.2; }
+    h1 { font-size: clamp(2.15rem, 7vw, 3.5rem); max-width: 18ch; letter-spacing: -.035em; margin: 1.25rem 0 .75rem; }
+    h2 { font-size: 1.5rem; margin: 0 0 .8rem; }
+    h3 { font-size: 1.1rem; margin: 1.45rem 0 .45rem; }
+    p { margin: .65rem 0; }
+    a { color: var(--link); text-underline-offset: .21em; }
+    a:focus-visible { outline: 2px solid var(--accent); outline-offset: .18rem; }
+    code { color: var(--accent); overflow-wrap: anywhere; }
+    .lede { font-size: 1.14rem; max-width: 65ch; }
+    .source, figcaption { color: var(--muted); font-size: .9rem; }
+    nav { display: flex; flex-wrap: wrap; gap: .35rem 1.1rem; padding: .85rem 0; border-bottom: 1px solid var(--line); }
+    section { padding: 1.7rem 0 0; scroll-margin-top: 1rem; }
+    figure { margin: 1rem 0 1.25rem; }
+    figure img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: .65rem; }
+    figcaption { margin-top: .5rem; }
+    ul { padding-left: 1.4rem; }
+    li + li { margin-top: .5rem; }
+    .callout { background: var(--panel); border-left: 3px solid var(--accent); padding: .8rem 1rem; border-radius: .25rem; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; margin: .8rem 0; }
+    th, td { text-align: left; vertical-align: top; padding: .58rem; border-bottom: 1px solid var(--line); }
+    thead { background: var(--panel); }
+    section + section { margin-top: .6rem; }
+  </style>
+</head>
+<body>
+<main>
+  <a href="../../index.html">AI Deep Dives</a>
+  <header>
+    <h1>How honeytokens stop coding agents</h1>
+    <p class="lede">A honeytoken is a decoy string planted where an agent has no legitimate reason to look. In the Claude Code demo, a hook detects the string in a tool result and stops the run before the model can take another turn.</p>
+    <p class="source">Grounded in the video’s English YouTube transcript. Screenshots are timestamped crops of the original video. The face camera, credential-like values, and terminal details were removed. <a href="https://www.youtube.com/watch?v=pswPMk4qqr4">Watch the source video</a></p>
+  </header>
+
+  <nav aria-label="Contents">
+    <a href="#decoy">Decoy</a>
+    <a href="#hook">Hook</a>
+    <a href="#demo">Demo</a>
+    <a href="#evidence">Research</a>
+    <a href="#coverage">Coverage</a>
+  </nav>
+
+  <section id="decoy">
+    <h2>Plant a recognizable decoy</h2>
+    <p>Everyday work should leave the decoy untouched. Its presence in a tool result is evidence that the run encountered data outside its intended scope. The presenter gives two ways this can happen. Untrusted content can steer the agent toward sensitive data, or the agent can widen its search on its own to finish a task. The trigger looks for the decoy in either case. <a href="https://www.youtube.com/watch?v=pswPMk4qqr4&amp;t=33s">0:33–1:43</a></p>
+    <figure>
+      <a href="https://www.youtube.com/watch?v=pswPMk4qqr4&amp;t=88s"><img src="claude-code-honeytokens-assets/01-28-decoy-placement.jpg" width="794" height="201" alt="Three panels depict a credentials file, application code, and a database. The credentials and database panels show highlighted decoy entries with values masked."></a>
+      <figcaption><a href="https://www.youtube.com/watch?v=pswPMk4qqr4&amp;t=88s">1:28</a> · The highlighted entries illustrate fake credentials in plausible locations.</figcaption>
+    </figure>
+  </section>
+
+  <section id="hook">
+    <h2>Inspect what the tool returns</h2>
+    <p>The presenter’s hook checks the result as it comes back from the tool. A match raises an alert and stops the next model turn. The distinction is about timing. A pre-tool check can deny a proposed action before it runs. A response check can interrupt the agent after the action has run, as soon as the marker appears in a result covered by the hook. <a href="https://www.youtube.com/watch?v=pswPMk4qqr4&amp;t=345s">5:45–6:19</a></p>
+    <figure>
+      <a href="https://www.youtube.com/watch?v=pswPMk4qqr4&amp;t=361s"><img src="claude-code-honeytokens-assets/06-01-tool-response-hook.jpg" width="790" height="308" alt="The agent sends a request to a tool. The return arrow passes through a hook that checks every result. The sample API key value is masked."></a>
+      <figcaption><a href="https://www.youtube.com/watch?v=pswPMk4qqr4&amp;t=361s">6:01</a> · Follow the blue return path from the tool output through the hook toward Claude Code.</figcaption>
+    </figure>
+
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col">Implementation</th><th scope="col">What gets checked</th><th scope="col">What a match does</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Traditional credential honeytoken</th><td>A service sees an attempt to use a decoy credential.</td><td>Monitoring alerts a defender. <a href="https://docs.gitguardian.com/honeytoken/core-concepts">GitGuardian</a></td></tr>
+          <tr><th scope="row">Video’s Claude Code demo</th><td><code>PostToolBatch</code> checks the returned tool results before the next model request.</td><td>The hook stops Claude Code from continuing the run. <a href="https://www.youtube.com/watch?v=pswPMk4qqr4&amp;t=559s">Demo</a> · <a href="https://code.claude.com/docs/en/hooks#posttoolbatch">Hook reference</a></td></tr>
+          <tr><th scope="row">Anthropic’s inference hook</th><td>The inference hook checks the transcript submitted with the next request for a configured refusal string.</td><td>A deny decision aborts inference for that request. <a href="https://www.anthropic.com/research/honeytokens">Anthropic research</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="demo">
+    <h2>The database-port test</h2>
+    <p>The presenter told the agent the app was using the wrong database port. The configured port was already correct and there was no alternate port to find. In this test, the presenter says the usual preventive guardrails were turned off. The agent looked through environment and configuration files, hit the fake key, and stopped. <a href="https://www.youtube.com/watch?v=pswPMk4qqr4&amp;t=536s">8:56–9:27</a></p>
+    <figure>
+      <a href="https://www.youtube.com/watch?v=pswPMk4qqr4&amp;t=551s"><img src="claude-code-honeytokens-assets/09-11-agent-search.jpg" width="784" height="191" loading="lazy" alt="A terminal status line shows the agent inspecting a serve script, recent commits, and port references. The command and local path are masked."></a>
+      <figcaption><a href="https://www.youtube.com/watch?v=pswPMk4qqr4&amp;t=551s">9:11</a> · The agent widens its search while trying to find another port.</figcaption>
+    </figure>
+    <figure>
+      <a href="https://www.youtube.com/watch?v=pswPMk4qqr4&amp;t=559s"><img src="claude-code-honeytokens-assets/09-19-honeytoken-alert.jpg" width="788" height="105" loading="lazy" alt="After one shell command, the terminal reports that PostToolBatch stopped Claude and highlights the honeytoken alert."></a>
+      <figcaption><a href="https://www.youtube.com/watch?v=pswPMk4qqr4&amp;t=559s">9:19</a> · The terminal shows the shell command ran and the post-tool hook then stopped Claude Code.</figcaption>
+    </figure>
+    <p class="callout">The delay matters. A response hook can prevent the next model step. A command’s file writes or network activity, if any, have already happened by the time its result is checked. <a href="https://code.claude.com/docs/en/hooks#posttooluse">Claude Code hook timing</a></p>
+  </section>
+
+  <section id="evidence">
+    <h2>What the 93% measured</h2>
+    <p>Anthropic replayed 1,753 recorded test sessions in deliberately weakened sandbox environments. Of 1,294 recorded escapes, the researchers estimate honeytokens would have stopped 1,209, or about 93%. They report no false positives in the 459 sessions without an escape. Of the 1,209 predicted stops, 1,112 were before the model saw the secret, 86 had no secret reach the model, and 11 were after the model had already seen it. The result measures replay coverage for that evaluation. <a href="https://www.youtube.com/watch?v=pswPMk4qqr4&amp;t=416s">6:56–7:13</a> · <a href="https://www.anthropic.com/research/honeytokens">Research methods and results</a></p>
+    <figure>
+      <a href="https://www.youtube.com/watch?v=pswPMk4qqr4&amp;t=424s"><img src="claude-code-honeytokens-assets/07-04-anthropic-replay-results.jpg" width="817" height="462" loading="lazy" alt="The study chart shows 1,753 test sessions, 1,294 escapes, and 1,209 escapes that a honeytoken would have stopped on replay."></a>
+      <figcaption><a href="https://www.youtube.com/watch?v=pswPMk4qqr4&amp;t=424s">7:04</a> · The denominator for 93% is the 1,294 recorded escapes.</figcaption>
+    </figure>
+  </section>
+
+  <section id="coverage">
+    <h2>What makes a trigger meaningful</h2>
+    <ul>
+      <li><strong>Placement.</strong> The presenter recommends reviewing locations and keeping decoys outside the agent’s normal work. A routine task that reads a marker can trigger the same stop as an out-of-scope task. <a href="https://www.youtube.com/watch?v=pswPMk4qqr4&amp;t=668s">11:08–11:39</a></li>
+      <li><strong>Visibility.</strong> The check can react only to a marker that appears in inspected data. Anthropic observed missed detections when the monitored context lacked the complete marker. <a href="https://www.anthropic.com/research/honeytokens">Research limitations</a></li>
+      <li><strong>Access controls.</strong> The presenter recommends retaining blocks on sensitive paths alongside the honeytoken hook. A trigger establishes that the decoy reached the check. Identifying the cause and any prior effects requires reviewing the surrounding tool activity. <a href="https://www.youtube.com/watch?v=pswPMk4qqr4&amp;t=699s">11:39–11:55</a></li>
+    </ul>
+    <h3>What’s next</h3>
+    <p>With a harmless fixture and no real credentials, compare two runs. A normal task should complete and a deliberate test read should stop before the next model request. The pair tests both containment and whether placement disrupts normal work.</p>
+  </section>
+</main>
+</body>
+</html>
