@@ -18,6 +18,7 @@ https://az9713.github.io/ai-deep-dives/
 
 | Page | Source |
 | --- | --- |
+| [GPT-6.3 Astra in Codex: every How I AI test, made replicable](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-11/gpt-6-3-astra-codex-tests-how-i-ai.html) | [How I AI](https://www.youtube.com/watch?v=L5Hz5RimWWY) |
 | [Astra 6.3 in Codex: 12 tests you can rerun](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-11/astra-6-3-twelve-tests-turing-post.html) | [Turing Post](https://www.youtube.com/watch?v=ZSNxJcW0XMo) |
 | [GPT-6.3 Astra launch: every test Chase AI showed, made replicable](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-11/gpt-6-3-astra-launch-tests-chase-ai.html) | [Chase AI](https://www.youtube.com/watch?v=k55Ol4E_hFY) |
 | [GPT-6.3 Astra at Ramp: the physics-puzzle test, made replicable](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-11/gpt-6-3-astra-ramp-physics-puzzle-openai.html) | [OpenAI](https://www.youtube.com/watch?v=w8gtRpm40QA) |
