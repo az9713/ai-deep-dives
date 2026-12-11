@@ -18,6 +18,7 @@ https://az9713.github.io/ai-deep-dives/
 
 | Page | Source |
 | --- | --- |
+| [GPT-6.3 Astra at Ramp: the physics-puzzle test, made replicable](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-11/gpt-6-3-astra-ramp-physics-puzzle-openai.html) | [OpenAI](https://www.youtube.com/watch?v=w8gtRpm40QA) |
 | [My AI is wrong half the time. My checks aren't.](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-11/eric-tech-ai-wrong-half-the-time.html) | [Eric Tech](https://www.youtube.com/watch?v=eDqttd_kCG0) |
 | [A software factory is a trigger and a loop](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-11/software-factories-lauren-tan-matt-palmer.html) | [Matt Palmer](https://www.youtube.com/watch?v=7_kbBlaCQ9k) |
 
