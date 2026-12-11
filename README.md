@@ -14,6 +14,12 @@ https://az9713.github.io/ai-deep-dives/
 
 ## Pages
 
+### 2026-12-11
+
+| Page | Source |
+| --- | --- |
+| [A software factory is a trigger and a loop](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-11/software-factories-lauren-tan-matt-palmer.html) | [Matt Palmer](https://www.youtube.com/watch?v=7_kbBlaCQ9k) |
+
 ### 2026-12-09
 
 | Page | Source |
