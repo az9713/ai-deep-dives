@@ -18,6 +18,7 @@ https://az9713.github.io/ai-deep-dives/
 
 | Page | Source |
 | --- | --- |
+| [Claude's redesigned Projects: one manager agent, parallel threads, shared memory, scheduled tasks](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-11/claude-projects-upgrade-ben-ai.html) | [Ben AI](https://www.youtube.com/watch?v=7xobCdCPdlU) |
 | [Five Claude projects to upgrade your setup: feed, advisors, knowledge base, Ask-Person bot, chief of staff](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-11/claude-5-projects-austin-marchese.html) | [Austin Marchese](https://www.youtube.com/watch?v=OopVmTQMh_s) |
 | [GPT-6.3 Astra: every test from Matthew Berman's review, ready to replicate](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-11/gpt-6-3-astra-tests-matthew-berman.html) | [Matthew Berman](https://www.youtube.com/watch?v=TcFllBLc8F0) |
 | [GPT-6.3 Astra on Arena: 98 creative prompts to rerun](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-11/gpt-6-3-astra-first-impressions-arena.html) | [Arena](https://www.youtube.com/watch?v=tuOx-IglDtE) |
