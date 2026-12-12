@@ -18,6 +18,18 @@ https://az9713.github.io/ai-deep-dives/
 
 | Page | Source |
 | --- | --- |
+| [Pat Simmons compares four models on four Astra builds](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-11/gpt-6-3-astra-four-builds-ai-for-mortals.html) | [AI for Mortals](https://www.youtube.com/watch?v=_YavgYvMMOY) |
+| [Alex Finn builds Silt Run in four passes with Astra](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-11/gpt-6-3-astra-silt-run-alex-finn.html) | [Alex Finn review](https://www.youtube.com/watch?v=4wldC25l3-k) · [Alex Finn livestream](https://www.youtube.com/watch?v=Ne0oM6y6B4k) |
+| [How Ben Davis explores, directs and reviews work with Astra](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-11/gpt-6-3-astra-workflow-ben-davis.html) | [Ben Davis](https://www.youtube.com/watch?v=Wr4er9npv5c) |
+| [Bijan Bowen puts Astra through eight practical tests](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-11/gpt-6-3-astra-eight-tests-bijan-bowen.html) | [Bijan Bowen](https://www.youtube.com/watch?v=Vxc5N9hhoVI) |
+| [Claire Vo’s field notes on Astra and persistent mode](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-11/gpt-6-3-astra-persistent-mode-claire-vo.html) | [How I AI](https://www.youtube.com/watch?v=L5Hz5RimWWY) |
+| [Dan Shipper asks whether Astra is worth switching back to](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-11/gpt-6-3-astra-day-one-dan-shipper.html) | [Every](https://www.youtube.com/watch?v=mwM_jdO-3jc) |
+| [From sketch to flight with Astra and fal](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-11/gpt-6-3-astra-sketch-to-flight-fal.html) | [fal](https://www.youtube.com/watch?v=9Po8TjqUbg8) |
+| [Matthew Berman’s Astra review and livestream compared across 21 cases](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-11/gpt-6-3-astra-two-videos-matthew-berman.html) | [Matthew Berman review](https://www.youtube.com/watch?v=TcFllBLc8F0) · [Matthew Berman livestream](https://www.youtube.com/watch?v=udNj8ZVGWgo) |
+| [Why attempt 6 worked in Ramp’s Astra physics puzzle](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-11/gpt-6-3-astra-attempt-six-ramp-openai.html) | [OpenAI](https://www.youtube.com/watch?v=w8gtRpm40QA) |
+| [Riley Brown gives Astra three tries at one video intro](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-11/gpt-6-3-astra-editing-riley-brown.html) | [Riley Brown](https://www.youtube.com/watch?v=-V4VI0UIfO0) |
+| [Why Theo switched to Astra for everyday coding](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-11/gpt-6-3-astra-scores-and-patches-theo.html) | [Theo](https://www.youtube.com/watch?v=yvVo3eq0UKE) |
+| [Turing Post builds six projects in three days with Astra in Codex](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-11/gpt-6-3-astra-six-builds-turing-post.html) | [Turing Post](https://www.youtube.com/watch?v=ZSNxJcW0XMo) |
 | [Cole Medin's Claude Code second brain: the four Cs, Current State + Log, and a weekly review routine](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-11/claude-code-second-brain-cole-medin.html) | [Cole Medin](https://www.youtube.com/watch?v=TNUPV_hMCo0) |
 | [Claude's redesigned Projects: one manager agent, parallel threads, shared memory, scheduled tasks](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-11/claude-projects-upgrade-ben-ai.html) | [Ben AI](https://www.youtube.com/watch?v=7xobCdCPdlU) |
 | [Five Claude projects to upgrade your setup: feed, advisors, knowledge base, Ask-Person bot, chief of staff](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-11/claude-5-projects-austin-marchese.html) | [Austin Marchese](https://www.youtube.com/watch?v=OopVmTQMh_s) |

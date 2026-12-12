@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ben Davis on using GPT-6.3 Astra</title>
+<style>
+:root{color-scheme:dark;--paper:#101315;--text:#f4f1ea;--mint:#87e4be;--rule:#333c3e;--dim:#b7c2c5}
+*{box-sizing:border-box}body{margin:auto;padding:0 5vw 56px;max-width:1150px;background:var(--paper);color:var(--text);font:18px/1.56 "Segoe UI",sans-serif}main{max-width:930px}
+nav,header{display:flex;align-items:center;gap:18px;flex-wrap:wrap}header{justify-content:space-between;border-bottom:1px solid var(--rule);padding:22px 0;font-size:15px}header b,button,h3+p{font:600 14px/1.6 Consolas,monospace;color:var(--mint)}header b{letter-spacing:.08em}a{color:var(--mint);text-underline-offset:4px}nav a{text-decoration:none;color:var(--dim)}a:hover{color:white;text-decoration:underline}
+h1,h2{font-family:Georgia,serif;font-weight:400;letter-spacing:-.04em;line-height:1.09;text-wrap:balance}h1{font-size:clamp(40px,5.3vw,69px);margin:50px 0 12px}h2{font-size:clamp(34px,4vw,48px);color:var(--mint);margin:55px 0 0;border-bottom:1px solid var(--rule);padding-bottom:22px}h3{font-size:clamp(22px,2.3vw,26px);line-height:1.25;letter-spacing:-.02em;margin:0}p,li{color:#c9d1d2}strong{color:var(--text)}h1+p,main>p:last-child,main>p:nth-of-type(4){color:var(--dim);font-size:15px}main>p:nth-of-type(2){font-size:clamp(19px,2vw,23px);margin:25px 0 16px}
+article{padding:30px 0;border-bottom:1px solid var(--rule)}article p{margin:12px 0}article h3+p{margin:7px 0;letter-spacing:.03em}blockquote{background:#192123;margin:19px 0 0;padding:18px 20px;border-left:3px solid var(--mint);font-size:16px;display:flex;flex-direction:column-reverse;align-items:flex-start;gap:12px}blockquote p{margin:0;color:#ecf1ef}button{cursor:pointer;padding:5px 10px;border:1px solid #43685c;border-radius:4px;background:#172921}button:hover{border-color:var(--mint)}li{margin:10px 0}footer{border-top:1px solid var(--rule);padding:18px 0;font-size:15px} @media(max-width:600px){body{font-size:16px}header,nav{gap:12px}h1{margin-top:30px}blockquote{padding:14px}h2{margin-top:30px}}
+@media print{body,blockquote{background:white}body,body *{color:black!important}article{break-inside:avoid}button,header,footer{display:none}}
+</style></head><body><header id="top"><b>ASTRA 6.3 &nbsp; / &nbsp; FIELD NOTES</b><nav><a href="#explore">Explore</a><a href="#direct">Direct</a><a href="#review">Review</a><a href="#start">Quick guide</a></nav></header><main><h1>Ben Davis on using GPT-6.3 Astra</h1>
+<p><a href="https://www.youtube.com/watch?v=Wr4er9npv5c">This Could be GPT-7. OpenAI is Back</a> · Ben Davis · 22:46 · 11 December 2026</p>
+<p><strong>Spend your attention on choosing the direction.</strong> Davis gets several rough alternatives, points out exactly what works, and uses questions to turn his preferences into a plan. Once the plan makes sense, he gives Astra time to execute and checks the result against the original goal.</p>
+<p><strong>If you only watch three minutes</strong>, start with <a href="https://www.youtube.com/watch?v=Wr4er9npv5c&amp;t=1025s">17:05–17:36</a> for comparing options, <a href="https://www.youtube.com/watch?v=Wr4er9npv5c&amp;t=1162s">19:22–20:31</a> for revision, and <a href="https://www.youtube.com/watch?v=Wr4er9npv5c&amp;t=1285s">21:25–22:05</a> for planning.</p>
+<p>These are Davis’s observations from early access. The prompts are new examples for applying them. Quantities and stopping conditions in the prompts are adjustable.</p>
+<h2 id="explore">Explore the problem</h2>
+<article><h3>1. Ask for different ideas before refining one</h3>
+<p><a href="https://www.youtube.com/watch?v=Wr4er9npv5c&amp;t=1025s">17:05</a> · <a href="https://www.youtube.com/watch?v=Wr4er9npv5c&amp;t=1162s">19:22</a></p>
+<p>Davis starts with a wide range of options. Even when he rejects most drafts, individual features help him discover what he wants. He points out what works and runs a narrower round.</p>
+<blockquote><button>Copy prompt</button>
+<p>Give me five rough approaches to [goal]. Vary the underlying idea, structure and trade-offs. Label them A–E. Keep them cheap to compare. Wait for my selection before polishing.</p>
+</blockquote></article>
+<article><h3>2. Dictate reactions while comparing drafts</h3>
+<p><a href="https://www.youtube.com/watch?v=Wr4er9npv5c&amp;t=1039s">17:19</a></p>
+<p>He uses voice-to-text for detailed feedback, sometimes talking for 5–20 minutes. The useful information is the contrast between specific examples. The duration is incidental.</p>
+<blockquote><button>Copy prompt</button>
+<p>Keep A’s opening and C’s diagram. B buries the conclusion. D assumes too much background. Summarize the preferences you inferred, flag any contradictions and make two revisions.</p>
+</blockquote></article>
+<article><h3>3. Let Astra interview you about the problem</h3>
+<p><a href="https://www.youtube.com/watch?v=Wr4er9npv5c&amp;t=1285s">21:25</a> · <a href="https://www.youtube.com/watch?v=Wr4er9npv5c&amp;t=1305s">21:45</a></p>
+<p>For a complicated project, Davis alternates rough spoken explanations with questions and suggestions from Astra. He moves to execution once he can read the plan and understand how the pieces fit.</p>
+<blockquote><button>Copy prompt</button>
+<p>Here is my rough idea for [project]. Ask the questions whose answers would change the plan. Explain the trade-offs, then turn my answers into a sequence of steps with a test for each.</p>
+</blockquote></article>
+<h2 id="direct">Direct the work</h2>
+<article><h3>4. Agree on the direction before a long run</h3>
+<p><a href="https://www.youtube.com/watch?v=Wr4er9npv5c&amp;t=413s">06:53</a> · <a href="https://www.youtube.com/watch?v=Wr4er9npv5c&amp;t=451s">07:31</a> · <a href="https://www.youtube.com/watch?v=Wr4er9npv5c&amp;t=475s">07:55</a></p>
+<p>He develops the concept through conversation first. In persistent mode he then gives Astra a time target, such as two hours, to work through implementation and revisions. A longer run is most useful once the goal is clear.</p>
+<blockquote><button>Copy prompt</button>
+<p>Use the agreed plan. Aim for up to two hours of iterative work. Test each change against [criteria], keep the best verified version, and stop when the criteria are met or you need a decision from me.</p>
+</blockquote></article>
+<article><h3>5. Keep one main thread and isolate narrow experiments</h3>
+<p><a href="https://www.youtube.com/watch?v=Wr4er9npv5c&amp;t=678s">11:18</a> · <a href="https://www.youtube.com/watch?v=Wr4er9npv5c&amp;t=698s">11:38</a></p>
+<p>When the overall direction is right but one detail needs attention, Davis works on it in a side conversation. He carries the decision back to the main thread so the larger project can continue.</p>
+<blockquote><button>Copy prompt</button>
+<p>In this side discussion, explore only [issue]. Here is the current draft and the constraint we need to preserve. Return a recommendation and a short note I can paste into the main thread.</p>
+</blockquote></article>
+<article><h3>6. Steer an active job with a specific correction</h3>
+<p><a href="https://www.youtube.com/watch?v=Wr4er9npv5c&amp;t=183s">03:03</a> · <a href="https://www.youtube.com/watch?v=Wr4er9npv5c&amp;t=206s">03:26</a> · <a href="https://www.youtube.com/watch?v=Wr4er9npv5c&amp;t=224s">03:44</a></p>
+<p>Davis flags a visible motion error during ongoing work. He checks the corrected version while the broader polishing job continues. The useful pattern is to name the defect, point to its location and review the fix.</p>
+<blockquote><button>Copy prompt</button>
+<p>At [timestamp or location], [observed defect] happens. I expected [behavior]. Fix that part, preserve [what already works], and show the before and after. Then continue with the agreed plan.</p>
+</blockquote></article>
+<article><h3>7. Ask for evidence while work is underway</h3>
+<p><a href="https://www.youtube.com/watch?v=Wr4er9npv5c&amp;t=709s">11:49</a> · <a href="https://www.youtube.com/watch?v=Wr4er9npv5c&amp;t=722s">12:02</a></p>
+<p>He asks for a small gallery of current output to see how work is progressing. He also reports getting better updates when he explicitly requests them.</p>
+<blockquote><button>Copy prompt</button>
+<p>At the next meaningful milestone, show the current output alongside the previous version. Include one unresolved issue and the next test. For a coding task, show the relevant test result or a working preview.</p>
+</blockquote></article>
+<article><h3>8. Use persistent work for monitoring too</h3>
+<p><a href="https://www.youtube.com/watch?v=Wr4er9npv5c&amp;t=488s">08:08</a> · <a href="https://www.youtube.com/watch?v=Wr4er9npv5c&amp;t=544s">09:04</a> · <a href="https://www.youtube.com/watch?v=Wr4er9npv5c&amp;t=553s">09:13</a></p>
+<p>Davis gives a separate ongoing task responsibility for spotting failures, resource constraints and reports from other jobs. The portable version can watch a single long build, simulation or data-processing job.</p>
+<blockquote><button>Copy prompt</button>
+<p>Monitor [job] until it completes or [deadline]. Watch for stalled progress, errors and low disk space. Report meaningful changes with evidence. Alert me before taking any destructive action.</p>
+</blockquote></article>
+<h2 id="review">Review the result</h2>
+<article><h3>9. Expect the quality jump to come through revision</h3>
+<p><a href="https://www.youtube.com/watch?v=Wr4er9npv5c&amp;t=1183s">19:43</a> · <a href="https://www.youtube.com/watch?v=Wr4er9npv5c&amp;t=1202s">20:02</a> · <a href="https://www.youtube.com/watch?v=Wr4er9npv5c&amp;t=1221s">20:21</a></p>
+<p>He contrasts a vague first attempt with a version developed over roughly ten prompts. His point is that human attention still matters. Ten rounds was one example, not a prescription.</p>
+<blockquote><button>Copy prompt</button>
+<p>Compare this draft with the brief. Identify the biggest remaining weakness, make one focused improvement, then show what got better and what regressed. Preserve the earlier version for comparison.</p>
+</blockquote></article>
+<article><h3>10. Use the actual recording to judge timing</h3>
+<p><a href="https://www.youtube.com/watch?v=Wr4er9npv5c&amp;t=1105s">18:25</a> · <a href="https://www.youtube.com/watch?v=Wr4er9npv5c&amp;t=1118s">18:38</a> · <a href="https://www.youtube.com/watch?v=Wr4er9npv5c&amp;t=1150s">19:10</a></p>
+<p>He finds audio and video understanding especially useful for music, animation and editing. He also describes creating individual animated graphics that can be inserted into a larger edit.</p>
+<blockquote><button>Copy prompt</button>
+<p>Review the attached clip with its audio. Mark the exact times where a cut, gesture or graphic misses the spoken cue or beat. Recommend the smallest timing change and explain what it would fix.</p>
+</blockquote></article>
+<article><h3>11. Check the details most likely to spoil the result</h3>
+<p><a href="https://www.youtube.com/watch?v=Wr4er9npv5c&amp;t=168s">02:48</a> · <a href="https://www.youtube.com/watch?v=Wr4er9npv5c&amp;t=1074s">17:54</a> · <a href="https://www.youtube.com/watch?v=Wr4er9npv5c&amp;t=1128s">18:48</a></p>
+<p>Even in work he likes, Davis calls out weak faces, awkward human movement and limbs passing through objects. He also notices repeated phrasing that restates a point with extra emphasis.</p>
+<blockquote><button>Copy prompt</button>
+<p>Review the character shots for facial consistency, foot contact and hands passing through objects. Flag each issue by timestamp. Then check the captions for repeated ideas and remove redundant emphasis.</p>
+</blockquote></article>
+<article><h3>12. Finish with a short, verifiable handoff</h3>
+<p><a href="https://www.youtube.com/watch?v=Wr4er9npv5c&amp;t=1250s">20:50</a> · <a href="https://www.youtube.com/watch?v=Wr4er9npv5c&amp;t=1265s">21:05</a></p>
+<p>Davis particularly values answers that tell him what changed, what was checked, which component was affected and which link to use. That helps him act without rereading the whole conversation.</p>
+<blockquote><button>Copy prompt</button>
+<p>Give me the current deliverable first. Then list what changed, what you actually verified, anything still untested and the one action I need to take, if any. Identify which earlier version this replaces.</p>
+</blockquote></article>
+<h2 id="start">Where to start</h2>
+<ul>
+<li><strong>If the goal is fuzzy</strong>, try 1–3 in a regular conversation. Use the rejected options to describe your preferences.</li>
+<li><strong>If the plan is clear</strong>, use 4, 6 and 7. Ask for a checkpoint you can inspect.</li>
+<li><strong>If the work looks finished</strong>, use 9 and 12. For video, add 10 and 11.</li>
+</ul>
+<p>Persistent mode is a separate option in Codex and the Responses API. Treat a duration in a prompt as a target. For side chats, bring the relevant files or a short summary if context is missing. <a href="https://openai.com/index/introducing-gpt-6-3-astra/">OpenAI’s feature overview</a></p>
+<p>Source notes are based on the supplied transcript and YouTube captions. The timestamps link directly to the relevant passages.</p></main>
+<footer><nav><a href="#top">Back to top ↑</a></nav></footer>
+<script>
+document.querySelectorAll('button').forEach(b=>b.onclick=async()=>{
+ const p=b.parentElement.querySelector('p')
+ try{await navigator.clipboard.writeText(p.textContent);b.textContent='Copied'}
+ catch{let r=document.createRange();r.selectNodeContents(p);let s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Selected · press Ctrl+C'}
+ setTimeout(()=>b.textContent='Copy prompt',2000)
+})
+</script></body></html>
