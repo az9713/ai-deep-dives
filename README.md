@@ -18,6 +18,7 @@ https://az9713.github.io/ai-deep-dives/
 
 | Page | Source |
 | --- | --- |
+| [Twenty ways people are using Claude, from Rome in 3D to a dwarf planet candidate](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-12/claude-20-life-changing-uses-brock-mesarich.html) | [Brock Mesarich](https://www.youtube.com/watch?v=OujwaDX3OPM) |
 | [Why Epic Games is going all in on AI, from ZZT to an agent-operable UE6](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-12/epic-games-ai-pivot-stefan-3d-ai.html) | [Stefan 3D AI](https://www.youtube.com/watch?v=UQTy16C48D0) |
 
 ### 2026-12-11
