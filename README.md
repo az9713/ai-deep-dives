@@ -18,6 +18,7 @@ https://az9713.github.io/ai-deep-dives/
 
 | Page | Source |
 | --- | --- |
+| [Claude Explore, profiles and install-as-app: Anthropic's first step toward an artifact app store](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-12/claude-explore-profiles-apps-futurepedia.html) | [Futurepedia](https://www.youtube.com/watch?v=xOf5t-UPcmQ) |
 | [What an LLM can read from raw model weights: Sparks of Weight-Space Programming](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-12/weight-space-programming-paper-club-latent-space.html) | [Latent Space](https://www.youtube.com/watch?v=Kn5fBEr_EQI) |
 | [Every local AI engine explained: llama.cpp, Strata, Basalt, MLX, Splash, oMLX](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-12/local-ai-engines-explained-bart-slodyczka.html) | [Bart Slodyczka](https://www.youtube.com/watch?v=l_64sR23yPM) |
 | [GPT-6.3 Astra vs Fable 5.2 vs Gemini 4 Neon: 10 blind builds, costs and time](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-12/gpt63-fable52-gemini4-blind-builds-bart-slodyczka.html) | [Bart Slodyczka](https://www.youtube.com/watch?v=Ik-qFyGGBN4) |
