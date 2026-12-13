@@ -18,6 +18,7 @@ https://az9713.github.io/ai-deep-dives/
 
 | Page | Source |
 | --- | --- |
+| [GPT-6.3 Astra vs Fable 5.2 vs Gemini 4 Neon: eight 3D and game-dev builds, with every cost card](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-13/gpt63-astra-3d-games-eight-tests-stefan-3d-ai.html) | [Stefan 3D AI](https://www.youtube.com/watch?v=lsSZnc4SFS8) |
 | [Haru-122B: the same full-duplex voice model, 30x the weights, 2.5x the compute](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-13/haru-122b-voice-ai-sam-witteveen.html) | [Sam Witteveen](https://www.youtube.com/watch?v=63vIoQjWhtM) |
 
 ### 2026-12-12
