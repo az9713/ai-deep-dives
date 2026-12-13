@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="un-page" content="weight-space-programming-paper-club-latent-space">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
 <title>What an LLM can read from raw model weights: Sparks of Weight-Space Programming</title>
@@ -184,5 +185,213 @@
 </section>
 
 </main>
+<!-- user-notes snippet v2 (draggable): paste just before </body>. Self-contained, no backend. -->
+<style id="un-style">
+  .un-layer { position: absolute; left: 0; top: 0; width: 0; height: 0; z-index: 9000; }
+  .un-note { position: absolute; width: 19rem; max-width: calc(100vw - 1.5rem); font: .88rem/1.45 system-ui, sans-serif; color: #1d1d1f; }
+  .un-pin { display: inline-flex; align-items: center; gap: .35rem; max-width: 19rem; padding: .15rem .55rem .15rem .4rem; background: #ffe27a; border: 1px solid #c9a227; border-radius: .9rem; box-shadow: 0 2px 6px rgba(0,0,0,.45); cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .un-pin { touch-action: none; user-select: none; }
+  .un-note.dragging { opacity: .85; z-index: 3; }
+  .un-note.dragging .un-pin { cursor: grabbing; box-shadow: 0 6px 16px rgba(0,0,0,.6); }
+  .un-pin b { background: #1d1d1f; color: #ffe27a; border-radius: .7rem; padding: 0 .4rem; font-size: .75rem; }
+  .un-pin span { overflow: hidden; text-overflow: ellipsis; }
+  .un-box { display: none; margin-top: .25rem; background: #fff8d6; border: 1px solid #c9a227; border-radius: .45rem; box-shadow: 0 6px 18px rgba(0,0,0,.5); padding: .45rem; }
+  .un-note.open .un-box { display: block; }
+  .un-note.open { z-index: 2; }
+  .un-box textarea { width: 100%; min-height: 6.5rem; resize: vertical; box-sizing: border-box; border: 1px solid #d8c27a; border-radius: .3rem; background: #fffdf0; color: #1d1d1f; font: inherit; padding: .35rem; }
+  .un-row { display: flex; align-items: center; gap: .35rem; margin-top: .35rem; flex-wrap: wrap; }
+  .un-row input { width: 4.2rem; font: inherit; padding: .1rem .3rem; border: 1px solid #d8c27a; border-radius: .25rem; background: #fffdf0; color: #1d1d1f; }
+  .un-row a { color: #0b6e63; }
+  .un-row .un-sp { flex: 1; }
+  .un-btn { font: .8rem system-ui, sans-serif; padding: .2rem .55rem; border-radius: .3rem; border: 1px solid #8a8a8a; background: #f2f2f2; color: #1d1d1f; cursor: pointer; }
+  .un-btn.primary { background: #1d1d1f; color: #ffe27a; border-color: #1d1d1f; }
+  .un-btn.danger { color: #b00020; }
+  .un-bar { position: fixed; right: .8rem; bottom: .8rem; z-index: 9500; display: flex; gap: .35rem; align-items: center; flex-wrap: wrap; justify-content: flex-end; max-width: calc(100vw - 1.6rem); padding: .4rem .5rem; background: rgba(18,30,48,.95); border: 1px solid #30425c; border-radius: .6rem; font: .8rem system-ui, sans-serif; color: #e9eff8; box-shadow: 0 4px 14px rgba(0,0,0,.5); }
+  .un-bar .un-status { color: #b3c0d1; margin: 0 .2rem; }
+  .un-bar .un-btn { background: #24354d; color: #e9eff8; border-color: #3d5370; }
+  .un-bar .un-btn.on { background: #ffe27a; color: #1d1d1f; border-color: #c9a227; }
+  .un-list { position: fixed; right: .8rem; bottom: 3.6rem; z-index: 9500; width: 22rem; max-width: calc(100vw - 1.6rem); max-height: 55vh; overflow: auto; background: #121e30; border: 1px solid #30425c; border-radius: .6rem; padding: .5rem .7rem; font: .85rem/1.4 system-ui, sans-serif; color: #e9eff8; display: none; }
+  .un-list.show { display: block; }
+  .un-list div { padding: .35rem 0; border-bottom: 1px solid #30425c; cursor: pointer; }
+  .un-list div:hover { color: #ffe27a; }
+  .un-hidden .un-layer { display: none; }
+  body.un-mode main { cursor: copy; }
+  body.un-mode main a, body.un-mode main button { cursor: pointer; }
+  @media print { .un-bar, .un-list { display: none; } }
+</style>
+<script id="un-data" type="application/json">{"notes":[]}</script>
+<script id="un-script">
+(() => {
+  const PAGE = (document.querySelector('meta[name="un-page"]') || {}).content || location.pathname.split('/').pop() || 'page';
+  const KEY = 'user-notes:' + PAGE;
+  const ROOT = document.querySelector('main') || document.body;
+  const BLOCKS = 'h1,h2,h3,h4,p,li,figure,pre,td,th,tr,.callout,.prompt,.card,table,ul,ol,section,div';
+  const $ = (t, c, p) => { const e = document.createElement(t); if (c) e.className = c; if (p) p.appendChild(e); return e; };
+  const fmt = s => { s = Math.max(0, Math.round(s)); const h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = String(s % 60).padStart(2, '0'); return h ? `${h}:${String(m).padStart(2, '0')}:${x}` : `${m}:${x}`; };
+  const parseTs = v => { v = (v || '').trim(); if (!v) return null; const p = v.split(':').map(Number); if (p.some(isNaN)) return null; return p.reduce((a, b) => a * 60 + b, 0); };
+  const vidUrl = (() => { const a = document.querySelector('a[href*="youtube.com/watch"]'); if (!a) return null; const u = new URL(a.href); u.searchParams.delete('t'); return u.toString(); })();
+
+  // ---- state: baked notes in the file, merged with this browser's localStorage ----
+  let baked = { notes: [] };
+  try { baked = JSON.parse(document.getElementById('un-data').textContent) || baked; } catch (e) {}
+  let local = null;
+  try { local = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
+  const state = { notes: [], deleted: [] };
+  const byId = new Map();
+  (baked.notes || []).forEach(n => byId.set(n.id, n));
+  if (local) {
+    state.deleted = local.deleted || [];
+    (local.notes || []).forEach(n => { const b = byId.get(n.id); if (!b || (n.updated || 0) >= (b.updated || 0)) byId.set(n.id, n); });
+    state.deleted.forEach(id => byId.delete(id));
+  }
+  state.notes = [...byId.values()];
+  let dirty = false, fileHandle = null;
+
+  // ---- anchoring: path of child indexes from ROOT to a block element, plus offset ----
+  const pathOf = el => { const p = []; while (el && el !== ROOT) { p.unshift([...el.parentElement.children].indexOf(el)); el = el.parentElement; } return p; };
+  const elOf = p => { let e = ROOT; for (const i of p || []) { if (!e.children[i]) break; e = e.children[i]; } return e; };
+  const nearestTs = el => { let best = null; for (const a of ROOT.querySelectorAll('a[href*="t="]')) { if (a.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING || a === el || el.contains(a)) { const m = /[?&]t=(\d+)/.exec(a.getAttribute('href')); if (m) best = +m[1]; } else break; } return best; };
+
+  // ---- UI ----
+  const layer = $('div', 'un-layer', document.body); layer.dataset.unUi = '';
+  const bar = $('div', 'un-bar', document.body); bar.dataset.unUi = '';
+  const list = $('div', 'un-list', document.body); list.dataset.unUi = '';
+  const mk = (label, title, fn, cls) => { const b = $('button', 'un-btn' + (cls ? ' ' + cls : ''), bar); b.textContent = label; b.title = title; b.onclick = fn; return b; };
+  const status = $('span', 'un-status', bar);
+  let mode = localStorage.getItem('user-notes:mode') !== 'off';
+  const modeBtn = mk('', 'Toggle click-to-add (N)', () => setMode(!mode));
+  const showBtn = mk('Hide', 'Hide or show all notes (H)', () => { document.body.classList.toggle('un-hidden'); showBtn.textContent = document.body.classList.contains('un-hidden') ? 'Show' : 'Hide'; });
+  mk('List', 'List all notes', () => { renderList(); list.classList.toggle('show'); });
+  mk('Save', 'Save a copy of this page with your notes inside (Ctrl+S)', () => saveFile(), 'on');
+  mk('Export', 'Download notes as JSON', exportJson);
+  mk('Import', 'Load notes from a JSON export', importJson);
+  function setMode(v) { mode = v; localStorage.setItem('user-notes:mode', v ? 'on' : 'off'); modeBtn.textContent = v ? 'Notes: on' : 'Notes: off'; modeBtn.classList.toggle('on', v); document.body.classList.toggle('un-mode', v); }
+  setMode(mode);
+  const setStatus = () => { status.textContent = `${state.notes.length} note${state.notes.length === 1 ? '' : 's'}` + (dirty ? ' · kept in this browser, not yet in a file' : ''); };
+
+  function persist() { dirty = true; try { localStorage.setItem(KEY, JSON.stringify({ notes: state.notes, deleted: state.deleted, at: Date.now() })); } catch (e) {} setStatus(); }
+
+  const views = new Map();
+  function place(n) {
+    const v = views.get(n.id); if (!v) return;
+    const el = elOf(n.anchor), r = el.getBoundingClientRect();
+    v.style.left = Math.min(Math.max(4, r.left + scrollX + n.dx * r.width), document.documentElement.clientWidth + scrollX - 40) + 'px';
+    v.style.top = (r.top + scrollY + Math.min(n.dy, Math.max(r.height, 0))) + 'px';
+  }
+  const placeAll = () => state.notes.forEach(place);
+
+  function render(n, open) {
+    const w = $('div', 'un-note', layer); views.set(n.id, w);
+    const pin = $('div', 'un-pin', w), num = $('b', '', pin), prev = $('span', '', pin);
+    const box = $('div', 'un-box', w), ta = $('textarea', '', box); ta.placeholder = 'Your note. Ctrl+Enter or Esc to close.';
+    const row = $('div', 'un-row', box);
+    const tsIn = $('input', '', row); tsIn.placeholder = 'm:ss'; tsIn.title = 'Video time for this note';
+    const tsLink = $('a', '', row); tsLink.target = '_blank'; tsLink.rel = 'noopener';
+    $('span', 'un-sp', row);
+    const del = $('button', 'un-btn danger', row); del.textContent = 'Delete';
+    const done = $('button', 'un-btn primary', row); done.textContent = 'Done';
+    const refresh = () => {
+      num.textContent = state.notes.indexOf(n) + 1;
+      prev.textContent = (n.ts != null ? '@' + fmt(n.ts) + ' ' : '') + (n.text.split('\n')[0] || '(empty)');
+      tsIn.value = n.ts != null ? fmt(n.ts) : '';
+      if (vidUrl && n.ts != null) { tsLink.href = vidUrl + '&t=' + n.ts + 's'; tsLink.textContent = 'open video'; } else { tsLink.removeAttribute('href'); tsLink.textContent = ''; }
+    };
+    ta.value = n.text;
+    ta.oninput = () => { n.text = ta.value; n.updated = Date.now(); refresh(); persist(); };
+    tsIn.onchange = () => { n.ts = parseTs(tsIn.value); n.updated = Date.now(); refresh(); persist(); };
+    const close = () => { w.classList.remove('open'); if (!n.text.trim()) remove(n); };
+    let drag = null, dragged = false;
+    pin.title = 'Click to open, drag to move';
+    pin.addEventListener('pointerdown', e => { if (e.button !== 0) return; const r = w.getBoundingClientRect(); drag = { x: e.clientX, y: e.clientY, ox: e.clientX - r.left, oy: e.clientY - r.top, moved: false }; pin.setPointerCapture(e.pointerId); });
+    pin.addEventListener('pointermove', e => {
+      if (!drag) return;
+      if (!drag.moved && Math.hypot(e.clientX - drag.x, e.clientY - drag.y) < 5) return;
+      drag.moved = true; w.classList.add('dragging');
+      w.style.left = (e.clientX - drag.ox + scrollX) + 'px'; w.style.top = (e.clientY - drag.oy + scrollY) + 'px';
+    });
+    const endDrag = e => {
+      if (!drag) return; const d = drag; drag = null; w.classList.remove('dragging');
+      if (!d.moved) return;
+      dragged = true; setTimeout(() => dragged = false, 0);
+      const x = e.clientX - d.ox, y = e.clientY - d.oy;
+      layer.style.display = 'none'; let el = document.elementFromPoint(Math.max(1, x + 2), Math.max(1, y + 2)); layer.style.display = '';
+      el = el && ROOT.contains(el) ? (el.closest(BLOCKS) || ROOT) : ROOT;
+      if (!ROOT.contains(el)) el = ROOT;
+      const r = el.getBoundingClientRect();
+      n.anchor = pathOf(el); n.dx = r.width ? Math.min(Math.max((x - r.left) / r.width, 0), 1) : 0; n.dy = Math.max(0, y - r.top); n.updated = Date.now();
+      place(n); persist();
+    };
+    pin.addEventListener('pointerup', endDrag);
+    pin.addEventListener('pointercancel', endDrag);
+    pin.onclick = e => { e.stopPropagation(); if (dragged) return; const o = !w.classList.contains('open'); layer.querySelectorAll('.un-note.open').forEach(x => x !== w && x.classList.remove('open')); w.classList.toggle('open', o); if (o) ta.focus(); };
+    done.onclick = close;
+    del.onclick = () => { if (!n.text.trim() || confirmDelete()) remove(n); };
+    ta.onkeydown = e => { if (e.key === 'Escape' || (e.key === 'Enter' && (e.ctrlKey || e.metaKey))) { e.preventDefault(); close(); } };
+    w.addEventListener('click', e => e.stopPropagation());
+    w._refresh = refresh; refresh(); place(n);
+    if (open) { w.classList.add('open'); ta.focus(); }
+  }
+  const confirmDelete = () => { const t = Date.now(); if (confirmDelete.t && t - confirmDelete.t < 3000) return true; confirmDelete.t = t; status.textContent = 'Click Delete again to confirm'; setTimeout(setStatus, 3000); return false; };
+  function remove(n) { state.notes = state.notes.filter(x => x !== n); state.deleted.push(n.id); const v = views.get(n.id); if (v) v.remove(); views.delete(n.id); views.forEach(v => v._refresh && v._refresh()); persist(); }
+
+  function renderList() {
+    list.replaceChildren();
+    if (!state.notes.length) { $('div', '', list).textContent = 'No notes yet. Click anywhere on the page to add one.'; return; }
+    const sorted = [...state.notes].sort((a, b) => views.get(a.id).offsetTop - views.get(b.id).offsetTop);
+    sorted.forEach(n => { const d = $('div', '', list); d.textContent = `${state.notes.indexOf(n) + 1}. ${n.ts != null ? '@' + fmt(n.ts) + ' ' : ''}${n.text.slice(0, 120) || '(empty)'}`; d.onclick = () => { const v = views.get(n.id); scrollTo({ top: v.offsetTop - innerHeight / 3, behavior: 'smooth' }); v.classList.add('open'); }; });
+  }
+
+  // ---- click anywhere in the article to add a note ----
+  document.addEventListener('click', e => {
+    if (!mode || document.body.classList.contains('un-hidden')) return;
+    if (e.target.closest('a,button,input,textarea,select,label,summary,[data-un-ui],.un-note')) return;
+    if (!ROOT.contains(e.target)) return;
+    if (String(getSelection()).length) return; // user was selecting text
+    if (layer.querySelector('.un-note.open')) { layer.querySelectorAll('.un-note.open').forEach(w => w.querySelector('.un-btn.primary').click()); return; }
+    const el = e.target.closest(BLOCKS) || ROOT, r = el.getBoundingClientRect();
+    const n = { id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), anchor: pathOf(el), dx: Math.min(Math.max((e.clientX - r.left) / r.width, 0), 1), dy: Math.max(0, e.clientY - r.top), text: '', ts: nearestTs(el), created: Date.now(), updated: Date.now() };
+    state.notes.push(n); render(n, true); setStatus();
+  });
+  document.addEventListener('keydown', e => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') { e.preventDefault(); saveFile(); return; }
+    if (e.target.closest && e.target.closest('input,textarea')) return;
+    if (e.key === 'n' || e.key === 'N') setMode(!mode);
+    if (e.key === 'h' || e.key === 'H') showBtn.click();
+  });
+  addEventListener('resize', placeAll);
+  addEventListener('load', placeAll);
+  new ResizeObserver(placeAll).observe(ROOT);
+
+  // ---- saving ----
+  function pageWithNotes() {
+    const doc = document.documentElement.cloneNode(true);
+    doc.querySelectorAll('[data-un-ui]').forEach(x => x.remove());
+    const b = doc.querySelector('body'); b.classList.remove('un-mode', 'un-hidden'); if (!b.className) b.removeAttribute('class');
+    doc.querySelector('#un-data').textContent = JSON.stringify({ notes: state.notes.filter(n => n.text.trim()), savedAt: new Date().toISOString() }).replace(/</g, '\\u003c');
+    return '<!doctype html>\n' + doc.outerHTML;
+  }
+  function download(name, text, type) { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type })); a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); }
+  async function saveFile() {
+    const html = pageWithNotes(), name = decodeURIComponent(location.pathname.split('/').pop() || PAGE + '.html');
+    if (window.showSaveFilePicker) {
+      try {
+        if (!fileHandle) fileHandle = await showSaveFilePicker({ suggestedName: name, types: [{ description: 'HTML page', accept: { 'text/html': ['.html'] } }] });
+        const w = await fileHandle.createWritable(); await w.write(html); await w.close();
+        dirty = false; setStatus(); status.textContent += ' · saved to ' + fileHandle.name; return;
+      } catch (e) { if (e.name === 'AbortError') return; fileHandle = null; }
+    }
+    download(name, html, 'text/html'); dirty = false; setStatus();
+  }
+  function exportJson() { download(PAGE.replace(/\.html$/, '') + '.notes.json', JSON.stringify({ page: PAGE, notes: state.notes }, null, 2), 'application/json'); }
+  function importJson() {
+    const i = document.createElement('input'); i.type = 'file'; i.accept = '.json,application/json';
+    i.onchange = async () => { try { const d = JSON.parse(await i.files[0].text()); let k = 0; (d.notes || []).forEach(n => { if (!state.notes.some(x => x.id === n.id)) { state.notes.push(n); render(n, false); k++; } }); persist(); status.textContent = `Imported ${k} note${k === 1 ? '' : 's'}`; } catch (e) { status.textContent = 'Import failed: not a notes JSON'; } };
+    i.click();
+  }
+
+  state.notes.forEach(n => render(n, false));
+  dirty = false; setStatus();
+})();
+</script>
 </body>
 </html>
