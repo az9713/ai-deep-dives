@@ -14,6 +14,12 @@ https://az9713.github.io/ai-deep-dives/
 
 ## Pages
 
+### 2026-12-13
+
+| Page | Source |
+| --- | --- |
+| [Haru-122B: the same full-duplex voice model, 30x the weights, 2.5x the compute](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-13/haru-122b-voice-ai-sam-witteveen.html) | [Sam Witteveen](https://www.youtube.com/watch?v=63vIoQjWhtM) |
+
 ### 2026-12-12
 
 | Page | Source |
