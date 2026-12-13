@@ -18,6 +18,7 @@ https://az9713.github.io/ai-deep-dives/
 
 | Page | Source |
 | --- | --- |
+| [Seven GitHub repos for coding agents, and what each one actually fixes](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-13/seven-github-repos-agents-ai-labs.html) | [AI LABS](https://www.youtube.com/watch?v=qFO7XklwjQ4) |
 | [GPT-6.3 Astra in the wild: 18 demos and a Fable 5.2 cost test](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-13/gpt63-astra-18-wild-uses-brock-mesarich.html) | [Brock Mesarich](https://www.youtube.com/watch?v=0z5UXuMTzmY) |
 | [Claude + Three.js: a walkable room and a film shot inside it, in six prompts (every prompt included)](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-13/claude-threejs-3d-worlds-shabbir-noor.html) | [Shabbir Noor AI](https://www.youtube.com/watch?v=5mKpAhcExiQ) |
 | [GPT-6.3 Astra vs Fable 5.2 vs Gemini 4 Neon: eight 3D and game-dev builds, with every cost card](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-13/gpt63-astra-3d-games-eight-tests-stefan-3d-ai.html) | [Stefan 3D AI](https://www.youtube.com/watch?v=lsSZnc4SFS8) |
