@@ -18,6 +18,7 @@ https://az9713.github.io/ai-deep-dives/
 
 | Page | Source |
 | --- | --- |
+| [AI short dramas from one Claude chat: Higgsfield's Short Drama Studio and three ways to get paid](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-12/ai-short-drama-three-methods-higgsfield.html) | [Higgsfield AI](https://www.youtube.com/watch?v=yDzqnHNQuXI) |
 | [One workday with Claude Duet, message by message](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-12/claude-duet-workday-anthropic.html) | [Claude (Anthropic)](https://www.youtube.com/watch?v=GdhaI9s6Unc) |
 | [GPT-6.3 Astra vs Gemini 4 Neon: Astra wins what you can see, Neon wins what you read](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-12/gpt63-astra-vs-gemini4-neon-five-use-cases-peter-yang.html) | [Peter Yang](https://www.youtube.com/watch?v=RU_EUl6aZEg) |
 | ["3D animation with Claude": Claude as director, Higgsfield's video models as the renderer](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-12/claude-3d-animation-higgsfield-zinho-automates.html) | [Zinho Automates](https://www.youtube.com/watch?v=sayiDvNWsfc) |
