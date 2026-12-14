@@ -18,6 +18,7 @@ https://az9713.github.io/ai-deep-dives/
 
 | Page | Source |
 | --- | --- |
+| [OpenAI's Skydive: real-time computer use you steer by voice, and what the launch numbers really measure](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-14/skydive-real-time-computer-use-openai.html) | [OpenAI](https://www.youtube.com/watch?v=suIHOhNhgao) |
 | [IndyDevDan's post-quantum migration guide: a useful audit skill, with a threat story told louder than the sources](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-14/post-quantum-migration-guide-indydevdan.html) | [IndyDevDan](https://www.youtube.com/watch?v=rOdwPZjrRAQ) |
 | ["Make this website better" x100: Opus 5.5 never once said it was done](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-14/make-it-better-100-times-brendan-jowett.html) | [Brendan Jowett](https://www.youtube.com/watch?v=Wid4XRfQG-g) |
 | [The CLAUDE.md rules that now cost you money: Anthropic's harness study, re-run by Firecrawl](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-14/claude-md-rules-unhobbling-harnesses-firecrawl.html) | [Firecrawl](https://www.youtube.com/watch?v=a4MHEFD5VNI) |
