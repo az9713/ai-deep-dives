@@ -18,6 +18,7 @@ https://az9713.github.io/ai-deep-dives/
 
 | Page | Source |
 | --- | --- |
+| [Six camera tricks and Codex's letter explaining each: Riley Brown's Astra visual test](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-13/astra-visual-tests-codex-letter-riley-brown.html) | [rileybrown2 (Riley Brown)](https://www.youtube.com/watch?v=MfOecE8AL58) |
 | [A tiny C++ renderer as the motion guide for AI video: Chase AI's Astra workflow, checked](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-13/astra-cpp-motion-guide-chase-ai.html) | [Chase AI](https://www.youtube.com/watch?v=ezoixH2YtUQ) |
 | [GPT-6.3 Astra makes nine games for Bijan Bowen: great assets, flat gameplay](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-13/gpt63-astra-game-dev-full-test-bijan-bowen.html) | [Bijan Bowen](https://www.youtube.com/watch?v=V8bwQmNM1Y8) |
 | [Real footage vs a "GPT-6.3 Astra + C++" re-render: what 47 seconds of side-by-side does and doesn't prove](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-13/astra-cpp-render-real-vs-recreated-abv.html) | [ABV](https://www.youtube.com/watch?v=xZsgyeEj2rc) |
