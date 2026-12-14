@@ -18,6 +18,7 @@ https://az9713.github.io/ai-deep-dives/
 
 | Page | Source |
 | --- | --- |
+| [AI evals from the ground up: traces, error analysis and a judge you can trust](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-14/ai-evals-traces-error-analysis-llm-judges-prompt-engineering.html) | [Prompt Engineering](https://www.youtube.com/watch?v=WlCz8NFnyM4) |
 | [Ten free repos vs ten AI subscriptions: which swaps actually hold up](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-14/ten-github-repos-replace-subscriptions-bart-slodyczka.html) | [Bart Slodyczka](https://www.youtube.com/watch?v=pTFwEUe2d30) |
 
 ### 2026-12-13
