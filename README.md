@@ -18,6 +18,7 @@ https://az9713.github.io/ai-deep-dives/
 
 | Page | Source |
 | --- | --- |
+| [GPT-6.3 Astra makes nine games for Bijan Bowen: great assets, flat gameplay](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-13/gpt63-astra-game-dev-full-test-bijan-bowen.html) | [Bijan Bowen](https://www.youtube.com/watch?v=V8bwQmNM1Y8) |
 | [Real footage vs a "GPT-6.3 Astra + C++" re-render: what 47 seconds of side-by-side does and doesn't prove](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-13/astra-cpp-render-real-vs-recreated-abv.html) | [ABV](https://www.youtube.com/watch?v=xZsgyeEj2rc) |
 | [GPT-6.3 Astra persistent mode, run overnight: a self-revising film, a game, a Roman theatre, and a video edit](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-13/gpt-6-3-astra-persistent-mode-overnight-creator-magic.html) | [Creator Magic](https://www.youtube.com/watch?v=SRUtyfs-cD8) |
 | [GPT-6.3 Astra vs Opus 5.5 on motion graphics: four rounds, one judge, and what the usage numbers really say](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-13/astra-vs-opus-motion-graphics-randomai.html) | [RandomAI](https://www.youtube.com/watch?v=exJn2LHEk0I) |
