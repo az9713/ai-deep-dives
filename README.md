@@ -18,6 +18,7 @@ https://az9713.github.io/ai-deep-dives/
 
 | Page | Source |
 | --- | --- |
+| [The ARMS framework for Claude: Apps, Routines, Memory, Skills, and three ways to ask for more](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-14/claude-arms-framework-robonuggets.html) | [RoboNuggets](https://www.youtube.com/watch?v=wVt6a_r-t-k) |
 | [Mak Universe on a retail Xbox: 11.3B tokens, a week, and what the Xbox CLI did not do](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-14/xbox-game-11b-tokens-stefan-3d-ai.html) | [Stefan 3D AI](https://www.youtube.com/watch?v=o41Q9g98Ej4) |
 | [A one-minute AI car chase for 2,832 credits: Blender previs plus Seedance 2.5 Draft Mode, and what the math leaves out](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-14/cheaper-ai-animation-blender-previs-higgsfield.html) | [Higgsfield Animation](https://www.youtube.com/watch?v=rRql8l-XNBI) |
 | [Claude + the Higgsfield MCP for a personal brand: three reel templates, and what the cost cards actually say](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-14/claude-higgsfield-personal-brand-simon-scrapes.html) | [Simon Scrapes](https://www.youtube.com/watch?v=TBDy_Wi40xw) |
