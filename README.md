@@ -18,6 +18,7 @@ https://az9713.github.io/ai-deep-dives/
 
 | Page | Source |
 | --- | --- |
+| [A one-minute AI car chase for 2,832 credits: Blender previs plus Seedance 2.5 Draft Mode, and what the math leaves out](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-14/cheaper-ai-animation-blender-previs-higgsfield.html) | [Higgsfield Animation](https://www.youtube.com/watch?v=rRql8l-XNBI) |
 | [Claude + the Higgsfield MCP for a personal brand: three reel templates, and what the cost cards actually say](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-14/claude-higgsfield-personal-brand-simon-scrapes.html) | [Simon Scrapes](https://www.youtube.com/watch?v=TBDy_Wi40xw) |
 | [MAGI-2 tested: 20 movie scenes from 3 face photos, and what "8 cents a second" really costs](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-14/magi-2-tested-movie-scenes-creator-magic.html) | [Creator Magic](https://www.youtube.com/watch?v=pdhLOMudh5E) |
 | [GPT-6.3 Astra on a fake hot-sauce launch: what it did, and what the "cost per task" claim rests on](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-14/gpt63-astra-real-work-cost-paul-lipsky.html) | [Paul J Lipsky](https://www.youtube.com/watch?v=0dXK3pnz_Yc) |
