@@ -18,6 +18,7 @@ https://az9713.github.io/ai-deep-dives/
 
 | Page | Source |
 | --- | --- |
+| [A tiny C++ renderer as the motion guide for AI video: Chase AI's Astra workflow, checked](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-13/astra-cpp-motion-guide-chase-ai.html) | [Chase AI](https://www.youtube.com/watch?v=ezoixH2YtUQ) |
 | [GPT-6.3 Astra makes nine games for Bijan Bowen: great assets, flat gameplay](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-13/gpt63-astra-game-dev-full-test-bijan-bowen.html) | [Bijan Bowen](https://www.youtube.com/watch?v=V8bwQmNM1Y8) |
 | [Real footage vs a "GPT-6.3 Astra + C++" re-render: what 47 seconds of side-by-side does and doesn't prove](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-13/astra-cpp-render-real-vs-recreated-abv.html) | [ABV](https://www.youtube.com/watch?v=xZsgyeEj2rc) |
 | [GPT-6.3 Astra persistent mode, run overnight: a self-revising film, a game, a Roman theatre, and a video edit](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-13/gpt-6-3-astra-persistent-mode-overnight-creator-magic.html) | [Creator Magic](https://www.youtube.com/watch?v=SRUtyfs-cD8) |
