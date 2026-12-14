@@ -18,6 +18,7 @@ https://az9713.github.io/ai-deep-dives/
 
 | Page | Source |
 | --- | --- |
+| [A composer's "second pair of ears": what GPT-6.3 Astra actually did for Michael Wall](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-14/astra-musician-second-ears-jerry-ai.html) | [Jerry_AI](https://www.youtube.com/watch?v=LNds7iGLQz4) |
 | [One prompt, four Three.js worlds from GPT-6.3 Astra, and a video that never shows the run](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-14/astra-four-3d-worlds-one-prompt-shabbir-noor.html) | [Shabbir Noor AI](https://www.youtube.com/watch?v=GQRqthpfszU) |
 | [OpenAI's Skydive: real-time computer use you steer by voice, and what the launch numbers really measure](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-14/skydive-real-time-computer-use-openai.html) | [OpenAI](https://www.youtube.com/watch?v=suIHOhNhgao) |
 | [IndyDevDan's post-quantum migration guide: a useful audit skill, with a threat story told louder than the sources](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-14/post-quantum-migration-guide-indydevdan.html) | [IndyDevDan](https://www.youtube.com/watch?v=rOdwPZjrRAQ) |
