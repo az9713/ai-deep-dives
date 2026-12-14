@@ -14,6 +14,12 @@ https://az9713.github.io/ai-deep-dives/
 
 ## Pages
 
+### 2026-12-14
+
+| Page | Source |
+| --- | --- |
+| [Ten free repos vs ten AI subscriptions: which swaps actually hold up](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-14/ten-github-repos-replace-subscriptions-bart-slodyczka.html) | [Bart Slodyczka](https://www.youtube.com/watch?v=pTFwEUe2d30) |
+
 ### 2026-12-13
 
 | Page | Source |
