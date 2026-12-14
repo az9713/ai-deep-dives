@@ -28,6 +28,12 @@
   <h2>2026-12-14</h2>
 
   <div class="card">
+    <a class="title" href="2026-12/2026-12-14/nanbeige-vs-minicpm5-sam-witteveen.html">Nanbeige4.3-3B vs MiniCPM5-15B-A2.5B: the leaderboard winner is the slow one</a>
+    <p>Sam Witteveen pits the AA Intelligence Index leader under 20B (Nanbeige4.3-3B, a 22-layer looped transformer run twice, score 15) against MiniCPM5-15B-A2.5B (a 160-expert MoE, score 11) in six local llama.cpp tests on an RTX PRO 6000 and a CPU. The answers were nearly the same (14/15 vs 15/15), but Nanbeige was 3.6x slower to a correct answer, from 198 vs 335 tok/s times about 2x the tokens. It was 3.6x slower on a coding agent and 12.7x on a tool chain with a planted error. On the CPU it timed out while still prefilling a 25K-token document. Its 3.5 GB file also needs more memory past 32K context (15.8 vs 11.8 GB at 64K), because its KV cache costs 176 KiB per token against 28 KiB. This page cross-checks every number with AA and the model configs, flags the mixed Q6_K vs Q4_K_M quants and the tiny sample, and explains why a loop saves storage but not FLOPs or bandwidth.</p>
+    <div class="meta"><span class="tag">local LLMs</span>Sam Witteveen · <a href="https://www.youtube.com/watch?v=Cnm1S_POLoI">Video</a></div>
+  </div>
+
+  <div class="card">
     <a class="title" href="2026-12/2026-12-14/ai-evals-traces-error-analysis-llm-judges-prompt-engineering.html">AI evals from the ground up: traces, error analysis and a judge you can trust</a>
     <p>Prompt Engineering's 20-minute primer, built on one flight-change agent (SkyDesk): log full traces including tool results, read about 100 by hand and note the first thing that broke in each, group and count the notes (29 of 74 traces invented a policy), then automate with code checks, small classifiers and binary one-failure LLM judges. Covers why 1-to-5 scores and generic helpfulness metrics fail, train/dev/locked-test label splits, the on-screen first judge that caught 0 of 12 failures, and a four-question test for whether an eval is worth building. Analyst notes add balanced accuracy, sample-size intervals on judge TPR, Rogan–Gladen correction of production failure rates, and reusable-holdout theory.</p>
     <div class="meta"><span class="tag">evals</span>Prompt Engineering · <a href="https://www.youtube.com/watch?v=WlCz8NFnyM4">Video</a></div>

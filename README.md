@@ -18,6 +18,7 @@ https://az9713.github.io/ai-deep-dives/
 
 | Page | Source |
 | --- | --- |
+| [Nanbeige4.3-3B vs MiniCPM5-15B-A2.5B: the leaderboard winner is the slow one](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-14/nanbeige-vs-minicpm5-sam-witteveen.html) | [Sam Witteveen](https://www.youtube.com/watch?v=Cnm1S_POLoI) |
 | [AI evals from the ground up: traces, error analysis and a judge you can trust](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-14/ai-evals-traces-error-analysis-llm-judges-prompt-engineering.html) | [Prompt Engineering](https://www.youtube.com/watch?v=WlCz8NFnyM4) |
 | [Ten free repos vs ten AI subscriptions: which swaps actually hold up](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-14/ten-github-repos-replace-subscriptions-bart-slodyczka.html) | [Bart Slodyczka](https://www.youtube.com/watch?v=pTFwEUe2d30) |
 
