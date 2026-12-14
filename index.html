@@ -28,6 +28,12 @@
   <h2>2026-12-14</h2>
 
   <div class="card">
+    <a class="title" href="2026-12/2026-12-14/claude-md-rules-unhobbling-harnesses-firecrawl.html">The CLAUDE.md rules that now cost you money: Anthropic's harness study, re-run by Firecrawl</a>
+    <p>Firecrawl retells Lance Martin's "Unhobbling agent harnesses" (Anthropic, Dec 8) and re-tests four rules in Claude Code. On Anthropic's 44-ticket support-desk benchmark, single injected rules added cost with no accuracy gain: a per-tool-call reviewer +89%, mandatory sub-agent delegation +55%, a "look it up again" ritual +23%, "be extra careful" +11%. The presenter's own test (7-line CLAUDE.md, median of 3 runs) found +3% and +6%, which is noise at that sample size. A forced sub-agent cost +30% and +64% wall time for the same four facts, and one run dropped a fact. "Think out loud in brainstorm tags" was blocked by Opus 5.5's safeguards. The page includes the verbatim prompts and a claim-by-claim check against the post, and covers the anti-pattern the video skipped: undersized token budgets cut late-shift completion to 41%. It also notes that the audit command in Claude Code is /doctor prompt-audit.</p>
+    <div class="meta"><span class="tag">prompting</span>Firecrawl · <a href="https://www.youtube.com/watch?v=a4MHEFD5VNI">Video</a></div>
+  </div>
+
+  <div class="card">
     <a class="title" href="2026-12/2026-12-14/nanbeige-vs-minicpm5-sam-witteveen.html">Nanbeige4.3-3B vs MiniCPM5-15B-A2.5B: the leaderboard winner is the slow one</a>
     <p>Sam Witteveen pits the AA Intelligence Index leader under 20B (Nanbeige4.3-3B, a 22-layer looped transformer run twice, score 15) against MiniCPM5-15B-A2.5B (a 160-expert MoE, score 11) in six local llama.cpp tests on an RTX PRO 6000 and a CPU. The answers were nearly the same (14/15 vs 15/15), but Nanbeige was 3.6x slower to a correct answer, from 198 vs 335 tok/s times about 2x the tokens. It was 3.6x slower on a coding agent and 12.7x on a tool chain with a planted error. On the CPU it timed out while still prefilling a 25K-token document. Its 3.5 GB file also needs more memory past 32K context (15.8 vs 11.8 GB at 64K), because its KV cache costs 176 KiB per token against 28 KiB. This page cross-checks every number with AA and the model configs, flags the mixed Q6_K vs Q4_K_M quants and the tiny sample, and explains why a loop saves storage but not FLOPs or bandwidth.</p>
     <div class="meta"><span class="tag">local LLMs</span>Sam Witteveen · <a href="https://www.youtube.com/watch?v=Cnm1S_POLoI">Video</a></div>
