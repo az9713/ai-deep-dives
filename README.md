@@ -18,6 +18,7 @@ https://az9713.github.io/ai-deep-dives/
 
 | Page | Source |
 | --- | --- |
+| [Kling 4.5 on 12 animation scenes: strong 2D and anime, more morphing in 3D, and no rival model on the bench](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-15/kling-4-5-animation-review-higgsfield.html) | [Higgsfield Animation](https://www.youtube.com/watch?v=CfXDb4IO4FY) |
 | [Claude, Codex and Gemini on one deck: Herdr Desktop as a multi-agent switchboard](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-15/herdr-claude-chatgpt-gemini-together-jeredblu.html) | [JeredBlu](https://www.youtube.com/watch?v=69yQPtc1A-E) |
 | [EINDER: an artificial sky of two fabrics, 284 fans, and a storm shader written with Claude](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-15/boris-acket-einder-instruments-claude.html) | [Claude](https://www.youtube.com/watch?v=Aq1eIkQQNfk) |
 | [Jay Gambetta on IBM quantum hardware: Nighthawk r3, Starling and the five open risks](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-15/quantum-hardware-ibm-gambetta-632nm.html) | [632nm](https://www.youtube.com/watch?v=_bAjdW2jGsw) |
