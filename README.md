@@ -18,6 +18,7 @@ https://az9713.github.io/ai-deep-dives/
 
 | Page | Source |
 | --- | --- |
+| [Skydive runs Nate Herk's Mac: Tiny City, a Canva portrait, every prompt it wrote for Codex](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-15/skydive-tiny-city-canva-nate-herk.html) | [Nate Herk](https://www.youtube.com/watch?v=eDxivJuAP6k) |
 | [Skydive vs Blender: four character tests, every spoken prompt, and half a weekly limit in 90 minutes](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-15/skydive-blender-dragon-stefan-3d-ai.html) | [Stefan 3D AI](https://www.youtube.com/watch?v=OjzyWGZms_0) |
 | [25 Grok Bot jobs, from bookkeeping to a 32-bot auto business](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-15/grok-bot-25-business-uses-brendan-jowett.html) | [Brendan Jowett](https://www.youtube.com/watch?v=FmapestpCeA) |
 | [Lantern 65: Codex designs a 65 mm indoor quad, frame to fab quote](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-15/lantern-65-drone-codex-kicad-openai.html) | [OpenAI](https://www.youtube.com/watch?v=lmYbIq5JTno) |
