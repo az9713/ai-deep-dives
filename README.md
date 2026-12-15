@@ -18,6 +18,7 @@ https://az9713.github.io/ai-deep-dives/
 
 | Page | Source |
 | --- | --- |
+| [Claude Home Screen widgets: one prompt, one connector, 30 asks a day](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-14/claude-home-screen-widgets-brock-mesarich.html) | [Brock Mesarich](https://www.youtube.com/watch?v=osHnBdnlpXY) |
 | [Skydive plays StarCraft II and Cyberpunk: one easy win, one stuck car, and a 14-day table with 30 days in it](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-14/skydive-plays-starcraft-cyberpunk-peter-yang.html) | [Peter Yang](https://www.youtube.com/watch?v=2lDQHLyMngI) |
 | [Plato's Key and Platonic JEPA: one rotation moves facts between LLMs, one linear map plugs physics into language](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-14/platonic-key-jepa-turing-post.html) | [Turing Post](https://www.youtube.com/watch?v=kSrX9w-1wCg) |
 | [DeepSeek V4.1 Flash 1214 on Bijan Bowen's game bench: 1.2 billion tokens for $8.88](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-14/deepseek-v4-1-flash-1214-bijan-bowen.html) | [Bijan Bowen](https://www.youtube.com/watch?v=mzD8iCQcUpM) |
