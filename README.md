@@ -14,6 +14,12 @@ https://az9713.github.io/ai-deep-dives/
 
 ## Pages
 
+### 2026-12-15
+
+| Page | Source |
+| --- | --- |
+| [xQc's prompting, captured whole: every spoken and on-screen prompt](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-15/xqc-ai-prompting-matthew-berman.html) | [Matthew Berman](https://www.youtube.com/watch?v=I_DQY3v5Hfo) |
+
 ### 2026-12-14
 
 | Page | Source |
