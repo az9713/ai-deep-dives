@@ -18,6 +18,7 @@ https://az9713.github.io/ai-deep-dives/
 
 | Page | Source |
 | --- | --- |
+| [Claude, Codex and Gemini on one deck: Herdr Desktop as a multi-agent switchboard](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-15/herdr-claude-chatgpt-gemini-together-jeredblu.html) | [JeredBlu](https://www.youtube.com/watch?v=69yQPtc1A-E) |
 | [EINDER: an artificial sky of two fabrics, 284 fans, and a storm shader written with Claude](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-15/boris-acket-einder-instruments-claude.html) | [Claude](https://www.youtube.com/watch?v=Aq1eIkQQNfk) |
 | [Jay Gambetta on IBM quantum hardware: Nighthawk r3, Starling and the five open risks](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-15/quantum-hardware-ibm-gambetta-632nm.html) | [632nm](https://www.youtube.com/watch?v=_bAjdW2jGsw) |
 | [Hill climbing with Claude Code: five ways an eval score lies, and the fixes](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-15/hill-climbing-evals-claude-code-claude.html) | [Claude](https://www.youtube.com/watch?v=rjI-Xieb9v8) |
