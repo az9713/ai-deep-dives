@@ -18,6 +18,7 @@ https://az9713.github.io/ai-deep-dives/
 
 | Page | Source |
 | --- | --- |
+| [25 Grok Bot jobs, from bookkeeping to a 32-bot auto business](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-15/grok-bot-25-business-uses-brendan-jowett.html) | [Brendan Jowett](https://www.youtube.com/watch?v=FmapestpCeA) |
 | [Lantern 65: Codex designs a 65 mm indoor quad, frame to fab quote](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-15/lantern-65-drone-codex-kicad-openai.html) | [OpenAI](https://www.youtube.com/watch?v=lmYbIq5JTno) |
 | [Sculta: a 1.7 MB 3D modeling engine for agents, three photo-built cars, and the file-size catch](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-15/sculta-3d-models-ai-labs.html) | [AI LABS](https://www.youtube.com/watch?v=ruE12tnSDI8) |
 | [Global Reality Diff: Gemini 4 Neon steers a local Qwen4 to build a cross-country search dashboard](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-15/gemini-neon-qwen4-reality-diff-oxylabs-bijan-bowen.html) | [Bijan Bowen](https://www.youtube.com/watch?v=hL9S-XnF8q4) |
