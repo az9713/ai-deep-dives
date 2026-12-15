@@ -18,6 +18,7 @@ https://az9713.github.io/ai-deep-dives/
 
 | Page | Source |
 | --- | --- |
+| [Plato's Key and Platonic JEPA: one rotation moves facts between LLMs, one linear map plugs physics into language](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-14/platonic-key-jepa-turing-post.html) | [Turing Post](https://www.youtube.com/watch?v=kSrX9w-1wCg) |
 | [DeepSeek V4.1 Flash 1214 on Bijan Bowen's game bench: 1.2 billion tokens for $8.88](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-14/deepseek-v4-1-flash-1214-bijan-bowen.html) | [Bijan Bowen](https://www.youtube.com/watch?v=mzD8iCQcUpM) |
 | [Astra 6.3 vs Fable 5.2 vs Neon 4: Fable wins 3 of 5 blind rounds, Astra wins the bill](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-14/astra-fable-neon-no-hype-chase-ai.html) | [Chase AI](https://www.youtube.com/watch?v=1I2_bRY01Cw) |
 | [The ARMS framework for Claude: Apps, Routines, Memory, Skills, and three ways to ask for more](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-14/claude-arms-framework-robonuggets.html) | [RoboNuggets](https://www.youtube.com/watch?v=wVt6a_r-t-k) |
