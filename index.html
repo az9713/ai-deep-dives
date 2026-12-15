@@ -28,6 +28,12 @@
   <h2>2026-12-15</h2>
 
   <div class="card">
+    <a class="title" href="2026-12/2026-12-15/lantern-65-drone-codex-kicad-openai.html">Lantern 65: Codex designs a 65 mm indoor quad, frame to fab quote</a>
+    <p>OpenAI demos the Physical Engineering plugin for Codex: two prompts build a guarded 65 mm airframe in CAD around BETAFPV 0702SE II motors and a four-layer STM32F405 flight controller in native KiCad with an ICM-42688-P gyro on SPI, then fit-check, BOM and a saved JLCPCB cart for five assembled boards ($341.51, no order placed). Includes both on-screen prompts verbatim, Codex's visible replies, companion prompts from OpenAI's repo, and every number on screen (0.68 mm guard miss, 0.232 mm M4 edge-clearance DRC errors, eight board-frame intersections). Checked against OpenAI's own Lantern 65 notes: the board has 46 parts, not the 26 narrated; the scalloped canopy post isn't in the released design; widening the guard clipped a power lead (repo only); a 1S cell still needs voltage protection.</p>
+    <div class="meta"><span class="tag">Agentic engineering</span>OpenAI · <a href="https://www.youtube.com/watch?v=lmYbIq5JTno">Video</a></div>
+  </div>
+
+  <div class="card">
     <a class="title" href="2026-12/2026-12-15/sculta-3d-models-ai-labs.html">Sculta: a 1.7 MB 3D modeling engine for agents, three photo-built cars, and the file-size catch</a>
     <p>AI LABS argues Blender and Blender MCP are the wrong fit for coding agents (1 GB app, dropping MCP link, screenshot-only checks that miss a 137-piece chair) and shows Sculta (wrong-nebula/sculta, GPL-3.0, ~27.8k stars in two weeks): a pure-Rust engine whose agent writes a Sculta-Pipe recipe, gets named parts, and is measured after every step (watertight, non-manifold count, genus, size) with automatic rollback. Includes all 14 prompts on screen, verbatim (the one-line setup prompt, the six-line car prompt, the showroom landing-page prompt, and the explainer ones), the four setup questions and the .claude vs .agents skill-folder trap, the 63-minute three-car build, and the catch: GLBs too big for the web, Sculta's decimate failing on multi-part cars, glTF-Transform cutting ~80%. The "3.5x fewer tokens" is completion tokens only (2.3x on total tokens), and "80x faster" is engine cold start on small CAD parts.</p>
     <div class="meta"><span class="tag">3D for agents</span>AI LABS · <a href="https://www.youtube.com/watch?v=ruE12tnSDI8">Video</a></div>
