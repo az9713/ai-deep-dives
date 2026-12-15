@@ -18,6 +18,7 @@ https://az9713.github.io/ai-deep-dives/
 
 | Page | Source |
 | --- | --- |
+| [DeepSeek V4.1 Flash 1214 on Bijan Bowen's game bench: 1.2 billion tokens for $8.88](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-14/deepseek-v4-1-flash-1214-bijan-bowen.html) | [Bijan Bowen](https://www.youtube.com/watch?v=mzD8iCQcUpM) |
 | [Astra 6.3 vs Fable 5.2 vs Neon 4: Fable wins 3 of 5 blind rounds, Astra wins the bill](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-14/astra-fable-neon-no-hype-chase-ai.html) | [Chase AI](https://www.youtube.com/watch?v=1I2_bRY01Cw) |
 | [The ARMS framework for Claude: Apps, Routines, Memory, Skills, and three ways to ask for more](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-14/claude-arms-framework-robonuggets.html) | [RoboNuggets](https://www.youtube.com/watch?v=wVt6a_r-t-k) |
 | [Mak Universe on a retail Xbox: 11.3B tokens, a week, and what the Xbox CLI did not do](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-14/xbox-game-11b-tokens-stefan-3d-ai.html) | [Stefan 3D AI](https://www.youtube.com/watch?v=o41Q9g98Ej4) |
