@@ -18,6 +18,11 @@
   .meta { color: #94a3b8; font-size: .9rem; margin-top: 6px; }
   .meta a { color: #2dd4bf; }
   .tag { display: inline-block; font-size: .75rem; color: #0f172a; background: #2dd4bf; border-radius: 4px; padding: 0 6px; margin-right: 6px; }
+  .collection { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; padding: 14px 16px; margin: 0 0 12px; background: #132932; border-left: 3px solid #2dd4bf; border-radius: 6px; scroll-margin-top: 12px; }
+  .collection a { color: #7ce4d5; font-weight: 600; text-underline-offset: .2em; }
+  .collection a:hover { color: white; }
+  .collection span { font-size: .88rem; color: #b3c0d1; margin-right: auto; }
+  @media (max-width: 680px) { .collection { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 8px; } }
 </style>
 </head>
 <body>
@@ -27,7 +32,14 @@
 
   <h2>2026-12-15</h2>
 
-  <div class="card" id="skydive">
+  <aside id="skydive" class="collection" aria-label="Skydive collection">
+    <a href="skydive/">Search the Skydive collection</a>
+    <span>8 articles</span>
+    <a href="skydive/#catalog">Prompt finder</a>
+    <span>97 linked frames</span>
+  </aside>
+
+  <div class="card">
     <a class="title" href="2026-12/2026-12-15/skydive-11-use-cases-alex-finn.html">Skydive · Alex Finn’s 11 tests and the draft that reached Codex</a>
     <p>Follow the playtest from spoken request to unsent draft, submitted message and Codex reply. The other tests cover live translation, debate overlays, poker odds, chess, CapCut and more. Includes a monthly ROI calculator.</p>
     <div class="meta"><span class="tag">Computer use</span>Alex Finn · <a href="https://www.youtube.com/watch?v=8V-f9Eka0rM">Video</a></div>

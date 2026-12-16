@@ -7,6 +7,8 @@ The news summaries and podcasts are in [daily-summaries](https://az9713.github.i
 
 https://az9713.github.io/ai-deep-dives/
 
+[Search the eight Skydive articles](https://az9713.github.io/ai-deep-dives/skydive/) or [find a prompt in context](https://az9713.github.io/ai-deep-dives/skydive/#catalog).
+
 ## Layout
 
 - `index.html` — the master index, newest day first
