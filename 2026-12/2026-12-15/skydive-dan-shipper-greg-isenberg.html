@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="Dan Shipper's live Skydive demonstration, exact spoken requests (lightly cleaned), practical lessons, and the implications of real-time computer-use agents.">
+<title>Skydive: Dan Shipper on real-time computer-use agents</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1220;--panel:#111e30;--line:#283a50;--text:#e6edf6;--muted:#a3b4c9;--accent:#55dfc7;--warm:#fbbf79;--max:1080px}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:24px}body{margin:0;background:var(--bg);color:var(--text);font:17px/1.75 system-ui,-apple-system,"Segoe UI",sans-serif}a{color:var(--accent);text-underline-offset:3px}a:hover{color:#a6f7e8}a:focus-visible{outline:2px solid var(--accent);outline-offset:4px}main{max-width:var(--max);padding:40px 26px 80px;margin:auto}.back{font-size:.9rem}.hero{padding:34px 0 28px;border-bottom:1px solid var(--line)}.eyebrow{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--accent)}h1{font-size:clamp(2rem,5.5vw,3.7rem);letter-spacing:-.045em;line-height:1.12;max-width:900px;margin:12px 0 18px}h2{font-size:clamp(1.45rem,3vw,2.1rem);line-height:1.25;letter-spacing:-.025em;margin:0 0 18px}h3{font-size:1.23rem;line-height:1.35;margin:0 0 9px}p{margin:10px 0 15px}.lede{font-size:1.18rem;max-width:780px;color:var(--muted)}.source{color:var(--muted);font-size:.9rem}.layout{display:grid;grid-template-columns:minmax(0,1fr) 205px;gap:36px;margin-top:32px}.article{min-width:0}.toc{position:sticky;top:24px;align-self:start;border-left:1px solid var(--line);padding-left:18px;font-size:.88rem}.toc strong{display:block;margin-bottom:8px}.toc a{display:block;padding:5px 0;text-decoration:none;color:var(--muted)}.toc a:hover{color:var(--accent)}section{margin:0 0 36px;padding-bottom:28px;border-bottom:1px solid var(--line)}.stamp{display:inline-block;color:var(--accent);font-size:.82rem;font-weight:650;letter-spacing:.02em;margin:0 0 9px}.panel,.prompt,.note,.metric{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px 21px;margin:14px 0}.prompt{border-left:3px solid var(--accent);position:relative}.prompt blockquote{font-size:1.05rem;margin:0 0 9px;font-weight:550}.prompt .label{font-size:.77rem;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.07em;margin-bottom:8px}.copy{border:1px solid var(--line);border-radius:7px;background:var(--bg);color:var(--text);font:inherit;font-size:.8rem;padding:5px 12px;cursor:pointer}.copy:hover,.copy:focus-visible{border-color:var(--accent)}.note{border-left:3px solid var(--warm);font-size:.93rem;color:var(--muted)}.note strong{color:var(--warm)}.dual{display:grid;grid-template-columns:1fr 1fr;gap:12px}.dual .panel{margin:0}.panel p:last-child,.note p:last-child{margin-bottom:0}.muted{color:var(--muted)}.small{font-size:.86rem}.flow{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:center;padding:15px 0}.step{background:#14263a;border:1px solid #345773;padding:10px 14px;border-radius:8px;font-weight:650;font-size:.88rem;text-align:center;flex:1;min-width:105px}.arrow{color:var(--accent);font-weight:700}.metric strong{display:block;font-size:2.4rem;letter-spacing:-.05em;line-height:1.2;color:var(--warm)}.metric span{color:var(--muted)}.subtopic{padding:18px 0 7px}.subtopic+.subtopic{border-top:1px solid var(--line)}ul,ol{padding-left:24px}li{margin:5px 0}figure{margin:18px 0}figcaption{font-size:.84rem;color:var(--muted);margin-top:8px}footer{font-size:.87rem;color:var(--muted)}.skip{position:absolute;left:-10000px}.skip:focus{left:16px;top:8px;background:var(--panel);padding:8px;z-index:2}
+@media(max-width:780px){main{padding:25px 18px 55px}.layout{display:flex;flex-direction:column;gap:20px}.toc{position:static;order:-1;border-left:0;border:1px solid var(--line);border-radius:10px;padding:14px}.toc a{display:inline-block;margin-right:12px}.hero{padding:22px 0}.dual{grid-template-columns:1fr}.flow{flex-direction:column}.step{width:100%}.arrow{transform:rotate(90deg)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{body{background:white;color:#111}.panel,.prompt,.note,.metric,.step{background:#f6f6f6;color:#111;border-color:#bbb}.toc,.copy,.back{display:none}.layout{display:block}a{color:#075d59}.muted,.source,.lede,figcaption,footer{color:#444}}
+</style>
+</head>
+<body>
+<a class="skip" href="#summary">Skip to article</a>
+<main>
+<a class="back" href="../../index.html">← AI Deep Dives index</a>
+<header class="hero">
+<div class="eyebrow">Computer use · Real-time voice</div>
+<h1>Skydive: from computer operator to agent supervisor</h1>
+<p class="lede">Dan Shipper's live demonstration with Greg Isenberg: the spoken prompts, the cases where voice-controlled computer use is actually useful, and the emerging design space for agent-mediated software.</p>
+<p class="source"><a href="https://www.youtube.com/watch?v=7H-_TUMqiQA">Watch the original interview</a> · Greg Isenberg &amp; Dan Shipper (Every) · ~16 min 27 sec · December 15, 2026</p>
+</header>
+<div class="layout">
+<article class="article">
+<section id="summary">
+<h2>Executive summary</h2>
+<p>Shipper's argument is not that computer use has suddenly become a new category. Rather, greater speed and accuracy, real-time voice, and the ability to intervene while an agent works make the experience qualitatively different. The user can direct the agent through an open-ended task instead of specifying every click or delegating everything upfront.</p>
+<p>His actual usage is still selective: he prefers typing or speech-to-text for much of his work, and turns to Skydive when his hands are busy or he wants to work away from the desk. The cost and limits are important constraints. As a builder, he sees a broader opportunity in software that serves both fast, high-volume agents and more deliberate human users.</p>
+<div class="note"><strong>Scope.</strong> This article is based on the supplied interview transcript. Timing refers to the source video; the complete screen contents, action latency, plan limits and quality of the resulting document were not independently measured. Public interview participants and products are named for attribution.</div>
+</section>
+<section id="demo">
+<h2>1. Live demonstration: capture the prompts</h2>
+<p>Dan opens Skydive using its small icon and gives two task instructions followed by a conversational steering instruction.</p>
+<div class="subtopic">
+<a class="stamp" href="https://www.youtube.com/watch?v=7H-_TUMqiQA&amp;t=141s">02:21–02:39</a>
+<h3>Research a person on Twitter</h3>
+<div class="prompt"><div class="label">Spoken prompt 1</div><blockquote>Hey, Skydive, I'm on Greg Isenberg's podcast. Can you open up his Twitter for me, please, in a new tab, and find an interesting tweet from him that I might want to talk to him about on this show?</blockquote><button type="button" class="copy">Copy prompt</button></div>
+<p>The agent must open the appropriate tab, locate the account, inspect recent content, understand the interview context and select a topic worth discussing. Dan states the objective rather than prescribing mouse actions, search terms or a ranking algorithm.</p>
+</div>
+<div class="subtopic">
+<a class="stamp" href="https://www.youtube.com/watch?v=7H-_TUMqiQA&amp;t=160s">02:40–02:53</a>
+<h3>Create a personalized Google Doc</h3>
+<div class="prompt"><div class="label">Spoken prompt 2</div><blockquote>Based on what he typically covers in his tweets, can you just open up a new Google Doc and pitch him Skydive? Like, why would Greg want to use Skydive and why would his audience want to use Skydive?</blockquote><button type="button" class="copy">Copy prompt</button></div>
+<figure class="panel">
+<div class="flow"><div class="step">Spoken intent</div><span class="arrow">→</span><div class="step">Twitter / X<br><span class="muted small">Research</span></div><span class="arrow">→</span><div class="step">Skydive<br><span class="muted small">Synthesis</span></div><span class="arrow">→</span><div class="step">Google Docs<br><span class="muted small">Brief</span></div></div>
+<figcaption>Conceptual workflow reconstructed from the verbal instructions, not a record of every UI action.</figcaption>
+</figure>
+<p>Dan reads an excerpt connecting Greg's customer-first, same-day building philosophy to Skydive's potential as a teammate for the work surrounding that loop. He is impressed by how quickly he gets from speaking to a full brief, but he explicitly leaves open whether Greg would like the document. Its full text and quality cannot be established from the transcript.</p>
+<a class="stamp" href="https://www.youtube.com/watch?v=7H-_TUMqiQA&amp;t=199s">03:19–03:45 · Result discussed</a>
+</div>
+<div class="subtopic">
+<a class="stamp" href="https://www.youtube.com/watch?v=7H-_TUMqiQA&amp;t=177s">02:57–03:05</a>
+<h3>Steer the agent's attention</h3>
+<div class="prompt"><div class="label">Spoken prompt 3</div><blockquote>Skydive, just don't pay attention to me. I'm talking to Greg right now.</blockquote><button type="button" class="copy">Copy prompt</button></div>
+<p>This is not a new task but an instruction about conversational context. In a voice-controlled system, distinguishing speech intended for the agent from speech intended for another human is itself a design problem. The transcript does not establish how reliably Skydive honored this instruction.</p>
+</div>
+<p class="muted small">Prompt wording is lightly cleaned for readability: false starts and filler removed, Greg's surname normalized, and an apparent stray speech-recognition fragment omitted. These are not byte-for-byte transcript quotations.</p>
+</section>
+<section id="interaction">
+<h2>2. Why Shipper thinks this changes computer use</h2>
+<div class="subtopic"><a class="stamp" href="https://www.youtube.com/watch?v=7H-_TUMqiQA&amp;t=177s">02:57–03:45</a><h3>Computer operation faster than the human</h3>
+<p>Dan observes that the agent appears to use the computer faster than he can. Voice input matters because the agent executes the mechanical operations: navigating applications, selecting controls, entering text and transferring information. If that execution is fast enough, the user's bottleneck shifts toward forming intentions, making decisions and providing feedback. This is his qualitative observation, not a benchmark of end-to-end performance.</p>
+</div>
+<div class="subtopic"><a class="stamp" href="https://www.youtube.com/watch?v=7H-_TUMqiQA&amp;t=248s">04:08–05:17</a><h3>Asynchronous delegation versus continuous collaboration</h3>
+<p>Earlier computer-use agents were primarily asynchronous. Specify a task such as spreadsheet analysis, allow the agent to work and review the result afterward. Defining intent upfront and intervening during execution were harder. Skydive allows the user to stay in the loop, see what is happening and modify instructions in real time.</p>
+<figure class="dual">
+<div class="panel"><h3>Asynchronous delegation</h3><div class="flow"><div class="step">Instruct</div><span class="arrow">→</span><div class="step">Execute</div><span class="arrow">→</span><div class="step">Review</div></div><p class="small muted">Feedback is typically concentrated at the beginning and end.</p></div>
+<div class="panel"><h3>Continuous collaboration</h3><div class="flow"><div class="step">Observe</div><span class="arrow">→</span><div class="step">Steer</div><span class="arrow">→</span><div class="step">Act</div></div><p class="small muted">Repeat the cycle as tasks unfold. Real-time feedback may correct errors earlier.</p></div>
+<figcaption style="grid-column:1/-1">Analyst interpretation: this is a transition toward closed-loop supervisory control, not simply a change from typing to talking.</figcaption>
+</figure>
+</div>
+</section>
+<section id="usage">
+<h2>3. When Dan actually uses Skydive</h2>
+<a class="stamp" href="https://www.youtube.com/watch?v=7H-_TUMqiQA&amp;t=317s">05:17–06:48</a>
+<p>Shipper does not advocate replacing all computer interaction with voice agents today. For ordinary work, he still likes typing or dictating through Monologue, Every's speech-to-text app. Continuous real-time operation is a different and sometimes unnecessary mode of interaction.</p>
+<div class="dual"><div class="panel"><h3>Cooking dinner</h3><p>He can keep working when his hands are occupied, by issuing spoken instructions.</p></div><div class="panel"><h3>Working away from a desk</h3><p>In his office, he describes sitting on a couch with a notebook and a view of the monitor, directing the computer from across the room.</p></div></div>
+<p>Speech-to-text replaces the keyboard as an input device. A voice-controlled agent can instead replace many of the operations performed by the keyboard and mouse. Direct typing remains a sensible choice for precise text edits and low-complexity requests.</p>
+<a class="stamp" href="https://www.youtube.com/watch?v=7H-_TUMqiQA&amp;t=325s">05:25–05:50 · Economics</a>
+<div class="metric"><strong>~5 hours / week</strong><span>Dan's recollection of the Pro allowance during the interview; ~43 minutes/day if divided evenly.</span></div>
+<p>He describes full-day usage as impractically expensive for most people and says he does not remember the exact pricing limits. Treat five hours as his reported estimate, not a verified current entitlement or an unconditional limit for every plan.</p>
+</section>
+<section id="builders">
+<h2>4. What changes for software builders</h2>
+<div class="subtopic"><a class="stamp" href="https://www.youtube.com/watch?v=7H-_TUMqiQA&amp;t=455s">07:35–08:36</a><h3>Two user populations on the same platform</h3>
+<p>Skydive works on the existing interface infrastructure humans use. Shipper argues that developers can build an ordinary application and agents can use it too, often at a very different speed. He credits a conversation with Jason Fried for the insight that platforms now support two user groups with different capabilities.</p>
+<div class="dual"><div class="panel"><h3>Humans</h3><ul><li>Slower, more deliberate actions</li><li>Limited attention and interface-learning time</li><li>Direct visual feedback and judgment</li></ul></div><div class="panel"><h3>Agents</h3><ul><li>High-volume, rapid actions</li><li>Can navigate extensive controls</li><li>Potential slop, errors and runaway actions</li></ul></div></div>
+</div>
+<div class="subtopic"><a class="stamp" href="https://www.youtube.com/watch?v=7H-_TUMqiQA&amp;t=514s">08:34–09:10</a><h3>A higher ceiling on useful application complexity</h3>
+<p>Dan speculates that software could expose many more settings and capabilities because an agent can navigate the interface on the user's behalf. Traditionally, an application must balance richness against the cognitive effort required to learn it. In an agent-mediated workflow, the agent reads the interface while users can concentrate on the results.</p>
+<figure class="panel"><div class="flow"><div class="step">Rich toolset<br><span class="muted small">Many controls</span></div><span class="arrow">→</span><div class="step">Agent<br><span class="muted small">Operates interface</span></div><span class="arrow">→</span><div class="step">Human<br><span class="muted small">Judges results</span></div></div><figcaption>Conceptual model. Applications still need intelligible state, error recovery and safe supervision; complexity is not free.</figcaption></figure>
+</div>
+<div class="subtopic"><a class="stamp" href="https://www.youtube.com/watch?v=7H-_TUMqiQA&amp;t=554s">09:14–10:03</a><h3>Your AI ban is my opportunity</h3>
+<p>Greg points to Amazon reportedly blocking Muse and banks resisting automated access. He proposes finding industries where incumbent platforms resist agent use and building agent-native alternatives. Dan agrees, framing restrictions as potential openings for competitors.</p>
+<p>This is a startup thesis, not a demonstrated market outcome or verified statement about the companies' current policies. Authentication, permission, fraud prevention, privacy and regulatory compliance still matter. Agent-friendly design should reduce legitimate friction rather than bypass restrictions.</p>
+</div>
+</section>
+<section id="complexity">
+<h2>5. Target hyper-complex tasks</h2>
+<a class="stamp" href="https://www.youtube.com/watch?v=7H-_TUMqiQA&amp;t=604s">10:04–11:26</a>
+<p>Dan shares an internal Every use case from designer Tyler Nishida: Skydive playing Hearthstone. He thinks this level of computer use would have seemed implausible six months earlier. The example suggests that agents may be useful on tasks that require fast and complicated sequences of interface actions, not only basic browsing and document entry.</p>
+<p>Dan cautions that automation in games risks account bans. Instead, he suggests exploring professional tasks such as 3D modeling, where Skydive might be allowed to execute complex operations.</p>
+<div class="note"><strong>Evidence boundary.</strong> The clip is described in the interview; the transcript does not establish win rate, measured execution advantage, or reliable performance on professional 3D modeling. These are hypotheses to test.</div>
+</section>
+<section id="exploration">
+<h2>6. Exploration before optimization</h2>
+<a class="stamp" href="https://www.youtube.com/watch?v=7H-_TUMqiQA&amp;t=693s">11:33–14:35</a>
+<p>Greg compares the emergence of Skydive to the early iPhone App Store: early apps were simple, while platform-defining products emerged later. Dan agrees, recalling how many of the earliest GPT-3 use cases later became irrelevant in his view. He considers Skydive to be especially early in this discovery process.</p>
+<p>Instead of treating the launch as a reason for FOMO, he recommends experimenting with tasks that are personally interesting, unusual or creatively inspiring, even before the commercial use case is clear. The objective is to trace the map of capabilities: discover where the technology works and where it does not. Only afterward does it make sense to optimize for a specific application.</p>
+<ol><li>Try unusual workflows and vary their complexity.</li><li>Identify repeatable successes, failures and bottlenecks.</li><li>Find unexpected combinations of capabilities.</li><li>Apply the evidence to a real problem, then optimize.</li></ol>
+</section>
+<section id="supervision">
+<h2>7. The supervised-driving analogy</h2>
+<a class="stamp" href="https://www.youtube.com/watch?v=7H-_TUMqiQA&amp;t=900s">15:00–16:19</a>
+<p>Greg predicts greater voice interaction and agents becoming primary users of the internet. Dan responds with an analogy to supervised automated driving: specify the destination, observe what the system does and occasionally provide an instruction that reflects a personal preference. The driver remains responsible for supervision instead of manually controlling every operation.</p>
+<p>Similarly, the computer user may increasingly determine the objective and intervene at selected moments, while the agent handles much of the mechanical operation. Personal preferences that are not obvious from a general model become inputs through the feedback loop.</p>
+<div class="panel"><div class="flow"><div class="step">Computer operator</div><span class="arrow">→</span><div class="step">Agent supervisor</div><span class="arrow">→</span><div class="step">Intent director</div></div></div>
+</section>
+<section id="experiments">
+<h2>8. Practical experiments to try</h2>
+<p>These are suggested prompts inspired by the discussion, not prompts spoken by Dan or claims that Skydive has already completed these tasks. Use test accounts or non-sensitive files, review actions that change data and stop before irreversible operations.</p>
+<div class="prompt"><div class="label">Scientific visualization</div><blockquote>Open a scientific visualization tool or Blender and create a meaningful visualization of a three-dimensional vector field. Explain your approach and pause at major design decisions so I can steer you.</blockquote><button type="button" class="copy">Copy prompt</button></div>
+<div class="prompt"><div class="label">Research assistant</div><blockquote>Open the supplied research materials and identify three non-obvious connections between the technical ideas. Discuss your findings as you work, and assemble a brief with references.</blockquote><button type="button" class="copy">Copy prompt</button></div>
+<div class="prompt"><div class="label">Interactive software testing</div><blockquote>Open this web application's test environment and explore it as a new user. Identify usability problems and reproduce bugs. Let me redirect your investigation in real time.</blockquote><button type="button" class="copy">Copy prompt</button></div>
+<div class="prompt"><div class="label">Learning unfamiliar software</div><blockquote>Open Blender and help me learn geometry nodes through a small project. Perform mechanical steps while explaining the concepts and asking me to make the important design decisions.</blockquote><button type="button" class="copy">Copy prompt</button></div>
+<div class="prompt"><div class="label">Cross-application workflow discovery</div><blockquote>Help me turn this research topic into a technical report. Navigate the relevant applications, and let me steer the research, organization, visualizations and revisions by voice.</blockquote><button type="button" class="copy">Copy prompt</button></div>
+</section>
+<section id="next">
+<h2>What's next: a capability atlas</h2>
+<p>One way to move beyond impressive demos is to create a repeatable benchmark for real-time agent operation. Compare a human working alone, a batch-mode agent, and a human supervising an agent continuously on matched tasks. Randomize task order and use an independent success rubric.</p>
+<ul><li><strong>Task accuracy:</strong> fraction of tasks meeting a predefined success rubric.</li><li><strong>Execution time:</strong> time to a validated result, not just UI speed.</li><li><strong>Complexity ceiling:</strong> number and depth of dependent actions reliably completed.</li><li><strong>Error recovery:</strong> fraction of introduced misunderstandings corrected before task failure.</li><li><strong>Steering responsiveness:</strong> elapsed time from correction to appropriate behavior.</li><li><strong>Cost:</strong> resource usage and human effort per successful task.</li></ul>
+<p>The research question is whether a human–agent pair in a continuous feedback loop can outperform both an unaided human and a fully autonomous agent. That requires measuring the combined system, not assuming that mechanical speed translates into useful results.</p>
+</section>
+<footer><p>Source: <a href="https://www.youtube.com/watch?v=7H-_TUMqiQA">Greg Isenberg's interview with Dan Shipper</a>. All time links refer to the supplied transcript. Diagrams and suggested experiments are editorial reconstructions; no video screenshots are reproduced.</p><p><a href="../../index.html">Return to AI Deep Dives</a></p></footer>
+</article>
+<nav class="toc" aria-label="Contents"><strong>Contents</strong><a href="#summary">Executive summary</a><a href="#demo">Live demo &amp; prompts</a><a href="#interaction">Computer use</a><a href="#usage">When to use it</a><a href="#builders">Building software</a><a href="#complexity">Hyper-complex tasks</a><a href="#exploration">Exploration</a><a href="#supervision">Driving analogy</a><a href="#experiments">Experiments</a><a href="#next">Capability atlas</a></nav>
+</div>
+</main>
+<script>
+document.querySelectorAll('.copy').forEach(button=>button.addEventListener('click',async()=>{
+const value=button.closest('.prompt').querySelector('blockquote').textContent.trim();
+try{await navigator.clipboard.writeText(value);button.textContent='Copied';}
+catch{const range=document.createRange();range.selectNodeContents(button.closest('.prompt').querySelector('blockquote'));const selection=window.getSelection();selection.removeAllRanges();selection.addRange(range);button.textContent='Selected — copy manually';}
+setTimeout(()=>button.textContent='Copy prompt',1800);
+}));
+</script>
+</body>
+</html>

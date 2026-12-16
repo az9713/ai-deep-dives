@@ -18,6 +18,7 @@ https://az9713.github.io/ai-deep-dives/
 
 | Page | Source |
 | --- | --- |
+| [Skydive: Dan Shipper on real-time computer-use agents](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-15/skydive-dan-shipper-greg-isenberg.html) | [Greg Isenberg & Dan Shipper](https://www.youtube.com/watch?v=7H-_TUMqiQA) |
 | [Grok Bot + Exa: three research playbooks, and what the screen says vs. the pitch](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-15/grok-bot-exa-watch-the-web-grok.html) | [Grok](https://www.youtube.com/watch?v=_oOeV5erwKo) |
 | [Same prompt, three models: Astra reframes, Fable builds the game you replay, Carbon overreaches](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-15/astra-vs-fable-carbon-same-prompt-eric-michaud.html) | [Eric Michaud](https://www.youtube.com/watch?v=o8wa-EDzzBE) |
 | [Skydive's first 24 hours: 13 borrowed demos, two of Brock's own, and the footnotes the clips left out](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-15/skydive-13-wild-uses-brock-mesarich.html) | [Brock Mesarich](https://www.youtube.com/watch?v=RVffp6RyYsY) |
