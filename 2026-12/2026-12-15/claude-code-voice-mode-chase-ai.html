@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Claude Code voice mode · Five uses in one call | AI Deep Dives</title>
+<meta name="description" content="Chase AI directs three Claude Code sessions by voice. Follow the timestamped exchanges, test an attention budget and try five reusable prompts.">
+<style>
+:root{--bg:#0d1218;--paper:#151e28;--line:#303f4e;--text:#edf3f8;--muted:#aec0d0;--teal:#64e2c4;--gold:#ffc083;--mono:ui-monospace,Consolas,monospace}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:17px/1.7 system-ui,sans-serif}
+a{color:var(--teal);text-underline-offset:.24em;text-decoration-thickness:1px}a:hover{color:white}a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+main{width:min(100% - 40px,960px);margin:auto}header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header,footer{padding:21px 0;font-size:.9rem}header{border-bottom:1px solid var(--line)}header a{text-decoration:none;font-weight:650}
+.hero{padding:clamp(35px,6vw,76px) 0 20px}.eyebrow,.num,.label,time{font:600 .8rem/1.5 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}
+h1,h2,h3{line-height:1.1;letter-spacing:-.036em;text-wrap:balance;margin:0}h1{font-size:clamp(2.38rem,6.1vw,4.55rem);margin:14px 0 24px}h1 span{color:var(--teal)}.lead{font-size:clamp(1.12rem,2.4vw,1.35rem);color:#d8e1ec;max-width:750px;line-height:1.55}
+figure{margin:24px 0 0;background:linear-gradient(115deg,#132a2d,#141c26 65%);border:1px solid #354953;border-radius:16px;padding:clamp(14px,3vw,30px)}
+.hub{display:flex;align-items:center;gap:14px;justify-content:center;font-weight:700}.wave{color:var(--teal);width:54px;height:32px}
+.branches{width:66.66%;margin:0 auto;height:24px;border:1px solid #649b99;border-bottom:none;position:relative;margin-top:24px;border-radius:9px 9px 0 0}
+.branches:before{position:absolute;content:"";width:1px;left:50%;height:43px;background:#649b99;bottom:0}
+.tasks{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.tasks div{display:grid;align-content:start;text-align:center;background:#101921;border:1px solid #37525c;border-radius:9px;padding:16px 6px}.tasks small,figcaption,footer,.note,.reply{color:var(--muted);font-size:.92rem}.tasks div:last-child{border-color:var(--teal)}.tasks div:last-child small{color:var(--teal)}
+figcaption{margin:16px auto 0;line-height:1.5;text-align:center}nav{display:flex;gap:10px 20px;flex-wrap:wrap;margin:22px 0 30px;font-size:.9rem}nav a{text-decoration:none}
+section{display:grid;grid-template-columns:160px minmax(0,1fr);gap:32px;border-top:1px solid var(--line);padding:46px 0;scroll-margin-top:12px}
+.num{display:block;margin-bottom:6px}.stamp{font:500 .92rem/1.55 var(--mono);white-space:nowrap}h2{font-size:clamp(1.65rem,4vw,2.34rem);margin-bottom:20px}h3{font-size:1.3rem;margin:32px 0 12px}
+p{margin:0 0 1.05em}section p:last-child{margin-bottom:0}article p{color:#d3deea}strong{color:var(--text)}
+blockquote{margin:20px 0 10px;padding:4px 0 4px 20px;border-left:3px solid var(--teal);font:1.18rem/1.55 Georgia,serif;color:#f0f6f9}
+blockquote .stamp{display:block;margin-bottom:7px;font-size:.8rem}.reply{margin-left:23px}.label{font-size:.73rem}
+details,.calc,aside{border:1px solid var(--line);border-radius:12px;background:var(--paper);padding:18px 21px;margin:20px 0 0}summary{cursor:pointer;font-weight:650;color:var(--teal)}details p{margin:14px 0 0}aside{border-left:3px solid var(--gold)}aside p{margin-top:8px}
+.calc label{display:block;font-weight:550;font-size:.96rem}.calc output{font:600 .98rem var(--mono);color:var(--teal)}input{width:100%;accent-color:var(--teal);margin:10px 0 21px;cursor:pointer}
+.track{height:10px;background:#364452;border-radius:20px;overflow:hidden;margin:14px 0}.track div{height:100%;background:var(--teal);width:30%}
+#load{font-size:1.85rem}#result{font-size:.96rem}ol{padding-left:1.3em}li{padding-left:.25em;margin-bottom:10px}footer{border-top:1px solid var(--line);padding-bottom:44px}
+@media(max-width:760px){section{display:block;padding:32px 0}.side{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:10px}.tasks{grid-template-columns:1fr;gap:6px;border-left:1px solid #649b99;padding-left:15px;margin:14px 0 0 6px}.tasks div{display:flex;align-items:baseline;justify-content:space-between;gap:6px;text-align:left;padding:10px 12px;flex-wrap:wrap;font-size:.96rem}.tasks small{font-size:.81rem}.hub{justify-content:start}.branches{display:none}figcaption{text-align:left}body{font-size:16px}details,.calc,aside{padding:15px}}
+@media print{*{background:white!important;color:#111!important}nav,input,.track{display:none}section{display:block;padding:16px 0}details>*,details:not([open])>*{display:block}h2,h3{break-after:avoid}}
+</style>
+</head>
+<body>
+<main id="top">
+<header><a href="../../index.html">← AI Deep Dives</a><a href="https://www.youtube.com/watch?v=rhnN-UX8SOc">Watch Chase AI on YouTube ↗</a></header>
+<div class="hero">
+<div class="eyebrow">Claude Code &nbsp; / &nbsp; Voice mode &nbsp; / &nbsp; 15 Dec 2026</div>
+<h1>Three sessions, one call.<br><span>When should Claude speak?</span></h1>
+<p class="lead">Chase asks Claude for a website, a game and a one-pager. Within a minute, he interrupts a progress report. The most revealing instruction in the demo is the one that gives him back his attention.</p>
+</div>
+<figure>
+<div class="hub"><svg class="wave" viewBox="0 0 54 32" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="3" aria-hidden="true"><path d="M3 14v4M9 9v14M15 12v8M21 3v26M27 8v16M33 12v8M39 5v22M45 11v10M51 14v4"/></svg>Primary voice session</div>
+<div class="branches"></div>
+<div class="tasks"><div><b>Website</b><small>Requested</small></div><div><b>Interactive game</b><small>Requested</small></div><div><b>One-pager</b><small>Opened for review</small></div></div>
+<figcaption>The three assignments at <a class="stamp" href="https://www.youtube.com/watch?v=rhnN-UX8SOc&amp;t=45s">0:45</a>. The transcript follows just one of them through to a design review.</figcaption>
+</figure>
+<nav aria-label="Sections"><a href="#setup">Setup</a><a href="#delegate">01 Delegate</a><a href="#review">02 Review</a><a href="#ideas">03 Brainstorm</a><a href="#practice">04 Rehearse</a><a href="#language">05 Languages</a><a href="#compare">Skydive</a><a href="#attention">Calculator</a><a href="#next">What’s next</a></nav>
+<article>
+<section id="setup"><div class="side"><span class="num">Controls</span><a class="stamp" href="https://www.youtube.com/watch?v=rhnN-UX8SOc&amp;t=23s">0:23</a> · <a class="stamp" href="https://www.youtube.com/watch?v=rhnN-UX8SOc&amp;t=153s">2:33</a></div><div>
+<h2>Starting the call</h2>
+<p>Chase clicks the voice button in Claude and starts talking. He can mute the microphone, interrupt a reply, end the call or pick it up again. In <strong>Settings → Capabilities → Voice Mode</strong>, he shows the spoken language, voice style and playback speed. Hovering over a voice lets him hear a sample.</p>
+<p>At <a class="stamp" href="https://www.youtube.com/watch?v=rhnN-UX8SOc&amp;t=417s">6:57</a> he says the new experience was available on desktop and web and that he was still waiting for it on mobile. He particularly wanted to check in on work away from his desk.</p>
+<p class="note">This account follows the supplied video transcript. Timestamps open the original recording. Quoted speech has been lightly edited for transcription errors and filler. The examples inside expandable sections are new prompts. Availability reflects the recording date.</p>
+</div></section>
+<section id="delegate"><div class="side"><span class="num">01 / Demonstrated</span><a class="stamp" href="https://www.youtube.com/watch?v=rhnN-UX8SOc&amp;t=44s">0:44</a></div><div>
+<h2>Delegate three jobs in one breath</h2>
+<p>Listen to the change of mind midway through the first request. Chase starts with a single session, revises the count and then assigns a different output to each. He never stops to rewrite the brief.</p>
+<blockquote><a class="stamp" href="https://www.youtube.com/watch?v=rhnN-UX8SOc&amp;t=37s">0:37</a> “Could you go ahead and spin up a new session? Or actually, I want you to spin up three different sessions of Claude Code, all in their own individual session. And in each session, I want you to create some sort of deliverable that has to do with Claude Voice.”</blockquote>
+<blockquote><a class="stamp" href="https://www.youtube.com/watch?v=rhnN-UX8SOc&amp;t=54s">0:54</a> “For one of them, I want you to create a website detailing everything Claude Voice does. Another one, have it create a very simple interactive game. And the third one, have it just create a one-pager.”</blockquote>
+<p class="reply">Claude at <a class="stamp" href="https://www.youtube.com/watch?v=rhnN-UX8SOc&amp;t=71s">1:11</a> &nbsp; “Oh, fun demo. I’ll get all three going now.”</p>
+<h3>How much can the primary session control?</h3>
+<blockquote><a class="stamp" href="https://www.youtube.com/watch?v=rhnN-UX8SOc&amp;t=82s">1:22</a> “So when I’m working with you, you actually can control all three of these sub-sessions, correct?”</blockquote>
+<p>Claude starts its answer at <a class="stamp" href="https://www.youtube.com/watch?v=rhnN-UX8SOc&amp;t=90s">1:30</a> with <strong>“Partly, yes.”</strong> It mentions starting work and sending details or corrections. Chase cuts it off before it finishes explaining what it can check. He later says he can manage existing sessions as well as create new ones. The clip leaves the limits on concurrency and control open.</p>
+<h3>The second interruption is more precise</h3>
+<p>First Chase breaks in with “Actually, never mind.” Claude acknowledges him and immediately tries to give a quick update. The second time, he tells it exactly when to speak.</p>
+<blockquote><a class="stamp" href="https://www.youtube.com/watch?v=rhnN-UX8SOc&amp;t=103s">1:43</a> “Actually, I don’t want you to give me any more updates. I’ll let you know when I want the updates.”</blockquote>
+<p class="reply">Claude at <a class="stamp" href="https://www.youtube.com/watch?v=rhnN-UX8SOc&amp;t=108s">1:48</a> &nbsp; “I’ll stay quiet on updates until you ask for them.”</p>
+<p>There are two possible instructions here. One ends the current reply. The other changes how progress should be reported for the rest of the task. That distinction matters when several workers compete for one person’s attention.</p>
+<details><summary>Try a prompt for quieter supervision</summary><p>Continue working and keep a written log. Save routine updates until I ask. Interrupt me if a decision materially changes the result, if you need permission, if costs would exceed our budget or if you are blocked after trying reasonable alternatives. When I ask for status, distinguish completed work from verified work.</p></details>
+</div></section>
+<section id="review"><div class="side"><span class="num">02 / Demonstrated</span><a class="stamp" href="https://www.youtube.com/watch?v=rhnN-UX8SOc&amp;t=187s">3:07</a></div><div>
+<h2>Review the design from another tab</h2>
+<p>Chase opens the nested one-pager session and reads the brief that the primary session sent. By <a class="stamp" href="https://www.youtube.com/watch?v=rhnN-UX8SOc&amp;t=205s">3:25</a> the page is ready. He reactivates the original call, switches views and keeps talking while he examines the design.</p>
+<blockquote><a class="stamp" href="https://www.youtube.com/watch?v=rhnN-UX8SOc&amp;t=221s">3:41</a> “Hey, so I’m looking at this Claude one-pager and it is ugly. What can we do about this?”</blockquote>
+<p class="reply">Claude at <a class="stamp" href="https://www.youtube.com/watch?v=rhnN-UX8SOc&amp;t=226s">3:46</a> &nbsp; “Ah, fair enough. Let’s give it a proper makeover. I’ll get on that now.”</p>
+<p>At <a class="stamp" href="https://www.youtube.com/watch?v=rhnN-UX8SOc&amp;t=235s">3:55</a> Claude repeats its promise to stay quiet. Roughly 13 seconds later the transcript records a design comment about a “generic flat green block.” Was that an answer to the design question or an unsolicited update? The exchange leaves room for both interpretations. A useful rule would distinguish requests for a decision from routine progress.</p>
+<blockquote><a class="stamp" href="https://www.youtube.com/watch?v=rhnN-UX8SOc&amp;t=254s">4:14</a> “Yeah. Okay. We’re just going to go ahead and use the charcoal.”</blockquote>
+<p class="reply">Claude at <a class="stamp" href="https://www.youtube.com/watch?v=rhnN-UX8SOc&amp;t=257s">4:17</a> &nbsp; “Charcoal it is. I’ll get that redone now.”</p>
+<p>At <a class="stamp" href="https://www.youtube.com/watch?v=rhnN-UX8SOc&amp;t=261s">4:21</a> Chase explains that ending the call returns him to text while the work continues. He can resume talking later. The call, the conversation history and the background job can each have a different lifetime.</p>
+<aside><span class="label">What the clip establishes</span><p>The call stays attached to the original conversation while Chase changes views. The captions do not establish continuous screen access, show a finished charcoal revision or verify the website and game. When an edit depends on a particular visual detail, identify the file and element or provide a screenshot.</p></aside>
+<details><summary>Try a prompt for a visual comparison</summary><p>In the one-pager session, make a second version with a charcoal header. Preserve the copy, spacing and type sizes. Keep the original intact. Render both at the same desktop and mobile widths, check text contrast and give me a side-by-side preview before making either version the default.</p></details>
+</div></section>
+<section id="ideas"><div class="side"><span class="num">03 / Suggested</span><a class="stamp" href="https://www.youtube.com/watch?v=rhnN-UX8SOc&amp;t=284s">4:44</a></div><div>
+<h2>Brainstorm with the work in view</h2>
+<p>Dictation frees your hands, but reading the reply still pulls your eyes back to chat. Chase likes being able to walk around or keep a web page in front of him while listening to alternatives. The benefit is particularly clear when a design decision depends on the relationship between several elements on screen.</p>
+<p>Listening also takes attention. A short proposal followed by a pause gives the reviewer time to look for the problem. Separating exploration from permission to edit helps keep a passing idea from becoming an unintended change.</p>
+<details><summary>Try a prompt for an architecture discussion</summary><p>Keep each reply under 30 seconds. Challenge one assumption at a time and wait for my answer. Hold off on implementation. Record decisions, rejected alternatives and open questions. When we finish, turn the discussion into a design note that explains what evidence would change each decision.</p></details>
+</div></section>
+<section id="practice"><div class="side"><span class="num">04 / Suggested</span><a class="stamp" href="https://www.youtube.com/watch?v=rhnN-UX8SOc&amp;t=322s">5:22</a></div><div>
+<h2>Rehearse an interview</h2>
+<p>Chase briefly recommends voice for interviews and other situations where a follow-up depends on the previous answer. He moves on without running a mock interview. One useful test of a rehearsal partner is whether it notices a weak assumption and pursues it before moving to the next item on a list.</p>
+<details><summary>Try a prompt for a technical interview or research defense</summary><p>Interview me about an experiment I designed. Ask one question at a time. If I claim an effect is causal, ask me to identify a confounder and propose a control. Let me attempt a correction before offering a hint. Afterward, quote the weakest part of my answer and suggest an exercise that tests the same concept in a new setting.</p></details>
+</div></section>
+<section id="language"><div class="side"><span class="num">05 / Demonstrated</span><a class="stamp" href="https://www.youtube.com/watch?v=rhnN-UX8SOc&amp;t=336s">5:36</a></div><div>
+<h2>Speak English, listen in Japanese</h2>
+<p>Chase sets the spoken language to Japanese, then asks an English question about the very feature he’s testing.</p>
+<blockquote><a class="stamp" href="https://www.youtube.com/watch?v=rhnN-UX8SOc&amp;t=361s">6:01</a> “Hey, so what are the five best use cases for this new voice mode?”</blockquote>
+<p>At <a class="stamp" href="https://www.youtube.com/watch?v=rhnN-UX8SOc&amp;t=369s">6:09</a> he reports that Claude can answer in Japanese while he continues speaking English. The Japanese response is absent from the captions, so they offer no way to evaluate pronunciation, grammar or the substance of the answer.</p>
+<p>Chase wonders how dedicated learning apps such as Duolingo will respond. A conversation can adapt to a learner’s interests. A more demanding test would measure whether the learner can recall and use new phrases a week later.</p>
+<details><summary>Try a prompt for language practice</summary><p>Reply in intermediate Japanese. Let me answer in English or Japanese. If I use English, first give a natural Japanese version of my answer, then ask a follow-up in Japanese. Track recurring mistakes. Every ten minutes, ask me to reuse three expressions in a new context without showing the answers.</p></details>
+</div></section>
+<section id="compare"><div class="side"><span class="num">Comparison</span><a class="stamp" href="https://www.youtube.com/watch?v=rhnN-UX8SOc&amp;t=382s">6:22</a></div><div>
+<h2>Directing a session and driving a browser</h2>
+<p>Chase gives a second kind of instruction at <a class="stamp" href="https://www.youtube.com/watch?v=rhnN-UX8SOc&amp;t=390s">6:30</a> — “Hey, open up my Chrome. Go to this website.” He says Claude can carry it out, but calls the experience “excruciatingly slow.” He sees computer control as OpenAI Skydive’s strength and prefers Claude for back-and-forth conversation and directing work.</p>
+<p>That’s a personal assessment. He supplies no matched tasks, timings or success rates. To compare the two workflows fairly, measure the time to a verified result, including the minutes spent correcting mistakes. A quick spoken acknowledgment tells us little about when the work will be ready.</p>
+<p><a href="../../skydive/">Explore the Skydive demonstrations →</a></p>
+</div></section>
+<section id="attention"><div class="side"><span class="num">Analysis</span>Illustrative model</div><div>
+<h2>How much attention does a session cost?</h2>
+<p>Imagine six sessions, each asking for help once every 15 minutes. That adds up to 24 requests an hour. Spend 45 seconds on each and they take 18 minutes of your hour. At three minutes each, the same requests demand 72 minutes. The backlog grows even if the agents themselves are fast.</p>
+<p>Let <em>N</em> be the number of sessions, <em>T</em> the average minutes between requests per session and <em>s</em> the seconds of human attention per request, including the time to regain context. The fraction of one person’s time demanded is <strong>ρ = Ns / (60T)</strong>. The factor of 60 converts minutes to seconds.</p>
+<div class="calc">
+<div class="row"><label for="sessions">Concurrent sessions</label><output id="ns" for="sessions">6</output></div>
+<input id="sessions" type="range" min="1" max="60" value="6">
+<div class="row"><label for="interval">Minutes between requests per session</label><output id="it" for="interval">15</output></div>
+<input id="interval" type="range" min="1" max="60" value="15">
+<div class="row"><label for="seconds">Seconds per intervention</label><output id="st" for="seconds">45</output></div>
+<input id="seconds" type="range" min="5" max="300" step="5" value="45">
+<div class="row"><b>Attention demanded</b><output id="load" for="sessions interval seconds">30%</output></div>
+<div class="track" aria-hidden="true"><div id="bar"></div></div>
+<p id="result" aria-live="polite">24 requests per hour need 18 minutes of attention. That leaves 42 minutes for other work.</p>
+<noscript>Enable JavaScript to recalculate the example as you change the inputs.</noscript>
+</div>
+<p style="margin-top:20px">At 100%, there is no spare time for a burst of requests, a difficult decision or focused work. For a steady stream of independent requests, keeping <strong>ρ &lt; 1</strong> gives the supervisor room to catch up. With a fixed pool of agents that pause until answered, overload can instead appear as idle agents and longer completion times.</p>
+<p class="note">These inputs are illustrative. The video provides no measured productivity gain. Voice might shorten each intervention, encourage more frequent questions or do both. Measure both variables before inferring a benefit.</p>
+</div></section>
+<section id="next"><div class="side"><span class="num">Field test</span></div><div>
+<h2>What’s Next</h2>
+<h3>Run the same assignment four ways</h3>
+<p>Compare voice and text, each with one worker and with several. Use equivalent tasks, rotate the order, fix the model and budget, and ask an independent reviewer to score outputs without knowing which workflow produced them.</p>
+<ol>
+<li><strong>Record the human effort.</strong> Count interruptions, active supervision minutes, correction time and final review.</li>
+<li><strong>Check the outputs.</strong> Load the site, play the game and compare both document versions at the same viewport. Log defects that escape the first review.</li>
+<li><strong>Compare verified tasks per human hour.</strong> Report elapsed time and cost alongside this ratio. Finishing fewer tasks can inflate the ratio if a system leaves the hardest ones untouched.</li>
+</ol>
+<details><summary>Try a five-session engineering brief</summary><p>Coordinate five sessions for requirements, implementation, testing, independent review and documentation. Agree on acceptance criteria before work begins. Isolate concurrent edits where needed. Have the reviewer examine the implementation and test evidence independently. Record assignments, decisions, failed checks and outstanding risks in a shared log. Ask for a decision when the goal, cost or authorization needs to change. At the end, show me what passed, what failed and what remains untested.</p></details>
+<h3>Keep the work inspectable after the call</h3>
+<p>One possible design uses a persistent coordinator to track decisions, coding sessions to make changes, a browser operator to exercise the interface and independent tests to check outcomes. Store the brief, revision and test evidence together. Then a new reviewer can reconstruct what happened even if the voice conversation is gone.</p>
+<p><strong>The question worth testing</strong> is whether a quieter call buys enough concentration to catch a defect that constant progress reports would have made easy to miss.</p>
+</div></section>
+</article>
+<footer><a href="https://www.youtube.com/watch?v=rhnN-UX8SOc">Source · Chase AI on YouTube ↗</a><a href="#top">Back to top ↑</a></footer>
+</main>
+<script>
+const el=id=>document.getElementById(id);
+const fmt=x=>Number(x.toFixed(2)).toLocaleString('en-US');
+function update(){
+ const n=+el('sessions').value,t=+el('interval').value,s=+el('seconds').value;
+ const requests=60*n/t, minutes=n*s/t, pct=100*minutes/60;
+ el('ns').value=n;el('it').value=t;el('st').value=s;
+ el('load').value=fmt(pct)+'%';
+ el('bar').style.width=Math.min(pct,100)+'%';
+ el('bar').style.background=el('load').style.color=minutes>=60?'var(--gold)':'var(--teal)';
+ const status=minutes===60?'No time remains for other work.':minutes>60?'Demand exceeds capacity by '+fmt(minutes-60)+' min per hour.':'Time left for other work is '+fmt(60-minutes)+' min per hour.';
+ el('result').textContent='Requests per hour: '+fmt(requests)+'. Attention required: '+fmt(minutes)+' min per hour. '+status;
+}
+document.querySelectorAll('input').forEach(i=>i.addEventListener('input',update));update();
+</script>
+</body>
+</html>

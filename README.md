@@ -20,6 +20,7 @@ https://az9713.github.io/ai-deep-dives/
 
 | Page | Source |
 | --- | --- |
+| [Claude Code voice mode · Three sessions, one call and five ways to use it](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-15/claude-code-voice-mode-chase-ai.html) | [Chase AI](https://www.youtube.com/watch?v=rhnN-UX8SOc) |
 | [Skydive · Alex Finn’s 11 tests and the draft that reached Codex](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-15/skydive-11-use-cases-alex-finn.html) | [Alex Finn](https://www.youtube.com/watch?v=8V-f9Eka0rM) |
 | [Skydive · From calendar invites to a mirrored iPhone with Ishan Sharma](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-15/skydive-mac-iphone-ishan-sharma.html) | [Ishan Sharma](https://www.youtube.com/watch?v=ufDPeZyYPAo) |
 | [Skydive · Nate Herk builds Tiny City in two Codex threads and paints a portrait in Canva](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-15/skydive-tiny-city-canva-nate-herk.html) | [Nate Herk](https://www.youtube.com/watch?v=eDxivJuAP6k) |
