@@ -20,6 +20,7 @@ https://az9713.github.io/ai-deep-dives/
 
 | Page | Source |
 | --- | --- |
+| [18 Astra builds, from a vanishing dog to automatic blinds](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-15/astra-18-builds-bart-slodyczka.html) | [Bart Slodyczka](https://www.youtube.com/watch?v=Pvi-RB7BXDw) |
 | [Claude Code voice mode · Three sessions, one call and five ways to use it](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-15/claude-code-voice-mode-chase-ai.html) | [Chase AI](https://www.youtube.com/watch?v=rhnN-UX8SOc) |
 | [Skydive · Alex Finn’s 11 tests and the draft that reached Codex](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-15/skydive-11-use-cases-alex-finn.html) | [Alex Finn](https://www.youtube.com/watch?v=8V-f9Eka0rM) |
 | [Skydive · From calendar invites to a mirrored iPhone with Ishan Sharma](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-15/skydive-mac-iphone-ishan-sharma.html) | [Ishan Sharma](https://www.youtube.com/watch?v=ufDPeZyYPAo) |
