@@ -20,6 +20,7 @@ https://az9713.github.io/ai-deep-dives/
 
 | Page | Source |
 | --- | --- |
+| [GPT-6.3 Astra builds an Unreal mech game · Four templates and every prompt](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-16/gpt-astra-unreal-mech-game-chong-u.html) | [Chong-U](https://www.youtube.com/watch?v=BjvgKNxYkUo) |
 | [Theo's last model tier list of 2026 · Astra in S, Neon in A+, Opus and Fable in A](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-16/theo-model-tier-list-2026-t3gg.html) | [Theo - t3.gg](https://www.youtube.com/watch?v=B8VvqTBBnYE) |
 | ["Make no mistakes" x100: Claude kept shipping features and stopped reporting the bugs](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-16/make-no-mistakes-100-rounds-nate-herk.html) | [Nate Herk](https://www.youtube.com/watch?v=COi3px3Y33g) |
 | [DeepSeek V4.1 Flash 1214 · Demos, benchmarks, the Huawei angle and the 614 GB question](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-16/deepseek-v4-1-flash-1214-matthew-berman.html) | [Matthew Berman](https://www.youtube.com/watch?v=RsK_2eLVZH8) |
