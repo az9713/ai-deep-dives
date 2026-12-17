@@ -20,6 +20,7 @@ https://az9713.github.io/ai-deep-dives/
 
 | Page | Source |
 | --- | --- |
+| [Ben Davis on Astra's persistent mode: one goal, many threads, days of runtime](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-17/astra-persistent-mode-workflow-ben-davis.html) | [Ben Davis](https://www.youtube.com/watch?v=LbnJ0JWbL-k) |
 | [Claude directs, Muse Video 2 renders: seven animation formats from one chat window](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-17/muse-video-2-claude-animation-zinho-automates.html) | [Zinho Automates](https://www.youtube.com/watch?v=STYagLc6Hh8) |
 | [Hundreds of "fours" and no fives: Anthropic's biology team on the day it published Claude Conjectures](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-17/claude-conjectures-biology-team-anthropic.html) | [Anthropic](https://www.youtube.com/watch?v=mY9lemOtqmU) |
 | [Muse Video 2 on Higgsfield: short prompts, real acting, and the real price](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-17/muse-video-2-realistic-dan-kieft.html) | [Dan Kieft](https://www.youtube.com/watch?v=OdyRCvcYy9g) |
