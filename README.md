@@ -20,6 +20,7 @@ https://az9713.github.io/ai-deep-dives/
 
 | Page | Source |
 | --- | --- |
+| [GPT-6.3 Astra video understanding and Skydive, 40 demos checked](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-16/astra-skydive-50-uses-ai-samson.html) | [AI Samson](https://www.youtube.com/watch?v=jRHApJnJDko) |
 | [Can Muse 2 hold a story across 17 shots?](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-16/muse-2-six-tests-brock-mesarich.html) | [Brock Mesarich](https://www.youtube.com/watch?v=Jy73Anc64as) |
 | [Directing Muse Video 2 with Claude Code](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-16/muse-video-2-claude-code-nate-herk.html) | [Nate Herk](https://www.youtube.com/watch?v=Vqa1avJhcUI) |
 | [Muse Video 2 and the art of specifying less](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-16/muse-video-2-thirteen-recipes-higgsfield.html) | [Higgsfield AI](https://www.youtube.com/watch?v=je1PIfKceO4&t=7s) · [Article](https://higgsfield.ai/@adilinthewildtempo/blogs/is-metas-new-ai-model-a-game-changer-muse-video-2) |
