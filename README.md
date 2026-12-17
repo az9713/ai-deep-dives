@@ -23,6 +23,7 @@ https://az9713.github.io/ai-deep-dives/
 
 | Page | Source |
 | --- | --- |
+| [Astra drives Blender: a toy train, a record shop and a nine-hour music machine](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-17/astra-blender-tutorial-futurepedia.html) | [Futurepedia](https://www.youtube.com/watch?v=G3bYKnQhsHY) |
 | [Claude's voice update, six features tested: quick write to live translation](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-17/claude-voice-mode-six-updates-brock-mesarich.html) | [Brock Mesarich](https://www.youtube.com/watch?v=mHzsijXDGHs) |
 | [Arena live: Peter Gostev tours GPT-6.3 Astra's 446 generations, from Hagia Sophia to $439 C++ films](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-17/arena-live-gpt-6-3-astra-peter-gostev.html) | [Arena](https://www.youtube.com/watch?v=fJpaK9os7XE) |
 | [Ben Davis on Astra's persistent mode: one goal, many threads, days of runtime](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-17/astra-persistent-mode-workflow-ben-davis.html) | [Ben Davis](https://www.youtube.com/watch?v=LbnJ0JWbL-k) |
