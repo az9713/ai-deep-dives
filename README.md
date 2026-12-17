@@ -20,6 +20,7 @@ https://az9713.github.io/ai-deep-dives/
 
 | Page | Source |
 | --- | --- |
+| [GPT-6.3 Astra's 24-hour cyberpunk city: five builds, 1.06 billion tokens and $40 of Tripo models](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-17/astra-24h-cyberpunk-game-stefan-3d-ai.html) | [Stefan 3D AI](https://www.youtube.com/watch?v=uqX26yYzI4E) |
 | [Astra vs Fable in Blender: ten 3D builds, $92 vs $421](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-17/gpt63-astra-3d-modelling-brendan-jowett.html) | [Brendan Jowett](https://www.youtube.com/watch?v=lUZQd1uYynI) |
 | [Skydive, from two permission switches to eight jobs](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-17/skydive-8-use-cases-matthew-berman.html) | [Matthew Berman](https://www.youtube.com/watch?v=2KwEp47CbCc) |
 | [Astra's first week, checked: twelve viral demos vs the original posts](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-17/astra-11-wildest-uses-eric-michaud.html) | [Eric Michaud](https://www.youtube.com/watch?v=LDr0yF3cQkM) |
