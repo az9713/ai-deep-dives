@@ -23,6 +23,7 @@ https://az9713.github.io/ai-deep-dives/
 
 | Page | Source |
 | --- | --- |
+| [Muse Video 2 on a real face, voice and footage: Creator Magic's 15 tests and the 408-credit bill](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-17/muse-video-2-face-voice-creator-magic.html) | [Creator Magic](https://www.youtube.com/watch?v=QpdAcudxnKs) |
 | [Astra drives Blender: a toy train, a record shop and a nine-hour music machine](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-17/astra-blender-tutorial-futurepedia.html) | [Futurepedia](https://www.youtube.com/watch?v=G3bYKnQhsHY) |
 | [Claude's voice update, six features tested: quick write to live translation](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-17/claude-voice-mode-six-updates-brock-mesarich.html) | [Brock Mesarich](https://www.youtube.com/watch?v=mHzsijXDGHs) |
 | [Arena live: Peter Gostev tours GPT-6.3 Astra's 446 generations, from Hagia Sophia to $439 C++ films](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-17/arena-live-gpt-6-3-astra-peter-gostev.html) | [Arena](https://www.youtube.com/watch?v=fJpaK9os7XE) |
