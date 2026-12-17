@@ -97,7 +97,8 @@ def readme_sources() -> dict[str, str]:
         m = re.match(r"\|\s*\[.*?\]\(" + re.escape(SITE) + r"([^)#]+)[^)]*\)\s*\|\s*(.*?)\s*\|\s*$", line)
         if m:
             name = re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", m.group(2)).split(" · ")[0].strip()
-            out[m.group(1)] = name
+            if name.lower() not in {"video", "article", "youtube"}:
+                out[m.group(1)] = name
     return out
 
 
