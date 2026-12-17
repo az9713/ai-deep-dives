@@ -16,6 +16,12 @@ https://az9713.github.io/ai-deep-dives/
 
 ## Pages
 
+### 2026-12-17
+
+| Page | Source |
+| --- | --- |
+| [Astra's first week, checked: twelve viral demos vs the original posts](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-17/astra-11-wildest-uses-eric-michaud.html) | [Eric Michaud](https://www.youtube.com/watch?v=LDr0yF3cQkM) |
+
 ### 2026-12-16
 
 | Page | Source |
