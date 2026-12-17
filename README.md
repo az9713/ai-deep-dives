@@ -16,6 +16,12 @@ https://az9713.github.io/ai-deep-dives/
 
 ## Pages
 
+### 2026-12-16
+
+| Page | Source |
+| --- | --- |
+| [How Council works · Claude, Codex and Gemini review a 3D theater](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-16/council-skill-chase-ai.html) | [Chase AI](https://www.youtube.com/watch?v=40fRFV6Yu4A) |
+
 ### 2026-12-15
 
 | Page | Source |
