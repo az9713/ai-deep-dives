@@ -20,6 +20,7 @@ https://az9713.github.io/ai-deep-dives/
 
 | Page | Source |
 | --- | --- |
+| [Grok Bot's December updates: five headline features, a pile of small ones, and the exact click paths](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-17/grok-bot-13-updates-brock-mesarich.html) | [Brock Mesarich](https://www.youtube.com/watch?v=Bj709mK0SNM) |
 | [Freefall (now Glide): an open-source Skydive for Claude Code, checked](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-17/freefall-skydive-claude-code-ai-labs.html) | [AI LABS](https://www.youtube.com/watch?v=uGon_IFPOpc) |
 | [GPT-6.3 Astra's 24-hour cyberpunk city: five builds, 1.06 billion tokens and $40 of Tripo models](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-17/astra-24h-cyberpunk-game-stefan-3d-ai.html) | [Stefan 3D AI](https://www.youtube.com/watch?v=uqX26yYzI4E) |
 | [Astra vs Fable in Blender: ten 3D builds, $92 vs $421](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-17/gpt63-astra-3d-modelling-brendan-jowett.html) | [Brendan Jowett](https://www.youtube.com/watch?v=lUZQd1uYynI) |
