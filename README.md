@@ -19,6 +19,12 @@ https://az9713.github.io/ai-deep-dives/
 
 ## Pages
 
+### 2026-12-18
+
+| Page | Source |
+| --- | --- |
+| [Vibe coding as a spectator sport: xQc, Asmongold and the swarm prompt](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-18/vibe-coding-entertainment-twitch-matthew-berman.html) | [Matthew Berman](https://www.youtube.com/watch?v=b4uvP8CrK6o) |
+
 ### 2026-12-17
 
 | Page | Source |
