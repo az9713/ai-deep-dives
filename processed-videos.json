@@ -1,6 +1,17 @@
 [
  {
   "date": "2026-12-17",
+  "title": "Ask for 100x, not \"faster\": Chase AI's ambitious prompting, tested on his video editor",
+  "creator": "Chase AI",
+  "video_ids": [
+   "bs5dZr_g2NU"
+  ],
+  "page": "2026-12/2026-12-17/new-prompting-technique-claude-chase-ai.html",
+  "source_url": "",
+  "page_url": "https://az9713.github.io/ai-deep-dives/2026-12/2026-12-17/new-prompting-technique-claude-chase-ai.html"
+ },
+ {
+  "date": "2026-12-17",
   "title": "Previs in C++, render with HappyWan, fix it in post with code: RoboNuggets' three-step AI film loop on GPT-6.3 Astra",
   "creator": "RoboNuggets",
   "video_ids": [
