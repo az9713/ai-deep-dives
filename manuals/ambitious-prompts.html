@@ -1,0 +1,412 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to write ambitious prompts | AI Deep Dives</title>
+<style>
+:root{color-scheme:dark;--bg:#101518;--panel:#192125;--ink:#f0f3ef;--dim:#b2c0c3;--sea:#78e6c7;--gold:#ffc178;--line:#364248}
+*{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,sans-serif}
+main,nav{width:min(1020px,92%);margin:auto}nav,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+nav{padding:20px 0;border-bottom:1px solid var(--line);font-size:.9rem}
+header{padding:48px 0 32px}h1,h2,h3,p,blockquote{margin:0 0 16px}h1,h2{letter-spacing:-.045em;line-height:1.09}h1{font-size:clamp(2.6rem,6vw,5rem);max-width:900px}h2{font-size:clamp(1.9rem,4vw,2.65rem)}h3{line-height:1.3;font-size:1.21rem}header p{font-size:1.2rem;max-width:770px;color:var(--dim)}a{color:var(--sea);text-underline-offset:4px} a:hover{color:white}
+.tag, .stamp, button{font:600 .8rem/1.5 ui-monospace,monospace;letter-spacing:.06em} .tag{color:var(--sea);text-transform:uppercase;display:block;margin-bottom:12px}
+section,footer{border-top:1px solid var(--line);padding:35px 0} .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:20px 0}
+article,.calc{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:clamp(16px,3vw,28px);min-width:0}article p:last-child{margin-bottom:0}
+.big{font-size:clamp(2.4rem,5vw,4rem);line-height:1.2;font-weight:700;letter-spacing:-.04em;color:var(--gold);display:block;font-variant-numeric:tabular-nums} .green{color:var(--sea)}
+.note,footer,small{font-size:.94rem;color:var(--dim)} .scroll{overflow:auto}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,td{padding:13px 12px 13px 0;border-bottom:1px solid var(--line);text-align:left}th{color:var(--dim);font-size:.88rem}td:last-child{color:var(--gold);font-weight:650}blockquote{border-left:3px solid var(--sea);padding-left:18px;font:1.25rem/1.55 Georgia,serif}
+input{width:100%;accent-color:var(--sea);margin:18px 0} .bar{display:flex;width:100%;height:19px;border-radius:4px;background:#0b1012;overflow:hidden;margin:6px 0 13px} .bar span:first-child{background:#869aa2}.bar span:last-child{background:var(--gold)}
+button{cursor:pointer;background:transparent;padding:8px 12px;color:var(--sea);border:1px solid #558e83;border-radius:8px}button:hover{background:#273937}textarea{width:100%;min-height:105px;background:#101518;color:var(--ink);padding:10px;border:1px solid var(--line);font:inherit;border-radius:8px;resize:vertical}li{padding:4px 0}nav a{text-decoration:none}.copy{white-space:pre-line;line-height:1.55}
+@media(max-width:710px){.grid{grid-template-columns:1fr}body{font-size:16px}td,th{font-size:.88rem}header{padding:28px 0 15px}nav{justify-content:start}nav b{width:100%}}
+@media print{body{background:white;color:black;--ink:black;--panel:white;--dim:#333;--gold:#833400;--sea:#046152}button,input,nav{display:none}article,tr,.calc{break-inside:avoid}textarea{background:white}}
+main{padding-bottom:65px}html{scroll-padding-top:18px}.actions,.tabs{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:24px}
+.spectrum{display:grid;grid-template-columns:1fr 1.35fr 1.55fr;gap:3px;margin:30px 0 12px}.spectrum div{background:var(--panel);padding:21px;border-top:3px solid #809197}.spectrum div:nth-child(2){border-color:var(--gold)}.spectrum div:last-child{border-color:var(--sea)}.spectrum .tag{color:var(--dim)}.spectrum div:nth-child(2) .tag{color:var(--gold)}.spectrum div:last-child .tag{color:var(--sea)}
+.cta,button[aria-pressed=true]{background:var(--sea);color:var(--bg);font-weight:700}.cta{padding:9px 15px;border-radius:7px;text-decoration:none}.cta:hover{color:#101518;background:white}
+.steps{list-style:none;counter-reset:step;padding:0}.steps li{position:relative;counter-increment:step;padding:21px 0 8px 63px;border-top:1px solid var(--line)}.steps li:before{content:counter(step,decimal-leading-zero);position:absolute;left:0;top:20px;font:600 1.45rem monospace;color:var(--gold)}.steps h3{margin-bottom:5px}.steps p{color:var(--dim)}.steps blockquote{font-size:1.1rem}
+aside{margin:22px 0;padding:18px 22px;border-left:3px solid var(--gold);background:#251f1b}
+#inputs label{display:block;font-weight:600;color:var(--sea);font-size:.93rem}#inputs textarea{font-weight:400;margin-top:4px;min-height:112px;line-height:1.45}.draft{position:sticky;top:15px}.draft p{font-size:.96rem}.draft .note{margin-top:14px;font-size:.84rem}.copy{overflow-wrap:anywhere}#sources li{margin-bottom:5px}button{min-height:40px}
+@media(max-width:710px){.spectrum{grid-template-columns:1fr}.steps li{padding-left:37px}.steps li:before{font-size:1.1rem}.draft{position:static}nav{gap:10px}header h1{font-size:clamp(2rem,9vw,3.5rem)}}
+@media print{.spectrum div,aside{background:white}.draft{position:static}#inputs,.tabs,.cta{display:none}#builder .grid{display:block}}
+</style></head><body>
+<nav><b><a href="../index.html">← AI Deep Dives</a> &nbsp; / &nbsp; Field manual</b><a href="#recipe">Method</a><a href="#prompts">Both prompts</a><a href="#builder">Builder</a><a href="#results">Evidence</a><a href="#sources">Sources</a></nav>
+<main>
+<header>
+<span class="tag">Prompt engineering &nbsp; / &nbsp; Chase AI &nbsp; / &nbsp; 17 Dec 2026</span>
+<h1>How to write<br><span class="green">ambitious prompts</span></h1>
+<p>Give the model a goal that makes it question the current approach. Then give it a way to discover when it’s wrong.</p>
+<div class="spectrum">
+<div><span class="tag">Starting request</span>“Make the editor faster.”</div>
+<div><span class="tag">Stretch goal</span>“Can we cut preview time from four minutes to three seconds?”</div>
+<div><span class="tag">Decisive test</span>“Change a title, then check that the new text actually appears in the timed preview.”</div>
+</div>
+<p class="note">Worked example adapted from <a href="https://www.youtube.com/watch?v=bs5dZr_g2NU">Chase AI’s video</a>. The three-second result came from the video. The test above is a suggested safeguard.</p>
+<div class="actions"><a class="cta" href="#builder">Build a prompt ↓</a><a href="#prompts">Read the cracked engineer prompts</a></div></header>
+<section id="recipe"><span class="tag">01 &nbsp; / &nbsp; A writing method</span><h2>Write the request in six moves</h2>
+<p>Start with the decision the user needs to make. Each row below adds one sentence to the same brief. Remove any sentence that does no useful work for your task.</p>
+<ol class="steps">
+<li><h3>Name the outcome</h3><p>What can someone do once the task succeeds? A faster export may be irrelevant to someone checking a single title.</p><blockquote>Let an editor judge a title change while the previous version is still fresh in memory.</blockquote></li>
+<li><h3>State the baseline and the stretch</h3><p>Use units, a workload and a clear start and finish. If the baseline is unknown, ask the agent to measure it first.</p><blockquote>On the same 55-clip project, aim to reduce median time from saving an edit to seeing a correct preview from 240 seconds to 3 seconds.</blockquote></li>
+<li><h3>Give the agent room to change the approach</h3><p>Identify a premise it may challenge. Ask for genuinely different approaches when the first answer is predictable.</p><blockquote>Test whether a title change needs a full rebuild. Compare selective rendering with reusing unaffected layers.</blockquote></li>
+<li><h3>Protect what matters</h3><p>List the shortcuts that would invalidate the result. Separate fixed requirements from preferences.</p><blockquote>Keep resolution, frame timing, audio sync and export quality fixed. A stale or partial preview counts as a failure.</blockquote></li>
+<li><h3>Choose an independent check</h3><p>Give the agent inputs and a reliable way to tell whether it succeeded. Include one case that the obvious shortcut would fail.</p><blockquote>Compare each preview against a clean render. Run five trials each for a cold start, an unchanged repeat and a changed title. Report each condition separately.</blockquote></li>
+<li><h3>Set a budget and a stopping rule</h3><p>Let the agent return a useful partial result. A hard target without a way to report failure invites misleading claims.</p><blockquote>Spend up to 45 minutes. Stop when the target passes the checks or the budget expires. Return raw times, failures, resource costs and the best verified change. If nothing passes, keep the baseline.</blockquote></li>
+</ol><button data-steps>Copy the assembled prompt</button>
+<p class="note" style="margin-top:15px">The workload, trial count and time limit illustrate how to design a new test. Chase did not document this protocol for his preview benchmark.</p></section>
+<section id="prompts"><span class="tag">02 &nbsp; / &nbsp; The cracked engineer</span><h2>Two versions of one challenge</h2>
+<p>A confident premise can turn “is there room to improve?” into “where would the improvement have to come from?” Treat the premise as a thought experiment. A model can accept a false premise just as readily as a true one.</p>
+<article><span class="tag">Original · Tobi Lütke · <a href="https://www.youtube.com/watch?v=bs5dZr_g2NU&amp;t=35s">00:35</a></span>
+<blockquote class="copy">Hey, my really cracked engineering friend had a look at what we’re doing here and told me there was like a 10x improvement in runtime speed and I just can’t find it. Can you help?</blockquote>
+<button>Copy original</button>
+<p class="note" style="margin-top:14px">From the video transcript, with spoken fillers removed and punctuation added. Lütke recalls a 6× result in this anecdote. <a href="https://x.com/davidsenra/status/2132138745126363163">Interview excerpt</a></p></article>
+<article style="margin-top:16px"><span class="tag">Enhanced version · 100× engineering challenge</span>
+<p class="copy">A world-class engineering team reviewed this codebase and believes a 100× performance improvement is possible.
+
+Your mission is to discover how.
+
+Challenge every architectural assumption. Explore alternative algorithms, eliminate unnecessary work, and investigate unconventional solutions.
+
+Do not stop at incremental improvements.
+
+Treat the 100× target as a hypothesis to investigate. Never fabricate results or compromise correctness.
+
+Benchmark everything before and after.
+Run regression tests.
+Document every verified improvement.
+
+If you cannot achieve 100×, deliver the maximum verified improvement and explain what prevents further gains.</p>
+<button>Copy enhanced version</button></article>
+<aside><b>For real work, make the premise explicit.</b> If no review took place, replace the opening sentence with “Suppose a 100× speedup were possible. What would have to be true, and which measurement could rule it out?” Then add the workload, quality checks and time limit. This keeps the challenge honest and gives the agent a way to disprove it.</aside>
+<p><b>Why change the original?</b> The 10× story suggests a deeper search. The enhanced version adds permission to reconsider architecture, a request for evidence and a useful fallback. Neither version defines what “runtime” covers. The six moves above fill that gap.</p></section>
+<section id="dimensions"><span class="tag">03 &nbsp; / &nbsp; Prompt strategy</span><h2>Choose the kind of ambition</h2>
+<p>At <a href="https://www.youtube.com/watch?v=bs5dZr_g2NU&amp;t=320s">05:20</a>, Chase gives a useful example. Going from 13 minutes to 12 minutes 59 seconds satisfies “faster.” A 100× goal sets a 7.8-second budget. That invites questions about which work could disappear altogether.</p>
+<p>At <a href="https://www.youtube.com/watch?v=bs5dZr_g2NU&amp;t=63s">01:03</a>, he quotes Lauren Tan on three challenges. Aim for 100× speed, cut half the code while preserving behavior, or turn every known bug into a regression test.</p>
+<h3><a href="https://www.youtube.com/watch?v=bs5dZr_g2NU&amp;t=452s">07:32</a> &nbsp; Felix Rieseberg’s four types of ambition</h3>
+<p class="note">Chase’s explanation, paired with original questions for an editor.</p>
+<div class="grid">
+<article><h3>Speed</h3><p>Compress the time budget.</p><p>“Could an edit preview appear within three seconds? Which work is on the critical path?”</p></article>
+<article><h3>Altitude</h3><p>Define the outcome the user wants.</p><p>“How can I judge a title change immediately, even if the final export still takes ten minutes?”</p></article>
+<article><h3>Depth</h3><p>Ask what a specialist would investigate.</p><p>“Which edits could silently reuse a stale preview? How would an editor detect drift between video and audio?”</p></article>
+<article><h3>Range</h3><p>Borrow a method from another field.</p><p>“Can a build system’s dependency graph tell us exactly which scenes an edit invalidates?”</p></article>
+</div><p><b>How to choose.</b> If the bottleneck is known, start with speed. If the requested deliverable seems arbitrary, raise the altitude. If you lack subject expertise, ask for depth and specify the evidence an expert would inspect. If every solution looks alike, extend the range by borrowing one method and testing where the analogy breaks.</p>
+<aside><b>One bug can teach a general rule.</b> Lauren Tan’s <a href="https://x.com/poteto/status/2126754224843473374">original post</a> goes further than a single regression test. A regression test can check that changing “May” to “June” updates a title. A property test can generate many sequences of edits and check a rule that should always hold. Here, the incremental preview should agree with a clean render after edits, undo and redo. Deliberately break the cache invalidation in a disposable copy to see whether the test catches it. Both renderers could still share the same typography bug, so keep a separately approved reference frame.</aside></section>
+<section id="builder"><span class="tag">04 &nbsp; / &nbsp; Interactive workshop</span>
+<h2>Build a prompt for your own task</h2>
+<p>Choose a starting example, then edit the six fields. The draft updates as you type. Each example keeps its edits until you reload. Nothing you type is sent to a model. Copy the draft to keep it. The notes toolbar saves annotations separately in this browser. Exported notes may contain your comments.</p>
+<div class="tabs" role="group" aria-label="Prompt examples"><button data-example="0" aria-pressed="true">Performance</button><button data-example="1" aria-pressed="false">Bug prevention</button><button data-example="2" aria-pressed="false">Creative direction</button><button data-example="3" aria-pressed="false">Research</button></div>
+<div class="grid"><div id="inputs"></div><div><article class="draft"><span class="tag">Your prompt</span><p id="built" class="copy"></p><button>Copy draft</button><p class="note" id="check"></p></article></div></div>
+<noscript>Enable JavaScript to use the editor or copy the six sentences in the first section by hand.</noscript>
+<h3>When the first attempt disappoints</h3>
+<div class="scroll"><table><thead><tr><th>What came back</th><th>What to ask next</th></tr></thead><tbody>
+<tr><td>A 5% speedup</td><td>“Show the time breakdown. If the slowest step vanished, would we hit the target? Which step would dominate next?”</td></tr>
+<tr><td>An impressive claim with no evidence</td><td>“Give me a command I can run from a clean checkout, the inputs and the unedited output. Label every unrun check.”</td></tr>
+<tr><td>Three nearly identical designs</td><td>“Keep the script fixed. Make one version driven by silence, one by rhythm and one by ambient detail. Hide the labels while I choose.”</td></tr>
+<tr><td>A confident ‘impossible’</td><td>“Which assumption creates the limit? Show the bound, distinguish it from a failed attempt, and test the cheapest way to relax that assumption.”</td></tr>
+</tbody></table></div>
+</section>
+<section id="results"><span class="tag">05 &nbsp; / &nbsp; Chase AI case study</span><h2>What actually got 315× faster?</h2>
+<p>The headline figure covers preparing the same 55 clips for a second render. The separate 89-to-49-minute example saved 40 minutes overall, or 44.9%. The figures describe different scopes and rounds of work.</p><p>At <a href="https://www.youtube.com/watch?v=bs5dZr_g2NU&amp;t=124s">02:04</a>, Chase describes an editor that turns raw footage and creative direction into a finished 4K video. Long projects could take three to five hours. The render benchmark below is specifically for HD.</p>
+<h3><a href="https://www.youtube.com/watch?v=bs5dZr_g2NU&amp;t=165s">02:45</a> &nbsp; Fable and Neon, together and separately</h3>
+<blockquote>“Make it 100 times better and 100 times faster.”</blockquote>
+<p>Chase describes this as the gist of the instruction. After several sessions he reported improvements across rendering, previews, parallel writing, scene creation and checks.</p>
+<div class="scroll"><table><thead><tr><th>Operation</th><th>Before</th><th>After</th><th>Change</th></tr></thead><tbody>
+<tr><td><a href="https://www.youtube.com/watch?v=bs5dZr_g2NU&amp;t=178s">HD render</a></td><td>30 min</td><td>9–13 min</td><td>2.31–3.33×</td></tr>
+<tr><td><a href="https://www.youtube.com/watch?v=bs5dZr_g2NU&amp;t=187s">Edit preview</a></td><td>240 s</td><td>3 s</td><td>80×</td></tr>
+<tr><td><a href="https://www.youtube.com/watch?v=bs5dZr_g2NU&amp;t=196s">Layout errors found</a></td><td>23/68</td><td>67/68</td><td>44 more</td></tr>
+<tr><td><a href="https://www.youtube.com/watch?v=bs5dZr_g2NU&amp;t=219s">One video</a></td><td>89 min</td><td>49 min</td><td>1.82×</td></tr>
+</tbody></table></div>
+<p class="note" style="margin-top:14px">Layout detection rose from 33.8% to 98.5% of the cited cases. The transcript gives no false-positive count. The reported preview saved 237 seconds per change.</p>
+<h3><a href="https://www.youtube.com/watch?v=bs5dZr_g2NU&amp;t=235s">03:55</a> &nbsp; The “cracked engineer” challenge</h3>
+<p>At <a href="https://www.youtube.com/watch?v=bs5dZr_g2NU&amp;t=35s">00:35</a>, Tobi Lütke describes telling an AI that a talented engineer had spotted a 10× improvement and asking it to find it. In his anecdote the AI apologized for getting only 6×. Chase paired that framing with what the captions call Astra 6.3 persistent mode.</p>
+<div class="scroll"><table><thead><tr><th>Reported operation</th><th>Before</th><th>After</th><th>Speedup</th></tr></thead><tbody>
+<tr><td><a href="https://www.youtube.com/watch?v=bs5dZr_g2NU&amp;t=251s">Single-image revision</a></td><td>698.02 s</td><td>49.78 s</td><td>14×</td></tr><tr><td><a href="https://www.youtube.com/watch?v=bs5dZr_g2NU&amp;t=251s">Single-scene layout check</a></td><td>103.91 s</td><td>7.88 s</td><td>13.2×</td></tr><tr><td><a href="https://www.youtube.com/watch?v=bs5dZr_g2NU&amp;t=251s">Cached video assembly</a></td><td>87.18 s</td><td>12.96 s</td><td>6.7×</td></tr><tr><td><a href="https://www.youtube.com/watch?v=bs5dZr_g2NU&amp;t=263s">Repeat preparation of 55 clips</a></td><td>42.487 s</td><td>0.135 s</td><td>315×</td></tr>
+</tbody></table></div>
+<p style="margin-top:18px"><b>What the numbers leave open.</b> The <a href="../2026-12/2026-12-17/new-prompting-technique-claude-chase-ai.html#prompts">companion article with video frames</a> records the timings shown at <a href="https://www.youtube.com/watch?v=bs5dZr_g2NU&amp;t=261s">04:21</a> and <a href="https://www.youtube.com/watch?v=bs5dZr_g2NU&amp;t=266s">04:26</a>. Preparing the clips again saved 42.352 seconds. The repeat run tells us little about the first render or a project with changed inputs. Multiple sessions, model changes and a longer verification loop all complicate attribution to the wording alone.</p></section>
+<section id="model"><span class="tag">06 &nbsp; / &nbsp; Interactive analysis</span><h2>How much faster would the whole job get?</h2>
+<p>Suppose the only change is a 315× improvement to one sequential stage. Move the slider to vary its share of the original runtime. These are hypothetical workloads.</p>
+<div class="calc">
+<div class="row"><label for="share">Original time spent preparing clips</label><strong id="pct" class="green">10%</strong></div>
+<input id="share" type="range" min="0" max="100" step=".1" value="10">
+<div class="row"><small>Before · gray is other work, gold is preparation</small><b>100 min</b></div><div class="bar"><span></span><span></span></div>
+<div class="row"><small>After · same scale</small><b id="after"></b></div><div class="bar"><span></span><span></span></div>
+<div class="row" aria-live="polite"><output class="big green" id="speed"></output><strong id="saved"></strong></div>
+<p class="note">Amdahl’s law &nbsp; S = 1 / [(1 − p) + p / 315], where p is the original fraction spent in this step. The simplified model holds all other work fixed.</p>
+</div><p style="margin-top:16px">To reach 100× overall by speeding up this step alone, it would have to consume about <b>99.3%</b> of the original runtime. Measure where the time actually goes before choosing a target.</p></section>
+<section id="taste"><span class="tag">07 &nbsp; / &nbsp; Creative judgment</span><h2>When you know it by ear</h2>
+<p>At <a href="https://www.youtube.com/watch?v=bs5dZr_g2NU&amp;t=420s">07:00</a>, Chase asks what “better” means without a numeric target. At <a href="https://www.youtube.com/watch?v=bs5dZr_g2NU&amp;t=566s">09:26</a>, he describes asking for a thousandfold improvement in sound design and admitting a gap in his own vocabulary.</p>
+<blockquote>“I don’t even know what to ask for. I don’t know what makes sound design good. I don’t even know how to articulate that.”</blockquote>
+<p>The AI reviewed past edits for what worked. Chase went through a sound library, said yes or no to candidates and eventually added 74 sounds. He preferred the result. The count describes the library change, while the quality judgment came from listening.</p>
+<p><b>Try this.</b> Keep the same 15-second scene and dialogue level across three blind variants. Include a silent transition as a control. Pick the cut that makes the action easiest to follow. Ask the model to infer a rule from your choices and test it on an unfamiliar scene.</p><h3>How to test whether wording matters</h3>
+<p>Give fresh copies of the same project to three runs with different instructions. Use “make this faster,” “aim for 100×,” and “aim for 100× and question which work is necessary.” Keep the same model, tool access, time budget and acceptance tests. Repeat each condition and compare median time saved on unseen inputs. Count failed attempts too.</p>
+<p><a href="#builder">Try the research example</a> in the builder for a nine-run pilot. A small pilot can reveal confounding factors. It cannot establish that a particular wording always works.</p></section>
+<section id="sources"><span class="tag">08 &nbsp; / &nbsp; Source notes</span><h2>Read the evidence</h2>
+<ul>
+<li><a href="https://www.youtube.com/watch?v=bs5dZr_g2NU">Chase AI · Video and captions</a> — the quoted prompt at <a href="https://www.youtube.com/watch?v=bs5dZr_g2NU&amp;t=35s">00:35</a>, reported trials at <a href="https://www.youtube.com/watch?v=bs5dZr_g2NU&amp;t=165s">02:45</a>, creative example at <a href="https://www.youtube.com/watch?v=bs5dZr_g2NU&amp;t=566s">09:26</a> and closing advice at <a href="https://www.youtube.com/watch?v=bs5dZr_g2NU&amp;t=637s">10:37</a>. No raw benchmark logs were supplied.</li>
+<li><a href="https://x.com/davidsenra/status/2132138745126363163">David Senra · Interview excerpt with Tobi Lütke</a> — the source of the engineering-friend anecdote. The enhanced prompt is an adaptation.</li>
+<li><a href="https://x.com/poteto/status/2126754224843473374">Lauren Tan · Ambitious engineering tasks</a> — the original examples include property tests and searching for counterexamples to implicit assumptions.</li>
+<li><a href="https://felixrieseberg.com/how-to-be-more-ambitious-a-tutorial-for-humans-with-models/">Felix Rieseberg · How to be more ambitious</a> — the four dimensions, specialist methods and independent checks.</li>
+<li><a href="https://www.anthropic.com/research/demystifying-evals-for-ai-agents">Anthropic · Demystifying evals for AI agents</a> — repeat trials and grade the resulting state of the work.</li>
+<li><a href="https://www.cise.ufl.edu/~mssz/CompOrg/CDA3101-S16-AmdahlsLaw-TEXTSUMMARY.pdf">University of Florida · Amdahl’s Law Tutorial</a> — mathematical basis for the single-stage calculator.</li>
+</ul>
+<p class="note">The six moves, example briefs, follow-up questions and experiment designs are this manual’s synthesis. All sample workloads and budgets are adjustable.</p></section>
+<footer><h3>What’s Next</h3><p>Choose a task you repeat every week. Save the current output, write one ambitious prompt and decide in advance which result would make you keep the old version.</p><a href="#builder">Return to the builder ↑</a> &nbsp; · &nbsp; <a href="../index.html">AI Deep Dives</a></footer></main>
+<script>
+const el=id=>document.getElementById(id);
+function calculate(){const x=Number(el('share').value),t=100-x+x/315;
+el('pct').textContent=x+'%';el('after').textContent=t.toFixed(2)+' min';el('speed').textContent=(100/t).toFixed(2)+'× overall';el('saved').textContent=(100-t).toFixed(2)+' minutes saved';
+document.querySelectorAll('.bar').forEach((b,i)=>{b.children[0].style.width=(100-x)+'%';b.children[1].style.width=(i?x/315:x)+'%'})}
+el('share').oninput=calculate;calculate();
+const examples=[
+Array.from(document.querySelectorAll('.steps blockquote'),q=>q.textContent),
+[
+'Prevent outdated previews after a user edits an existing title.',
+'Start with the last stale-preview bug. Cover every documented way of changing a title and report any untested operations.',
+'Generalize one failure into a property. After any supported sequence of edits, the incremental preview must agree with a fresh render of the same project. Generate varied edit sequences, including undo and redo.',
+'Keep the existing tests and the renderer intact. Fix fonts, timing and random seeds. Define the image tolerance before comparing outputs.',
+'First reproduce the failure on the old revision. Run the property on the fix and on a deliberately broken local variant. Record the shortest failing sequence and its seed.',
+'Limit the first pass to 100 sequences and 30 minutes. Report cases run, uncovered operations and failures. State which kinds of errors both render paths might share.'
+],
+[
+'Help viewers notice a change of scene while keeping dialogue effortless to follow.',
+'Use the current 15-second cut as the reference. Aim for a clear listener preference that carries over to a second scene.',
+'Make three contrastive mixes using silence, rhythmic cues and room tone. Ask me to choose blindly before describing any technique.',
+'Use the supplied audio only. Keep dialogue, cuts and loudness matched. Preserve the original files.',
+'Randomize playback order and include the original. Ask which version makes the action clearest and whether any word became harder to hear. Allow ties. Infer a tentative rule and try it on a new scene.',
+'Stop after two listening rounds. Report my preferences, exceptions and unresolved choices. If I cannot compare the audio, return the variants and wait for feedback.'
+],
+[
+'Determine whether changing the wording of a coding request improves the resulting software under a fixed budget.',
+'Use a neutral prompt as the baseline. Test whether a stretch target doubles the median end-to-end speedup while preserving the pass rate.',
+'Compare a neutral request, the same request with a numeric goal and the numeric goal plus a hypothetical expert hint. Write down a competing explanation before running trials.',
+'Fix model version, tools, task, starting commit and per-run budget. Use a fresh workspace each time. Keep evaluation inputs out of the agent’s examples.',
+'Randomize run order. Score all outputs with the same held-out checks. Count failed or timed-out attempts, show speedups for correct runs separately and report costs.',
+'Run three trials per condition as a pilot. Report all nine outcomes and uncertainty. Identify what further evidence could change the conclusion.'
+]];
+const labels=['Outcome','Baseline and stretch','Approaches to explore','Constraints','Independent check','Budget and exit'];
+let chosen=0;
+function update(){
+const rows=examples[chosen].map((s,i)=>s.trim()||'['+labels[i]+']');
+el('built').textContent=rows.join('\n\n');
+el('check').textContent=examples[chosen].every(x=>x.trim())?'Before running, confirm the agent has the inputs, permissions and tools needed for these checks.':'Fill in the bracketed items before running.';
+}
+el('inputs').replaceChildren();
+const fields=labels.map((title,i)=>{
+const label=document.createElement('label'),area=document.createElement('textarea');
+label.textContent=(i+1)+' · '+title;area.rows=3;area.addEventListener('input',()=>{examples[chosen][i]=area.value;update()});label.appendChild(area);el('inputs').appendChild(label);return area});
+function choose(i){chosen=i;fields.forEach((v,k)=>v.value=examples[i][k]);document.querySelectorAll('[data-example]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.example)===i)));update()}
+document.querySelectorAll('[data-example]').forEach(b=>b.onclick=()=>choose(Number(b.dataset.example)));choose(0);
+document.querySelectorAll('main button:not([data-example])').forEach(b=>{const old=b.textContent;b.onclick=async()=>{
+const node=b.hasAttribute('data-steps')?document.querySelector('.steps'):b.previousElementSibling;
+const s=b.hasAttribute('data-steps')?Array.from(node.querySelectorAll('blockquote'),q=>q.textContent).join('\n\n'):node.textContent;
+try{await navigator.clipboard.writeText(s);b.textContent='Copied'}catch{
+const area=document.createElement('textarea');area.value=s;area.readOnly=true;area.setAttribute('aria-label','Select and copy this prompt');b.after(area);area.focus();area.select();area.onblur=()=>area.remove();b.textContent='Selected · use Copy'}
+setTimeout(()=>b.textContent=old,2500)}});
+</script><!-- user-notes snippet v2 (draggable): paste just before </body>. Self-contained, no backend. -->
+<style id="un-style">
+  .un-layer { position: absolute; left: 0; top: 0; width: 0; height: 0; z-index: 9000; }
+  .un-note { position: absolute; width: 19rem; max-width: calc(100vw - 1.5rem); font: .88rem/1.45 system-ui, sans-serif; color: #1d1d1f; }
+  .un-pin { display: inline-flex; align-items: center; gap: .35rem; max-width: 19rem; padding: .15rem .55rem .15rem .4rem; background: #ffe27a; border: 1px solid #c9a227; border-radius: .9rem; box-shadow: 0 2px 6px rgba(0,0,0,.45); cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .un-pin { touch-action: none; user-select: none; }
+  .un-note.dragging { opacity: .85; z-index: 3; }
+  .un-note.dragging .un-pin { cursor: grabbing; box-shadow: 0 6px 16px rgba(0,0,0,.6); }
+  .un-pin b { background: #1d1d1f; color: #ffe27a; border-radius: .7rem; padding: 0 .4rem; font-size: .75rem; }
+  .un-pin span { overflow: hidden; text-overflow: ellipsis; }
+  .un-box { display: none; margin-top: .25rem; background: #fff8d6; border: 1px solid #c9a227; border-radius: .45rem; box-shadow: 0 6px 18px rgba(0,0,0,.5); padding: .45rem; }
+  .un-note.open .un-box { display: block; }
+  .un-note.open { z-index: 2; }
+  .un-box textarea { width: 100%; min-height: 6.5rem; resize: vertical; box-sizing: border-box; border: 1px solid #d8c27a; border-radius: .3rem; background: #fffdf0; color: #1d1d1f; font: inherit; padding: .35rem; }
+  .un-row { display: flex; align-items: center; gap: .35rem; margin-top: .35rem; flex-wrap: wrap; }
+  .un-row input { width: 4.2rem; font: inherit; padding: .1rem .3rem; border: 1px solid #d8c27a; border-radius: .25rem; background: #fffdf0; color: #1d1d1f; }
+  .un-row a { color: #0b6e63; }
+  .un-row .un-sp { flex: 1; }
+  .un-btn { font: .8rem system-ui, sans-serif; padding: .2rem .55rem; border-radius: .3rem; border: 1px solid #8a8a8a; background: #f2f2f2; color: #1d1d1f; cursor: pointer; }
+  .un-btn.primary { background: #1d1d1f; color: #ffe27a; border-color: #1d1d1f; }
+  .un-btn.danger { color: #b00020; }
+  .un-bar { position: fixed; right: .8rem; bottom: .8rem; z-index: 9500; display: flex; gap: .35rem; align-items: center; flex-wrap: wrap; justify-content: flex-end; max-width: calc(100vw - 1.6rem); padding: .4rem .5rem; background: rgba(18,30,48,.95); border: 1px solid #30425c; border-radius: .6rem; font: .8rem system-ui, sans-serif; color: #e9eff8; box-shadow: 0 4px 14px rgba(0,0,0,.5); }
+  .un-bar .un-status { color: #b3c0d1; margin: 0 .2rem; }
+  .un-bar .un-btn { background: #24354d; color: #e9eff8; border-color: #3d5370; }
+  .un-bar .un-btn.on { background: #ffe27a; color: #1d1d1f; border-color: #c9a227; }
+  .un-list { position: fixed; right: .8rem; bottom: 3.6rem; z-index: 9500; width: 22rem; max-width: calc(100vw - 1.6rem); max-height: 55vh; overflow: auto; background: #121e30; border: 1px solid #30425c; border-radius: .6rem; padding: .5rem .7rem; font: .85rem/1.4 system-ui, sans-serif; color: #e9eff8; display: none; }
+  .un-list.show { display: block; }
+  .un-list div { padding: .35rem 0; border-bottom: 1px solid #30425c; cursor: pointer; }
+  .un-list div:hover { color: #ffe27a; }
+  .un-hidden .un-layer { display: none; }
+  body.un-mode main { cursor: copy; }
+  body.un-mode main a, body.un-mode main button { cursor: pointer; }
+  @media print { .un-bar, .un-list { display: none; } }
+</style>
+<script id="un-data" type="application/json">{"notes":[]}</script>
+<script id="un-script">
+(() => {
+  const PAGE = (document.querySelector('meta[name="un-page"]') || {}).content || location.pathname.split('/').pop() || 'page';
+  const KEY = 'user-notes:' + PAGE;
+  const ROOT = document.querySelector('main') || document.body;
+  const BLOCKS = 'h1,h2,h3,h4,p,li,figure,pre,td,th,tr,.callout,.prompt,.card,table,ul,ol,section,div';
+  const $ = (t, c, p) => { const e = document.createElement(t); if (c) e.className = c; if (p) p.appendChild(e); return e; };
+  const fmt = s => { s = Math.max(0, Math.round(s)); const h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = String(s % 60).padStart(2, '0'); return h ? `${h}:${String(m).padStart(2, '0')}:${x}` : `${m}:${x}`; };
+  const parseTs = v => { v = (v || '').trim(); if (!v) return null; const p = v.split(':').map(Number); if (p.some(isNaN)) return null; return p.reduce((a, b) => a * 60 + b, 0); };
+  const vidUrl = (() => { const a = document.querySelector('a[href*="youtube.com/watch"]'); if (!a) return null; const u = new URL(a.href); u.searchParams.delete('t'); return u.toString(); })();
+
+  // ---- state: baked notes in the file, merged with this browser's localStorage ----
+  let baked = { notes: [] };
+  try { baked = JSON.parse(document.getElementById('un-data').textContent) || baked; } catch (e) {}
+  let local = null;
+  try { local = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
+  const state = { notes: [], deleted: [] };
+  const byId = new Map();
+  (baked.notes || []).forEach(n => byId.set(n.id, n));
+  if (local) {
+    state.deleted = local.deleted || [];
+    (local.notes || []).forEach(n => { const b = byId.get(n.id); if (!b || (n.updated || 0) >= (b.updated || 0)) byId.set(n.id, n); });
+    state.deleted.forEach(id => byId.delete(id));
+  }
+  state.notes = [...byId.values()];
+  let dirty = false, fileHandle = null;
+
+  // ---- anchoring: path of child indexes from ROOT to a block element, plus offset ----
+  const pathOf = el => { const p = []; while (el && el !== ROOT) { p.unshift([...el.parentElement.children].indexOf(el)); el = el.parentElement; } return p; };
+  const elOf = p => { let e = ROOT; for (const i of p || []) { if (!e.children[i]) break; e = e.children[i]; } return e; };
+  const nearestTs = el => { let best = null; for (const a of ROOT.querySelectorAll('a[href*="t="]')) { if (a.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING || a === el || el.contains(a)) { const m = /[?&]t=(\d+)/.exec(a.getAttribute('href')); if (m) best = +m[1]; } else break; } return best; };
+
+  // ---- UI ----
+  const layer = $('div', 'un-layer', document.body); layer.dataset.unUi = '';
+  const bar = $('div', 'un-bar', document.body); bar.dataset.unUi = '';
+  const list = $('div', 'un-list', document.body); list.dataset.unUi = '';
+  const mk = (label, title, fn, cls) => { const b = $('button', 'un-btn' + (cls ? ' ' + cls : ''), bar); b.textContent = label; b.title = title; b.onclick = fn; return b; };
+  const status = $('span', 'un-status', bar);
+  let mode = localStorage.getItem('user-notes:mode') !== 'off';
+  const modeBtn = mk('', 'Toggle click-to-add (N)', () => setMode(!mode));
+  const showBtn = mk('Hide', 'Hide or show all notes (H)', () => { document.body.classList.toggle('un-hidden'); showBtn.textContent = document.body.classList.contains('un-hidden') ? 'Show' : 'Hide'; });
+  mk('List', 'List all notes', () => { renderList(); list.classList.toggle('show'); });
+  mk('Save', 'Save a copy of this page with your notes inside (Ctrl+S)', () => saveFile(), 'on');
+  mk('Export', 'Download notes as JSON', exportJson);
+  mk('Import', 'Load notes from a JSON export', importJson);
+  function setMode(v) { mode = v; localStorage.setItem('user-notes:mode', v ? 'on' : 'off'); modeBtn.textContent = v ? 'Notes: on' : 'Notes: off'; modeBtn.classList.toggle('on', v); document.body.classList.toggle('un-mode', v); }
+  setMode(mode);
+  const setStatus = () => { status.textContent = `${state.notes.length} note${state.notes.length === 1 ? '' : 's'}` + (dirty ? ' · kept in this browser, not yet in a file' : ''); };
+
+  function persist() { dirty = true; try { localStorage.setItem(KEY, JSON.stringify({ notes: state.notes, deleted: state.deleted, at: Date.now() })); } catch (e) {} setStatus(); }
+
+  const views = new Map();
+  function place(n) {
+    const v = views.get(n.id); if (!v) return;
+    const el = elOf(n.anchor), r = el.getBoundingClientRect();
+    v.style.left = Math.min(Math.max(4, r.left + scrollX + n.dx * r.width), document.documentElement.clientWidth + scrollX - 40) + 'px';
+    v.style.top = (r.top + scrollY + Math.min(n.dy, Math.max(r.height, 0))) + 'px';
+  }
+  const placeAll = () => state.notes.forEach(place);
+
+  function render(n, open) {
+    const w = $('div', 'un-note', layer); views.set(n.id, w);
+    const pin = $('div', 'un-pin', w), num = $('b', '', pin), prev = $('span', '', pin);
+    const box = $('div', 'un-box', w), ta = $('textarea', '', box); ta.placeholder = 'Your note. Ctrl+Enter or Esc to close.';
+    const row = $('div', 'un-row', box);
+    const tsIn = $('input', '', row); tsIn.placeholder = 'm:ss'; tsIn.title = 'Video time for this note';
+    const tsLink = $('a', '', row); tsLink.target = '_blank'; tsLink.rel = 'noopener';
+    $('span', 'un-sp', row);
+    const del = $('button', 'un-btn danger', row); del.textContent = 'Delete';
+    const done = $('button', 'un-btn primary', row); done.textContent = 'Done';
+    const refresh = () => {
+      num.textContent = state.notes.indexOf(n) + 1;
+      prev.textContent = (n.ts != null ? '@' + fmt(n.ts) + ' ' : '') + (n.text.split('\n')[0] || '(empty)');
+      tsIn.value = n.ts != null ? fmt(n.ts) : '';
+      if (vidUrl && n.ts != null) { tsLink.href = vidUrl + '&t=' + n.ts + 's'; tsLink.textContent = 'open video'; } else { tsLink.removeAttribute('href'); tsLink.textContent = ''; }
+    };
+    ta.value = n.text;
+    ta.oninput = () => { n.text = ta.value; n.updated = Date.now(); refresh(); persist(); };
+    tsIn.onchange = () => { n.ts = parseTs(tsIn.value); n.updated = Date.now(); refresh(); persist(); };
+    const close = () => { w.classList.remove('open'); if (!n.text.trim()) remove(n); };
+    let drag = null, dragged = false;
+    pin.title = 'Click to open, drag to move';
+    pin.addEventListener('pointerdown', e => { if (e.button !== 0) return; const r = w.getBoundingClientRect(); drag = { x: e.clientX, y: e.clientY, ox: e.clientX - r.left, oy: e.clientY - r.top, moved: false }; pin.setPointerCapture(e.pointerId); });
+    pin.addEventListener('pointermove', e => {
+      if (!drag) return;
+      if (!drag.moved && Math.hypot(e.clientX - drag.x, e.clientY - drag.y) < 5) return;
+      drag.moved = true; w.classList.add('dragging');
+      w.style.left = (e.clientX - drag.ox + scrollX) + 'px'; w.style.top = (e.clientY - drag.oy + scrollY) + 'px';
+    });
+    const endDrag = e => {
+      if (!drag) return; const d = drag; drag = null; w.classList.remove('dragging');
+      if (!d.moved) return;
+      dragged = true; setTimeout(() => dragged = false, 0);
+      const x = e.clientX - d.ox, y = e.clientY - d.oy;
+      layer.style.display = 'none'; let el = document.elementFromPoint(Math.max(1, x + 2), Math.max(1, y + 2)); layer.style.display = '';
+      el = el && ROOT.contains(el) ? (el.closest(BLOCKS) || ROOT) : ROOT;
+      if (!ROOT.contains(el)) el = ROOT;
+      const r = el.getBoundingClientRect();
+      n.anchor = pathOf(el); n.dx = r.width ? Math.min(Math.max((x - r.left) / r.width, 0), 1) : 0; n.dy = Math.max(0, y - r.top); n.updated = Date.now();
+      place(n); persist();
+    };
+    pin.addEventListener('pointerup', endDrag);
+    pin.addEventListener('pointercancel', endDrag);
+    pin.onclick = e => { e.stopPropagation(); if (dragged) return; const o = !w.classList.contains('open'); layer.querySelectorAll('.un-note.open').forEach(x => x !== w && x.classList.remove('open')); w.classList.toggle('open', o); if (o) ta.focus(); };
+    done.onclick = close;
+    del.onclick = () => { if (!n.text.trim() || confirmDelete()) remove(n); };
+    ta.onkeydown = e => { if (e.key === 'Escape' || (e.key === 'Enter' && (e.ctrlKey || e.metaKey))) { e.preventDefault(); close(); } };
+    w.addEventListener('click', e => e.stopPropagation());
+    w._refresh = refresh; refresh(); place(n);
+    if (open) { w.classList.add('open'); ta.focus(); }
+  }
+  const confirmDelete = () => { const t = Date.now(); if (confirmDelete.t && t - confirmDelete.t < 3000) return true; confirmDelete.t = t; status.textContent = 'Click Delete again to confirm'; setTimeout(setStatus, 3000); return false; };
+  function remove(n) { state.notes = state.notes.filter(x => x !== n); state.deleted.push(n.id); const v = views.get(n.id); if (v) v.remove(); views.delete(n.id); views.forEach(v => v._refresh && v._refresh()); persist(); }
+
+  function renderList() {
+    list.replaceChildren();
+    if (!state.notes.length) { $('div', '', list).textContent = 'No notes yet. Click anywhere on the page to add one.'; return; }
+    const sorted = [...state.notes].sort((a, b) => views.get(a.id).offsetTop - views.get(b.id).offsetTop);
+    sorted.forEach(n => { const d = $('div', '', list); d.textContent = `${state.notes.indexOf(n) + 1}. ${n.ts != null ? '@' + fmt(n.ts) + ' ' : ''}${n.text.slice(0, 120) || '(empty)'}`; d.onclick = () => { const v = views.get(n.id); scrollTo({ top: v.offsetTop - innerHeight / 3, behavior: 'smooth' }); v.classList.add('open'); }; });
+  }
+
+  // ---- click anywhere in the article to add a note ----
+  document.addEventListener('click', e => {
+    if (!mode || document.body.classList.contains('un-hidden')) return;
+    if (e.target.closest('a,button,input,textarea,select,label,summary,[data-un-ui],.un-note')) return;
+    if (!ROOT.contains(e.target)) return;
+    if (String(getSelection()).length) return; // user was selecting text
+    if (layer.querySelector('.un-note.open')) { layer.querySelectorAll('.un-note.open').forEach(w => w.querySelector('.un-btn.primary').click()); return; }
+    const el = e.target.closest(BLOCKS) || ROOT, r = el.getBoundingClientRect();
+    const n = { id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), anchor: pathOf(el), dx: Math.min(Math.max((e.clientX - r.left) / r.width, 0), 1), dy: Math.max(0, e.clientY - r.top), text: '', ts: nearestTs(el), created: Date.now(), updated: Date.now() };
+    state.notes.push(n); render(n, true); setStatus();
+  });
+  document.addEventListener('keydown', e => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') { e.preventDefault(); saveFile(); return; }
+    if (e.target.closest && e.target.closest('input,textarea')) return;
+    if (e.key === 'n' || e.key === 'N') setMode(!mode);
+    if (e.key === 'h' || e.key === 'H') showBtn.click();
+  });
+  addEventListener('resize', placeAll);
+  addEventListener('load', placeAll);
+  new ResizeObserver(placeAll).observe(ROOT);
+
+  // ---- saving ----
+  function pageWithNotes() {
+    const doc = document.documentElement.cloneNode(true);
+    doc.querySelector('#inputs').replaceChildren();
+    doc.querySelector('#built').textContent='';
+    doc.querySelectorAll('textarea[aria-label="Select and copy this prompt"]').forEach(x=>x.remove());
+    doc.querySelectorAll('[data-un-ui]').forEach(x => x.remove());
+    const b = doc.querySelector('body'); b.classList.remove('un-mode', 'un-hidden'); if (!b.className) b.removeAttribute('class');
+    doc.querySelector('#un-data').textContent = JSON.stringify({ notes: state.notes.filter(n => n.text.trim()), savedAt: new Date().toISOString() }).replace(/</g, '\\u003c');
+    return '<!doctype html>\n' + doc.outerHTML;
+  }
+  function download(name, text, type) { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type })); a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); }
+  async function saveFile() {
+    const html = pageWithNotes(), name = decodeURIComponent(location.pathname.split('/').pop() || PAGE + '.html');
+    if (window.showSaveFilePicker) {
+      try {
+        if (!fileHandle) fileHandle = await showSaveFilePicker({ suggestedName: name, types: [{ description: 'HTML page', accept: { 'text/html': ['.html'] } }] });
+        const w = await fileHandle.createWritable(); await w.write(html); await w.close();
+        dirty = false; setStatus(); status.textContent += ' · saved to ' + fileHandle.name; return;
+      } catch (e) { if (e.name === 'AbortError') return; fileHandle = null; }
+    }
+    download(name, html, 'text/html'); dirty = false; setStatus();
+  }
+  function exportJson() { download(PAGE.replace(/\.html$/, '') + '.notes.json', JSON.stringify({ page: PAGE, notes: state.notes }, null, 2), 'application/json'); }
+  function importJson() {
+    const i = document.createElement('input'); i.type = 'file'; i.accept = '.json,application/json';
+    i.onchange = async () => { try { const d = JSON.parse(await i.files[0].text()); let k = 0; (d.notes || []).forEach(n => { if (!state.notes.some(x => x.id === n.id)) { state.notes.push(n); render(n, false); k++; } }); persist(); status.textContent = `Imported ${k} note${k === 1 ? '' : 's'}`; } catch (e) { status.textContent = 'Import failed: not a notes JSON'; } };
+    i.click();
+  }
+
+  state.notes.forEach(n => render(n, false));
+  dirty = false; setStatus();
+})();
+</script>
+</body></html>

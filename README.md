@@ -23,7 +23,7 @@ https://az9713.github.io/ai-deep-dives/
 
 | Page | Source |
 | --- | --- |
-| [Ask for 100x, not "faster": Chase AI's ambitious prompting, tested on his video editor](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-17/new-prompting-technique-claude-chase-ai.html) | [Chase AI](https://www.youtube.com/watch?v=bs5dZr_g2NU) |
+| [Ask for 100x, not "faster": Chase AI's ambitious prompting, tested on his video editor](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-17/new-prompting-technique-claude-chase-ai.html) | [Chase AI](https://www.youtube.com/watch?v=bs5dZr_g2NU) · [Ambitious prompts manual](https://az9713.github.io/ai-deep-dives/manuals/ambitious-prompts.html) |
 | [Previs in C++, render with HappyWan, fix it in post with code: RoboNuggets' three-step AI film loop on GPT-6.3 Astra](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-17/astra-cpp-cinematic-ai-videos-robonuggets.html) | [RoboNuggets](https://www.youtube.com/watch?v=UYVDOcW9WvE) |
 | [Theo's catch-up skill: one word that kills or revives a stale agent thread](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-17/theo-catch-up-skill-t3gg.html) | [Theo - t3.gg](https://www.youtube.com/watch?v=oOSVfJ3PUIs) |
 | [Muse Video 2 on a real face, voice and footage: Creator Magic's 15 tests and the 408-credit bill](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-17/muse-video-2-face-voice-creator-magic.html) | [Creator Magic](https://www.youtube.com/watch?v=QpdAcudxnKs) |
