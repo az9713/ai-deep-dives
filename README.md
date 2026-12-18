@@ -23,6 +23,7 @@ https://az9713.github.io/ai-deep-dives/
 
 | Page | Source |
 | --- | --- |
+| [Claude vs Gemini: Austin Marchese's five-round scorecard, prompts and fact checks](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-18/claude-vs-gemini-austin-marchese.html) | [Austin Marchese](https://www.youtube.com/watch?v=uUwJFE2LrXo) |
 | [Gemini 4 Helium under load: Bijan Bowen runs Google's new Flash model through eight agentic builds](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-18/gemini-4-helium-tests-bijan-bowen.html) | [Bijan Bowen](https://www.youtube.com/watch?v=Nw4ZmqaaeTg) |
 | [Santa vs. the monster in HappyWan 4K: Higgsfield Animation's full action scene, every prompt](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-18/happywan-4k-action-scene-higgsfield.html) | [Higgsfield Animation](https://www.youtube.com/watch?v=Bp54xQIiUFY) |
 | [Kling 4.5 for AI anime: Dan Kieft's Claude-skill prompting workflow and a three-model shootout](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-18/kling-4-5-ai-animation-dan-kieft.html) | [Dan Kieft](https://www.youtube.com/watch?v=ytdJGdKAE7c) |
