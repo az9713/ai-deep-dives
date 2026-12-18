@@ -1,6 +1,17 @@
 [
  {
   "date": "2026-12-18",
+  "title": "Seedance 2.6 tested: Brock Mesarich's four Claude-written film scenes and a cost shootout vs Seedance 2.5 and Muse 2",
+  "creator": "Brock Mesarich",
+  "video_ids": [
+   "Om3zxVWH_xI"
+  ],
+  "page": "2026-12/2026-12-18/seedance-2-6-tests-brock-mesarich.html",
+  "source_url": "",
+  "page_url": "https://az9713.github.io/ai-deep-dives/2026-12/2026-12-18/seedance-2-6-tests-brock-mesarich.html"
+ },
+ {
+  "date": "2026-12-18",
   "title": "Eight new Claude features, RoboNuggets edition: quick write, profiles, Explore, widgets, voice, Duet and projects",
   "creator": "RoboNuggets",
   "video_ids": [
@@ -152,6 +163,17 @@
   "page": "2026-12/2026-12-18/vibe-coding-entertainment-twitch-matthew-berman.html",
   "source_url": "",
   "page_url": "https://az9713.github.io/ai-deep-dives/2026-12/2026-12-18/vibe-coding-entertainment-twitch-matthew-berman.html"
+ },
+ {
+  "date": "2026-12-18",
+  "title": "Seedance 2.6 tested: Brock Mesarich's four Claude-written film scenes and a cost shootout vs Seedance 2.5 and Muse 2 · AI Deep Dives",
+  "creator": "",
+  "video_ids": [
+   "Om3zxVWH_xI"
+  ],
+  "page": "2026-12/2026-12-18/final.html",
+  "not_in_index": true,
+  "page_url": "https://az9713.github.io/ai-deep-dives/2026-12/2026-12-18/final.html"
  },
  {
   "date": "2026-12-17",

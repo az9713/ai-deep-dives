@@ -23,6 +23,7 @@ https://az9713.github.io/ai-deep-dives/
 
 | Page | Source |
 | --- | --- |
+| [Seedance 2.6 tested: Brock Mesarich's four Claude-written film scenes and a cost shootout vs Seedance 2.5 and Muse 2](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-18/seedance-2-6-tests-brock-mesarich.html) | [Brock Mesarich](https://www.youtube.com/watch?v=Om3zxVWH_xI) |
 | [Eight new Claude features, RoboNuggets edition: quick write, profiles, Explore, widgets, voice, Duet and projects](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-18/claude-8-new-features-robonuggets.html) | [RoboNuggets](https://www.youtube.com/watch?v=QQBEzI00z1U) |
 | [Turn Grok Bot into a growth team: The Boring Marketer's one-key setup, eval loop and live ad-spy demo](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-18/grok-bot-marketing-team-isenberg-boring-marketer.html) | [Greg Isenberg](https://www.youtube.com/watch?v=d-M1mV0rUmc) |
 | [Claude vs Gemini: Austin Marchese's five-round scorecard, prompts and fact checks](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-18/claude-vs-gemini-austin-marchese.html) | [Austin Marchese](https://www.youtube.com/watch?v=uUwJFE2LrXo) |
