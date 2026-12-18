@@ -1,6 +1,17 @@
 [
  {
   "date": "2026-12-18",
+  "title": "Gemini 4 Helium under load: Bijan Bowen runs Google's new Flash model through eight agentic builds",
+  "creator": "Bijan Bowen",
+  "video_ids": [
+   "Nw4ZmqaaeTg"
+  ],
+  "page": "2026-12/2026-12-18/gemini-4-helium-tests-bijan-bowen.html",
+  "source_url": "",
+  "page_url": "https://az9713.github.io/ai-deep-dives/2026-12/2026-12-18/gemini-4-helium-tests-bijan-bowen.html"
+ },
+ {
+  "date": "2026-12-18",
   "title": "Santa vs. the monster in HappyWan 4K: Higgsfield Animation's full action scene, every prompt",
   "creator": "Higgsfield Animation",
   "video_ids": [
@@ -315,6 +326,50 @@
   "page": "2026-12/2026-12-17/astra-11-wildest-uses-eric-michaud.html",
   "source_url": "",
   "page_url": "https://az9713.github.io/ai-deep-dives/2026-12/2026-12-17/astra-11-wildest-uses-eric-michaud.html"
+ },
+ {
+  "date": "2026-12-17",
+  "title": "Amazon Ergo 1.0 — Coding benchmark deep dive",
+  "creator": "",
+  "video_ids": [
+   "19AtPWz66ug"
+  ],
+  "page": "amazon-ergo-ai-coding-benchmark.html",
+  "not_in_index": true,
+  "page_url": "https://az9713.github.io/ai-deep-dives/amazon-ergo-ai-coding-benchmark.html"
+ },
+ {
+  "date": "2026-12-17",
+  "title": "Amazon Ergo vs Kimi K3.1 Pro — Chase AI deep dive",
+  "creator": "",
+  "video_ids": [
+   "UVVnhrg3ErM"
+  ],
+  "page": "amazon-ergo-vs-kimi-k3-1-pro-chase-ai.html",
+  "not_in_index": true,
+  "page_url": "https://az9713.github.io/ai-deep-dives/amazon-ergo-vs-kimi-k3-1-pro-chase-ai.html"
+ },
+ {
+  "date": "2026-12-17",
+  "title": "Ambitious Agent Engineering — Ben Davis",
+  "creator": "",
+  "video_ids": [
+   "eIF1WPpm1bw"
+  ],
+  "page": "ben-davis-ambitious-agent-engineering.html",
+  "not_in_index": true,
+  "page_url": "https://az9713.github.io/ai-deep-dives/ben-davis-ambitious-agent-engineering.html"
+ },
+ {
+  "date": "2026-12-17",
+  "title": "Grok Bot — Agent Engineering Deep Dive",
+  "creator": "",
+  "video_ids": [
+   "wyM8cSv85hk"
+  ],
+  "page": "grok-bot-agent-engineering-deep-dive.html",
+  "not_in_index": true,
+  "page_url": "https://az9713.github.io/ai-deep-dives/grok-bot-agent-engineering-deep-dive.html"
  },
  {
   "date": "2026-12-16",
@@ -810,50 +865,6 @@
   "page": "2026-12/2026-12-15/xqc-ai-prompting-matthew-berman.html",
   "source_url": "",
   "page_url": "https://az9713.github.io/ai-deep-dives/2026-12/2026-12-15/xqc-ai-prompting-matthew-berman.html"
- },
- {
-  "date": "2026-12-15",
-  "title": "Amazon Ergo 1.0 — Coding benchmark deep dive",
-  "creator": "",
-  "video_ids": [
-   "19AtPWz66ug"
-  ],
-  "page": "amazon-ergo-ai-coding-benchmark.html",
-  "not_in_index": true,
-  "page_url": "https://az9713.github.io/ai-deep-dives/amazon-ergo-ai-coding-benchmark.html"
- },
- {
-  "date": "2026-12-15",
-  "title": "Amazon Ergo vs Kimi K3.1 Pro — Chase AI deep dive",
-  "creator": "",
-  "video_ids": [
-   "UVVnhrg3ErM"
-  ],
-  "page": "amazon-ergo-vs-kimi-k3-1-pro-chase-ai.html",
-  "not_in_index": true,
-  "page_url": "https://az9713.github.io/ai-deep-dives/amazon-ergo-vs-kimi-k3-1-pro-chase-ai.html"
- },
- {
-  "date": "2026-12-15",
-  "title": "Ambitious Agent Engineering — Ben Davis",
-  "creator": "",
-  "video_ids": [
-   "eIF1WPpm1bw"
-  ],
-  "page": "ben-davis-ambitious-agent-engineering.html",
-  "not_in_index": true,
-  "page_url": "https://az9713.github.io/ai-deep-dives/ben-davis-ambitious-agent-engineering.html"
- },
- {
-  "date": "2026-12-15",
-  "title": "Grok Bot — Agent Engineering Deep Dive",
-  "creator": "",
-  "video_ids": [
-   "wyM8cSv85hk"
-  ],
-  "page": "grok-bot-agent-engineering-deep-dive.html",
-  "not_in_index": true,
-  "page_url": "https://az9713.github.io/ai-deep-dives/grok-bot-agent-engineering-deep-dive.html"
  },
  {
   "date": "2026-12-14",
