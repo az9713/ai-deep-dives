@@ -23,6 +23,7 @@ https://az9713.github.io/ai-deep-dives/
 
 | Page | Source |
 | --- | --- |
+| [Four bets for 2027: Cole Medin on software factories, one orchestrator, Skydive and the frontier gap](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-18/succeed-with-ai-2027-four-bets-cole-medin.html) | [Cole Medin](https://www.youtube.com/watch?v=y8nmX6CG4CM) |
 | [Is GPT-6.3 Astra a spy? Better Stack's handwriting, keystroke, lip and phone tests against Claude Fable 5.2](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-18/gpt-6-3-spy-tests-better-stack.html) | [Better Stack](https://www.youtube.com/watch?v=1-khcO1reIM) |
 | [Gemini 4 Helium on Arena: Peter Gostev's first impressions, every test and cost](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-18/gemini-4-helium-first-impressions-arena.html) | [Arena](https://www.youtube.com/watch?v=RaQvDrSFJ-k) |
 | [Show it, don't type it: Nate B. Jones on GPT-6.3 Astra, Persistent mode and the 10x prompt](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-18/astra-6-3-show-dont-type-nate-b-jones.html) | [Nate B. Jones](https://www.youtube.com/watch?v=twty0G3RHGc) · [Substack](https://natesnewsletter.substack.com/p/gpt-6-3-astra-review) |
