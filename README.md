@@ -23,6 +23,7 @@ https://az9713.github.io/ai-deep-dives/
 
 | Page | Source |
 | --- | --- |
+| [Edit video by talking to GPT-6.3 Astra: Riley Brown's eight-step playbook](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-18/astra-video-editing-eight-things-riley-brown.html) | [Riley Brown](https://www.youtube.com/watch?v=uKhoC9S5zMs) |
 | [Vibe coding as a spectator sport: xQc, Asmongold and the swarm prompt](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-18/vibe-coding-entertainment-twitch-matthew-berman.html) | [Matthew Berman](https://www.youtube.com/watch?v=b4uvP8CrK6o) |
 
 ### 2026-12-17
