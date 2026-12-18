@@ -23,6 +23,7 @@ https://az9713.github.io/ai-deep-dives/
 
 | Page | Source |
 | --- | --- |
+| [Show it, don't type it: Nate B. Jones on GPT-6.3 Astra, Persistent mode and the 10x prompt](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-18/astra-6-3-show-dont-type-nate-b-jones.html) | [Nate B. Jones](https://www.youtube.com/watch?v=twty0G3RHGc) · [Substack](https://natesnewsletter.substack.com/p/gpt-6-3-astra-review) |
 | [GPT-6.3 Astra Persistent mode for Unreal games: Chong-U's five rules, prompts and receipts](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-18/astra-persistent-mode-unreal-games-chong-u.html) | [Chong-U](https://www.youtube.com/watch?v=EUYag9gOvFU) |
 | [Frontend system design for AI-built apps: Eric Tech's seven lessons and one rules file](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-18/frontend-system-design-seven-lessons-eric-tech.html) | [Eric Tech](https://www.youtube.com/watch?v=AZbMCi57VBM) |
 | [Edit video by talking to GPT-6.3 Astra: Riley Brown's eight-step playbook](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-18/astra-video-editing-eight-things-riley-brown.html) | [Riley Brown](https://www.youtube.com/watch?v=uKhoC9S5zMs) |
