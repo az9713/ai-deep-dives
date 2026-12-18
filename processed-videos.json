@@ -1,6 +1,26 @@
 [
  {
   "date": "2026-12-17",
+  "title": "Muse Video 2 at 8 cents a second: AI Samson's stress tests, the real 7x price gap, and two directing prompts",
+  "creator": "AI Samson",
+  "video_ids": [
+   "VsXlS8TGEqk"
+  ],
+  "page": "2026-12/2026-12-17/muse-video-2-eight-cents-ai-samson.html",
+  "source_url": "",
+  "page_url": "https://az9713.github.io/ai-deep-dives/2026-12/2026-12-17/muse-video-2-eight-cents-ai-samson.html"
+ },
+ {
+  "date": "2026-12-17",
+  "title": "Reconcile with the world first: how a solo dev resumes agent tasks without trusting stale memory",
+  "creator": "Field guide",
+  "video_ids": [],
+  "page": "2026-12/2026-12-17/reconcile-with-the-world-solo-dev.html",
+  "source_url": "",
+  "page_url": "https://az9713.github.io/ai-deep-dives/2026-12/2026-12-17/reconcile-with-the-world-solo-dev.html"
+ },
+ {
+  "date": "2026-12-17",
   "title": "Ask for 100x, not \"faster\": Chase AI's ambitious prompting, tested on his video editor",
   "creator": "Chase AI",
   "video_ids": [
