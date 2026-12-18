@@ -1,0 +1,591 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="un-page" content="reconcile-with-the-world-solo-dev">
+<title>Reconcile with the world first: resuming agent tasks in a solo dev setup | AI Deep Dives</title>
+<style>
+:root{color-scheme:dark;--bg:#101518;--panel:#192125;--ink:#f0f3ef;--dim:#b2c0c3;--sea:#78e6c7;--gold:#ffc178;--red:#ff8f8f;--line:#364248}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,sans-serif}
+main,nav{width:min(1020px,92%);margin:auto}nav{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:20px 0;border-bottom:1px solid var(--line);font-size:.9rem}nav b{margin-right:auto}nav a{text-decoration:none}
+header{padding:48px 0 28px}h1,h2,h3,p{margin:0 0 16px}h1,h2{letter-spacing:-.04em;line-height:1.1}h1{font-size:clamp(2.4rem,5.5vw,4.4rem)}h2{font-size:clamp(1.7rem,3.6vw,2.4rem)}h3{font-size:1.2rem;line-height:1.3}
+header p{font-size:1.18rem;max-width:780px;color:var(--dim)}a{color:var(--sea);text-underline-offset:4px}a:hover{color:#fff}
+.tag{font:600 .8rem/1.5 ui-monospace,monospace;letter-spacing:.06em;color:var(--sea);text-transform:uppercase;display:block;margin-bottom:12px}
+section{border-top:1px solid var(--line);padding:34px 0;scroll-margin-top:10px}.green{color:var(--sea)}.gold{color:var(--gold)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:20px 0}.grid2{grid-template-columns:1fr 1fr}
+article{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px;min-width:0}article p:last-child{margin-bottom:0}
+article.drop{border-top:3px solid var(--red)}article.cont{border-top:3px solid var(--sea)}article.replan{border-top:3px solid var(--gold)}
+.note,small{font-size:.94rem;color:var(--dim)}table{border-collapse:collapse;width:100%}th,td{padding:11px 12px 11px 0;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{color:var(--dim);font-size:.86rem}td code{font-size:.85rem}.scroll{overflow:auto}
+code{font:.9em ui-monospace,Consolas,monospace;color:var(--gold)}
+.file{margin:18px 0 26px;border:1px solid var(--line);border-radius:12px;overflow:hidden}.file .bar{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#0b1012;padding:8px 14px;font:600 .85rem ui-monospace,monospace;color:var(--sea)}
+.file pre{margin:0;padding:16px;overflow:auto;background:#0d1214;font:.84rem/1.5 ui-monospace,Consolas,monospace;color:#dfe7e3;max-height:560px}
+button{cursor:pointer;background:transparent;padding:4px 10px;color:var(--sea);border:1px solid #558e83;border-radius:7px;font:600 .78rem ui-monospace,monospace}button:hover{background:#273937}
+aside{margin:22px 0;padding:18px 22px;border-left:3px solid var(--gold);background:#251f1b;border-radius:0 10px 10px 0}aside h3{color:var(--gold)}
+.steps{list-style:none;counter-reset:s;padding:0}.steps>li{position:relative;counter-increment:s;padding:16px 0 6px 56px;border-top:1px solid var(--line)}.steps>li:before{content:counter(s,decimal-leading-zero);position:absolute;left:0;top:15px;font:600 1.35rem monospace;color:var(--gold)}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:18px 0;font:600 .9rem ui-monospace,monospace}.flow span{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 12px}.flow i{color:var(--dim);font-style:normal}
+blockquote{margin:0 0 16px;border-left:3px solid var(--sea);padding-left:18px;font:1.2rem/1.55 Georgia,serif}
+@media(max-width:760px){.grid,.grid2{grid-template-columns:1fr}body{font-size:16px}.steps>li{padding-left:36px}.steps>li:before{font-size:1.05rem}}
+@media print{body{background:#fff;color:#000;--ink:#000;--panel:#fff;--dim:#333}nav,button{display:none}.file pre{max-height:none;background:#fff;color:#000}}
+</style></head><body>
+<nav><b><a href="../../index.html">&larr; AI Deep Dives</a> &nbsp;/&nbsp; Field guide</b><a href="#meaning">Meaning</a><a href="#worlds">Six worlds</a><a href="#build">Build it</a><a href="#files">Files</a><a href="#principle">Principle</a><a href="#bigger">Bigger idea</a><a href="#sources">Sources</a></nav>
+<main>
+<header>
+<span class="tag">Agent workflow &nbsp;/&nbsp; Solo dev setup &nbsp;/&nbsp; 17 Dec 2026</span>
+<h1>Reconcile with<br><span class="green">the world first</span></h1>
+<p>Before an agent resumes a long-running task, diff its snapshot of the world against reality, then decide: drop it, rebase and continue, or re-plan. A version-control merge for intent, not just code.</p>
+<p class="note">Inspired by <a href="theo-catch-up-skill-t3gg.html">Theo's catch-up skill</a> (t3.gg, same day). Theo's skill checks live GitHub and main before it recaps a stale thread, and over half the threads he sends it to simply vanish. This page turns that pattern into something you can drop into your own repos: a state file, two skills and a hook script. The script was tested on a sample repo before publishing; the skill and hook formats were checked against the official Claude Code docs.</p>
+</header>
+
+<section id="meaning">
+<span class="tag">01 &nbsp;/&nbsp; What it means</span>
+<h2>Your agent's context is a snapshot</h2>
+<p>An agent's context is a picture of the world from the moment it last ran. When you come back hours or days later, your repo, dependencies, data, services and even your own priorities may have moved on. Resuming from memory means the agent optimizes against a world that no longer exists.</p>
+<p>Reconciling means you diff the snapshot against reality <em>before</em> doing any work, then choose one of three paths.</p>
+<div class="grid">
+<article class="drop"><h3>Drop</h3><p>The work is obsolete, solved elsewhere, or no longer wanted. Clean up what it left running, archive the branch, log why.</p></article>
+<article class="cont"><h3>Rebase and continue</h3><p>Still wanted, still valid. Rebase onto main, rerun the tests, give a short recap and the one next step.</p></article>
+<article class="replan"><h3>Re-plan</h3><p>The goal survives but the plan doesn't: an assumption broke, main moved under you, or the API changed. Rewrite the plan before writing code.</p></article>
+</div>
+<blockquote>Think of it as a version-control merge for intent, not just code.</blockquote>
+</section>
+
+<section id="worlds">
+<span class="tag">02 &nbsp;/&nbsp; What the "world" is</span>
+<h2>In a solo setup, six things drift</h2>
+<div class="scroll"><table>
+<tr><th>#</th><th>World</th><th>What drifts</th><th>Cheap check</th></tr>
+<tr><td>1</td><td><b>Git</b></td><td>Your branch vs main, commits since the last session, uncommitted changes, whether another session or worktree touched the same files.</td><td><code>git fetch</code>, <code>git log &lt;base&gt;..origin/main</code>, <code>git diff --stat &lt;base&gt; origin/main -- &lt;touched&gt;</code>, <code>git worktree list</code></td></tr>
+<tr><td>2</td><td><b>Environment</b></td><td>Lockfile drift, Python/Node versions, changed env vars or keys, a moved model ID or API version. This one bites hard in AI work.</td><td>Hash the lockfiles and compare with the recorded hash; print runtime versions.</td></tr>
+<tr><td>3</td><td><b>Runtime</b></td><td>Dev servers, containers or GPU jobs still running from last time, ports in use, orphaned temp files.</td><td><code>kill -0 &lt;pid&gt;</code> for recorded PIDs; <code>ss -ltn</code> or <code>netstat -an</code> for recorded ports.</td></tr>
+<tr><td>4</td><td><b>Data and outputs</b></td><td>The dataset, cache or eval baseline changed. Is the last result still the latest?</td><td>Rerun the recorded smoke test or eval and compare with the recorded number.</td></tr>
+<tr><td>5</td><td><b>External</b></td><td>An upstream library release, an issue closed elsewhere, a deadline or decision that changed.</td><td>Check the PR or issue state; skim upstream changelogs for pinned packages.</td></tr>
+<tr><td>6</td><td><b>Intent</b></td><td>Is the original goal still wanted?</td><td>Ask. Only you know.</td></tr>
+</table></div>
+<p class="note">Intent is the one most people skip, and it is where most of Theo's threads died.</p>
+</section>
+
+<section id="build">
+<span class="tag">03 &nbsp;/&nbsp; How to implement it</span>
+<h2>Three layers</h2>
+<div class="flow"><span>session ends</span><i>&rarr;</i><span>/checkpoint writes STATE.md</span><i>&rarr;</i><span>&hellip; time passes, world moves &hellip;</span><i>&rarr;</i><span>SessionStart hook runs reconcile.sh</span><i>&rarr;</i><span>facts land in context</span><i>&rarr;</i><span>/reconcile decides</span></div>
+<ol class="steps">
+<li><h3>A state file the agent writes on exit</h3>
+<p>At the end of every session the agent writes <code>.agent/STATE.md</code>: the goal, the base commit SHA, files touched, processes started (with PIDs and ports), open questions and the next step. Without a snapshot there is nothing to diff against. The <a href="#f-checkpoint"><code>checkpoint</code> skill</a> writes it in a fixed format so a script can parse it; see the <a href="#f-state">template</a>.</p></li>
+<li><h3>A <code>reconcile</code> skill</h3>
+<p>In Claude Code a project skill lives at <code>.claude/skills/reconcile/SKILL.md</code> (or <code>~/.claude/skills/reconcile/SKILL.md</code> for every project on the machine), and you can run it directly as <code>/reconcile</code>. Its body tells the agent to:</p>
+<ul>
+<li>Read STATE.md.</li>
+<li>Run <code>git fetch</code>, <code>git log &lt;base_sha&gt;..origin/main --stat</code> and <code>git diff &lt;base_sha&gt; --stat -- &lt;touched files&gt;</code>.</li>
+<li>Check the lockfile hash against the one in STATE, and look for leftover PIDs and ports.</li>
+<li>Rerun the smoke test or eval from STATE and compare with the recorded number.</li>
+<li>Answer four questions: still needed? already solved elsewhere? conflicts? stale assumptions?</li>
+<li>Output <b>DROP</b> (clean up processes, archive the branch, log why), <b>CONTINUE</b> (rebase, rerun tests, give a five-line recap and the next step) or <b>REPLAN</b>.</li>
+</ul>
+<p>The description should trigger on "catch up", "resume" and "where was I". The version <a href="#f-reconcile">below</a> embeds the script's output with the docs' <code>!`command`</code> syntax, so the facts are injected before the model reads a word of instructions.</p></li>
+<li><h3>Make it automatic</h3>
+<p>A Claude Code <code>SessionStart</code> hook runs a cheap script, <a href="#f-script"><code>reconcile.sh</code></a>, that only collects facts: git diff, lockfile hash, PIDs, how old STATE.md is. For SessionStart, the docs say Claude Code adds the hook's plain-text stdout as context, so every resumed session starts already holding the diff. Keep the script deterministic and let the model only judge. <b>Facts come from code, decisions from the LLM.</b></p></li>
+</ol>
+</section>
+
+<section id="files">
+<span class="tag">04 &nbsp;/&nbsp; Drop-in files</span>
+<h2>Five files for any repo</h2>
+<p>Layout, from the repo root:</p>
+<div class="file"><div class="bar"><span>layout</span></div><pre>.agent/STATE.md                      # written by /checkpoint, read by everything else (gitignored)
+.agent/LOG.md                        # one line per dropped task: what, when, why
+.claude/hooks/reconcile.sh           # fact collector, read-only
+.claude/skills/checkpoint/SKILL.md   # /checkpoint  - write the snapshot
+.claude/skills/reconcile/SKILL.md    # /reconcile   - diff, decide, act
+.claude/settings.json                # SessionStart hook wiring</pre></div>
+
+<h3 id="f-state">1. <code>.agent/STATE.md</code> template</h3>
+<p>The front matter is machine-read by <code>reconcile.sh</code>; the body is for the model and for you. List assumptions explicitly, because they go stale first.</p>
+<div class="file"><div class="bar"><span>.agent/STATE.md</span><button data-copy>Copy</button></div><pre>---
+goal: &quot;Add streaming output to the eval runner&quot;
+branch: feat/stream-evals
+base_sha: 0000000
+updated: 2026-12-17T21:40:00-08:00
+touched: evals/runner.py evals/report.py
+lockfiles: uv.lock package-lock.json
+lockfile_hash: none
+pids: none
+ports: 5173 8000
+smoke: &quot;pytest -q tests/smoke&quot;
+baseline: &quot;14 passed&quot;
+---
+
+## Why this exists
+One or two sentences: the problem, and who or what asked for it.
+
+## Done so far
+- Runner yields results per item (commit 3f9a2c1).
+
+## Assumptions I am relying on
+- Model ID `claude-sonnet-5-5` is still the default in config.toml.
+- Dataset `data/evals_v3.jsonl` has 412 rows.
+
+## Open questions
+- Should partial results be written to disk on Ctrl+C?
+
+## Next step
+Wire the streamed results into report.py and rerun the smoke test.</pre></div>
+
+<h3 id="f-checkpoint">2. <code>checkpoint</code> skill</h3>
+<div class="file"><div class="bar"><span>.claude/skills/checkpoint/SKILL.md</span><button data-copy>Copy</button></div><pre>---
+name: checkpoint
+description: Write .agent/STATE.md so the next session can reconcile against it. Use when the user says checkpoint, wrap up, stop for today or hand off, and before ending any long-running task.
+allowed-tools:
+  - Bash(git *)
+  - Write
+---
+
+# Checkpoint this task
+
+Write `.agent/STATE.md` using the front matter keys below exactly, because `reconcile.sh` parses them.
+
+- goal: one line, in the user&#x27;s words
+- branch: `git branch --show-current`
+- base_sha: `git merge-base HEAD origin/main`, short form
+- updated: current local time, ISO 8601
+- touched: files this task changed, space separated (`git diff --name-only origin/main...HEAD` plus uncommitted)
+- lockfiles: the lockfiles this repo uses, space separated
+- lockfile_hash: first 16 hex chars of `cat &lt;lockfiles&gt; | sha256sum`
+- pids: processes you started and left running, or `none`
+- ports: ports those processes listen on, or `none`
+- smoke: the one command that proves the work still runs
+- baseline: its last result
+
+Then the body sections: Why this exists, Done so far, Assumptions I am relying on, Open questions, Next step.
+List assumptions explicitly: they are what goes stale first.
+Keep it under 60 lines. Commit nothing; STATE.md is local working state (add `.agent/` to `.gitignore`).</pre></div>
+
+<h3 id="f-reconcile">3. <code>reconcile</code> skill</h3>
+<div class="file"><div class="bar"><span>.claude/skills/reconcile/SKILL.md</span><button data-copy>Copy</button></div><pre>---
+name: reconcile
+description: Reconcile a resumed task with the real world before doing any work. Use when the user says catch up, resume, where was I, pick this back up, or continue, or when the session-start facts say the task is over its staleness budget.
+allowed-tools:
+  - Bash(bash .claude/hooks/reconcile.sh)
+  - Bash(git *)
+  - Read
+---
+
+# Reconcile with the world first
+
+Your memory of this task is the least reliable source in the room.
+Never rebuild the state of the world from the conversation transcript.
+Verify against ground truth, then decide.
+
+## Facts (collected by script just now)
+
+!`bash .claude/hooks/reconcile.sh`
+
+## Steps
+
+1. Read `.agent/STATE.md` in full: goal, assumptions, open questions, next step.
+2. Check what the script cannot see:
+   - Run the smoke test named in STATE.md and compare with the recorded baseline.
+   - For every line under &quot;Assumptions I am relying on&quot;, check it is still true (model IDs, API versions, dataset sizes, config values).
+   - If a PR exists for the branch, check whether it is open, merged or closed, and whether someone else already fixed the same thing.
+3. Answer four questions, one line each, with the evidence:
+   - Still needed? Does the goal still matter to the user?
+   - Already solved elsewhere? A merged PR, an upstream release, a teammate&#x27;s commit.
+   - Conflicts? Main changed the files this task touched.
+   - Stale assumptions? Anything in STATE.md that is no longer true.
+4. Choose exactly one verdict and act on it:
+   - **DROP**: stop the leftover PIDs listed in STATE.md (only those), archive the branch as `archive/&lt;branch&gt;`, append one line to `.agent/LOG.md` saying why, and delete `.agent/STATE.md`.
+   - **CONTINUE**: rebase on main, rerun the smoke test, then give a recap of at most five lines (what it is, where it stands, what is left, the one next step) and wait for a go.
+   - **REPLAN**: the goal survives but the plan does not. Write the new plan into STATE.md and ask the user to confirm it before writing code.
+5. If the intent question is unclear, ask the user. Do not guess intent.
+
+Never delete branches, force-push or kill processes that STATE.md did not record.</pre></div>
+<p class="note">Per the docs, outside auto mode a <code>!`command`</code> line aborts the skill if its permission check is anything but allow, so the script is pre-approved in <code>allowed-tools</code>. The path is relative: start Claude Code from the repo root.</p>
+
+<h3 id="f-script">4. <code>reconcile.sh</code> fact collector</h3>
+<p>Read-only by design: it never changes files, branches or processes. Written for Linux, macOS and Git Bash on Windows, and tested on Linux (it falls back between <code>sha256sum</code>/<code>shasum</code>, GNU/BSD <code>stat</code>, and <code>ss</code>/<code>netstat</code>). Two staleness budgets are set by environment variables. On Windows, <code>kill -0</code> in Git Bash only sees processes started from that shell, so record native PIDs with care or check them with <code>tasklist</code>.</p>
+<div class="file"><div class="bar"><span>.claude/hooks/reconcile.sh</span><button data-copy>Copy</button></div><pre>#!/usr/bin/env bash
+# reconcile.sh - collect FACTS about how the world moved since .agent/STATE.md was written.
+# Read-only: it never changes files, branches or processes. The model does the judging.
+# Used two ways: as a SessionStart hook (stdout becomes context) and inside the /reconcile skill.
+set -u
+cd &quot;${CLAUDE_PROJECT_DIR:-.}&quot; || exit 0
+STATE=&quot;.agent/STATE.md&quot;
+MAX_AGE_H=&quot;${RECONCILE_MAX_AGE_H:-12}&quot;     # staleness budget: hours
+MAX_BEHIND=&quot;${RECONCILE_MAX_BEHIND:-20}&quot;   # staleness budget: commits on main
+MAIN=&quot;${RECONCILE_MAIN:-origin/main}&quot;
+
+field() { sed -n &#x27;/^---$/,/^---$/p&#x27; &quot;$STATE&quot; | sed -n &quot;s/^$1: *//p&quot; | head -1 | tr -d &#x27;&quot;&#x27;; }
+hash_files() {
+  local f have=&quot;&quot;; for f in &quot;$@&quot;; do [ -f &quot;$f&quot; ] &amp;&amp; have=&quot;$have $f&quot;; done
+  [ -z &quot;$have&quot; ] &amp;&amp; { echo none; return; }
+  cat $have | { sha256sum 2&gt;/dev/null || shasum -a 256; } | cut -c1-16
+}
+mtime() { stat -c %Y &quot;$1&quot; 2&gt;/dev/null || stat -f %m &quot;$1&quot;; }
+
+if [ ! -f &quot;$STATE&quot; ]; then
+  echo &quot;RECONCILE: no $STATE in this repo. Nothing to diff against; treat this as a fresh start.&quot;
+  exit 0
+fi
+
+echo &quot;=== RECONCILE FACTS (collected by script, not recalled) ===&quot;
+age_h=$(( ( $(date +%s) - $(mtime &quot;$STATE&quot;) ) / 3600 ))
+echo &quot;STATE.md age: ${age_h} h (budget ${MAX_AGE_H} h)&quot;
+echo &quot;Goal on file: $(field goal)&quot;
+
+# 1. Git
+if git rev-parse --git-dir &gt;/dev/null 2&gt;&amp;1; then
+  git fetch --quiet origin 2&gt;/dev/null || echo &quot;git fetch failed (offline?) - remote facts may be stale&quot;
+  base=$(field base_sha); branch=$(field branch)
+  echo &quot;Branch on file: $branch | current: $(git branch --show-current)&quot;
+  if git cat-file -e &quot;$base^{commit}&quot; 2&gt;/dev/null; then
+    behind=$(git rev-list --count &quot;$base..$MAIN&quot; 2&gt;/dev/null || echo &quot;?&quot;)
+    echo &quot;Commits on $MAIN since base $base: $behind (budget $MAX_BEHIND)&quot;
+    git log --oneline -n 15 &quot;$base..$MAIN&quot; 2&gt;/dev/null | sed &#x27;s/^/  main: /&#x27;
+    touched=$(field touched)
+    if [ -n &quot;$touched&quot; ]; then
+      echo &quot;Main also changed these touched files:&quot;
+      git diff --stat &quot;$base&quot; &quot;$MAIN&quot; -- $touched 2&gt;/dev/null | sed &#x27;s/^/  /&#x27;
+    fi
+    gone=$(git branch -r --list &quot;origin/$branch&quot; | wc -l | tr -d &#x27; &#x27;)
+    [ &quot;$gone&quot; = &quot;0&quot; ] &amp;&amp; echo &quot;Remote branch origin/$branch is GONE (merged and deleted, or never pushed).&quot;
+    git branch -r --merged &quot;$MAIN&quot; 2&gt;/dev/null | grep -q &quot;origin/$branch$&quot; &amp;&amp; echo &quot;origin/$branch is already merged into $MAIN.&quot;
+  else
+    echo &quot;base_sha &#x27;$base&#x27; not found locally (rebased away or typo).&quot;
+  fi
+  dirty=$(git status --porcelain | wc -l | tr -d &#x27; &#x27;)
+  echo &quot;Uncommitted changes: $dirty file(s)&quot;
+  git worktree list 2&gt;/dev/null | sed -n &#x27;2,$s/^/  other worktree: /p&#x27;
+else
+  echo &quot;Not a git repo.&quot;
+fi
+
+# 2. Environment
+lf=$(field lockfiles)
+if [ -n &quot;$lf&quot; ]; then
+  now=$(hash_files $lf); was=$(field lockfile_hash)
+  [ &quot;$now&quot; = &quot;$was&quot; ] &amp;&amp; echo &quot;Lockfiles unchanged ($now)&quot; || echo &quot;Lockfiles CHANGED: was $was, now $now ($lf)&quot;
+fi
+command -v python &gt;/dev/null &amp;&amp; echo &quot;python: $(python --version 2&gt;&amp;1)&quot;
+command -v node   &gt;/dev/null &amp;&amp; echo &quot;node: $(node --version 2&gt;&amp;1)&quot;
+
+# 3. Runtime: leftovers from last session
+for p in $(field pids); do
+  [ &quot;$p&quot; = &quot;none&quot; ] &amp;&amp; continue
+  kill -0 &quot;$p&quot; 2&gt;/dev/null &amp;&amp; echo &quot;PID $p from last session is STILL RUNNING&quot; || echo &quot;PID $p is gone&quot;
+done
+for port in $(field ports); do
+  [ &quot;$port&quot; = &quot;none&quot; ] &amp;&amp; continue
+  if (ss -ltn 2&gt;/dev/null || netstat -an 2&gt;/dev/null) | grep -Eq &quot;[:.]$port[[:space:]].*(LISTEN|LISTENING)|[:.]$port[[:space:]]&quot;; then
+    echo &quot;Port $port is IN USE&quot;
+  else
+    echo &quot;Port $port is free&quot;
+  fi
+done
+
+# 4. Data and outputs: recorded baseline (the skill reruns the smoke test; the hook stays cheap)
+echo &quot;Smoke test on file: $(field smoke) | baseline: $(field baseline)&quot;
+
+# Verdict hint (facts only; the model decides DROP / CONTINUE / REPLAN)
+stale=no
+[ &quot;$age_h&quot; -ge &quot;$MAX_AGE_H&quot; ] &amp;&amp; stale=yes
+[ &quot;${behind:-0}&quot; != &quot;?&quot; ] &amp;&amp; [ &quot;${behind:-0}&quot; -ge &quot;$MAX_BEHIND&quot; ] &amp;&amp; stale=yes
+echo &quot;Over staleness budget: $stale&quot;
+[ &quot;$stale&quot; = yes ] &amp;&amp; echo &quot;Run /reconcile before doing any work on this task.&quot;
+exit 0</pre></div>
+
+<h3 id="f-settings">5. Hook wiring</h3>
+<p>Add to <code>.claude/settings.json</code> (project, committed) or <code>.claude/settings.local.json</code> (just you). <code>startup</code> fires on a new session, <code>resume</code> on <code>--resume</code>, <code>--continue</code> and <code>/resume</code>. <code>$CLAUDE_PROJECT_DIR</code> is set by Claude Code for hooks.</p>
+<div class="file"><div class="bar"><span>.claude/settings.json</span><button data-copy>Copy</button></div><pre>{
+  &quot;hooks&quot;: {
+    &quot;SessionStart&quot;: [
+      {
+        &quot;matcher&quot;: &quot;startup&quot;,
+        &quot;hooks&quot;: [
+          { &quot;type&quot;: &quot;command&quot;, &quot;command&quot;: &quot;bash \&quot;$CLAUDE_PROJECT_DIR/.claude/hooks/reconcile.sh\&quot;&quot; }
+        ]
+      },
+      {
+        &quot;matcher&quot;: &quot;resume&quot;,
+        &quot;hooks&quot;: [
+          { &quot;type&quot;: &quot;command&quot;, &quot;command&quot;: &quot;bash \&quot;$CLAUDE_PROJECT_DIR/.claude/hooks/reconcile.sh\&quot;&quot; }
+        ]
+      }
+    ]
+  }
+}</pre></div>
+
+<h3>What it prints: a test run</h3>
+<p>A sample repo where, since the checkpoint 20 hours ago, a teammate pushed three commits to main touching the same file, the lockfile changed, and one dev server from last session is still alive:</p>
+<div class="file"><div class="bar"><span>stdout &rarr; session context</span></div><pre>=== RECONCILE FACTS (collected by script, not recalled) ===
+STATE.md age: 20 h (budget 12 h)
+Goal on file: Add streaming output to the eval runner
+Branch on file: feat/stream-evals | current: feat/stream-evals
+Commits on origin/main since base fc70c71: 3 (budget 20)
+  main: 1f9584d teammate fix 3
+  main: 6beac3c teammate fix 2
+  main: 84929f6 teammate fix 1
+Main also changed these touched files:
+   evals/runner.py | 3 +++
+   1 file changed, 3 insertions(+)
+Remote branch origin/feat/stream-evals is GONE (merged and deleted, or never pushed).
+Uncommitted changes: 3 file(s)
+Lockfiles CHANGED: was 6d7ebc44c5bc2620, now a01c86ae2bffebf7 (uv.lock package-lock.json)
+python: Python 3.13.18
+node: v22.23.5
+PID 1126 is gone
+PID 41240 is gone
+Port 5173 is free
+Port 8000 is free
+Smoke test on file: pytest -q tests/smoke | baseline: 14 passed
+Over staleness budget: yes
+Run /reconcile before doing any work on this task.</pre></div>
+<p class="note">Every line is a fact the model would otherwise have to guess from its transcript. The verdict stays with the model and with you.</p>
+</section>
+
+<section id="principle">
+<span class="tag">05 &nbsp;/&nbsp; The key design principle</span>
+<h2>Never let the agent rebuild the world from its own transcript</h2>
+<p>Its memory is the least reliable source in the room, so verify against ground truth every time. The transcript tells you what the agent <em>believed</em>; git, the lockfile, the process table and the test result tell you what <em>is</em>.</p>
+<div class="grid grid2">
+<article><h3>Code collects</h3><p>Deterministic, cheap, same answer every time: commit counts, diffs, hashes, PIDs, ports, file age. Runs on every session start because it costs almost nothing.</p></article>
+<article><h3>The model judges</h3><p>Is this still needed? Is it solved elsewhere? Do the conflicts matter? Which assumption broke? These need reading and reasoning, so they go to the LLM, with the facts already in hand.</p></article>
+</div>
+</section>
+
+<section id="bigger">
+<span class="tag">06 &nbsp;/&nbsp; The bigger idea</span>
+<h2>Cache invalidation and event sourcing, for agents</h2>
+<p>This is the same problem as cache invalidation, and as event sourcing in distributed systems. STATE.md is your checkpoint; reconcile replays the events since then. Add a <b>staleness budget</b> (for example, auto-reconcile when STATE.md is over 12 h old or main moved more than N commits) and you have a self-healing loop. The script above implements exactly that with <code>RECONCILE_MAX_AGE_H</code> and <code>RECONCILE_MAX_BEHIND</code>.</p>
+<p>That is the foundation for running many agents in parallel without losing track of them, which is exactly Theo's 200-threads-a-day setup.</p>
+<aside><h3>Analyst notes: where to take it next</h3>
+<ul>
+<li><b>Treat assumptions as testable predicates.</b> Instead of prose ("model ID is X"), write each assumption as a one-line shell check that exits 0 when true (<code>grep -q 'claude-sonnet-5-5' config.toml</code>). Then reconcile.sh can evaluate them mechanically, and "stale assumptions" moves from the model's judgement into the fact column.</li>
+<li><b>Record the eval number, not just pass/fail.</b> For AI work the drift that matters is quantitative: a judge score moving from 0.81 to 0.74 after a provider update. Store the metric and a tolerance band in STATE.md and flag the delta.</li>
+<li><b>Make the hook cheaper than your attention.</b> If you run several worktrees, add a tiny loop that runs reconcile.sh in each one and prints a single line per task (age, commits behind, verdict hint). That is a solo version of Theo's inbox: the tasks over budget rise to the top, and the rest stay out of sight.</li>
+<li><b>Intent decays too.</b> Put an expiry on the goal itself (<code>review_by:</code> in the front matter). A task nobody has looked at in two weeks should default to a DROP proposal, not a CONTINUE.</li>
+</ul></aside>
+</section>
+
+<section id="sources">
+<span class="tag">Sources</span>
+<h2>Sources and checks</h2>
+<ul>
+<li><a href="theo-catch-up-skill-t3gg.html">Theo's catch-up skill: one word that kills or revives a stale agent thread</a> (this site), and Theo's public skill in <a href="https://github.com/t3dotgg/tstack/blob/main/skills/catch-up/SKILL.md">t3dotgg/tstack</a>.</li>
+<li><a href="https://code.claude.com/docs/en/skills">Claude Code docs: Skills</a>: project and personal skill locations, front matter fields (<code>name</code>, <code>description</code>, <code>allowed-tools</code>), <code>/skill-name</code> invocation, and <code>!`command`</code> output injection.</li>
+<li><a href="https://code.claude.com/docs/en/hooks">Claude Code docs: Hooks</a>: SessionStart matchers (<code>startup</code>, <code>resume</code>, <code>clear</code>, <code>compact</code>, <code>fork</code>), plain stdout added as context, <code>hookSpecificOutput.additionalContext</code> as the JSON alternative, <code>$CLAUDE_PROJECT_DIR</code>.</li>
+<li><code>reconcile.sh</code> was run against a sample repo (bare remote, teammate commits, changed lockfile, live and dead PIDs) on 18 Dec 2026 UTC; the output above is that run.</li>
+</ul>
+<p class="note">Why not write STATE.md from a SessionEnd hook? A hook has no idea what the goal or the next step was; only the agent does. So the snapshot is written by the <code>checkpoint</code> skill, and hooks are used only for what code does well: collecting facts.</p>
+</section>
+</main>
+<script>
+document.querySelectorAll('[data-copy]').forEach(function(b){b.addEventListener('click',function(e){e.stopPropagation();var t=b.closest('.file').querySelector('pre').innerText;navigator.clipboard.writeText(t).then(function(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1200)})})});
+</script>
+<!-- user-notes snippet v2 (draggable): paste just before </body>. Self-contained, no backend. -->
+<style id="un-style">
+  .un-layer { position: absolute; left: 0; top: 0; width: 0; height: 0; z-index: 9000; }
+  .un-note { position: absolute; width: 19rem; max-width: calc(100vw - 1.5rem); font: .88rem/1.45 system-ui, sans-serif; color: #1d1d1f; }
+  .un-pin { display: inline-flex; align-items: center; gap: .35rem; max-width: 19rem; padding: .15rem .55rem .15rem .4rem; background: #ffe27a; border: 1px solid #c9a227; border-radius: .9rem; box-shadow: 0 2px 6px rgba(0,0,0,.45); cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .un-pin { touch-action: none; user-select: none; }
+  .un-note.dragging { opacity: .85; z-index: 3; }
+  .un-note.dragging .un-pin { cursor: grabbing; box-shadow: 0 6px 16px rgba(0,0,0,.6); }
+  .un-pin b { background: #1d1d1f; color: #ffe27a; border-radius: .7rem; padding: 0 .4rem; font-size: .75rem; }
+  .un-pin span { overflow: hidden; text-overflow: ellipsis; }
+  .un-box { display: none; margin-top: .25rem; background: #fff8d6; border: 1px solid #c9a227; border-radius: .45rem; box-shadow: 0 6px 18px rgba(0,0,0,.5); padding: .45rem; }
+  .un-note.open .un-box { display: block; }
+  .un-note.open { z-index: 2; }
+  .un-box textarea { width: 100%; min-height: 6.5rem; resize: vertical; box-sizing: border-box; border: 1px solid #d8c27a; border-radius: .3rem; background: #fffdf0; color: #1d1d1f; font: inherit; padding: .35rem; }
+  .un-row { display: flex; align-items: center; gap: .35rem; margin-top: .35rem; flex-wrap: wrap; }
+  .un-row input { width: 4.2rem; font: inherit; padding: .1rem .3rem; border: 1px solid #d8c27a; border-radius: .25rem; background: #fffdf0; color: #1d1d1f; }
+  .un-row a { color: #0b6e63; }
+  .un-row .un-sp { flex: 1; }
+  .un-btn { font: .8rem system-ui, sans-serif; padding: .2rem .55rem; border-radius: .3rem; border: 1px solid #8a8a8a; background: #f2f2f2; color: #1d1d1f; cursor: pointer; }
+  .un-btn.primary { background: #1d1d1f; color: #ffe27a; border-color: #1d1d1f; }
+  .un-btn.danger { color: #b00020; }
+  .un-bar { position: fixed; right: .8rem; bottom: .8rem; z-index: 9500; display: flex; gap: .35rem; align-items: center; flex-wrap: wrap; justify-content: flex-end; max-width: calc(100vw - 1.6rem); padding: .4rem .5rem; background: rgba(18,30,48,.95); border: 1px solid #30425c; border-radius: .6rem; font: .8rem system-ui, sans-serif; color: #e9eff8; box-shadow: 0 4px 14px rgba(0,0,0,.5); }
+  .un-bar .un-status { color: #b3c0d1; margin: 0 .2rem; }
+  .un-bar .un-btn { background: #24354d; color: #e9eff8; border-color: #3d5370; }
+  .un-bar .un-btn.on { background: #ffe27a; color: #1d1d1f; border-color: #c9a227; }
+  .un-list { position: fixed; right: .8rem; bottom: 3.6rem; z-index: 9500; width: 22rem; max-width: calc(100vw - 1.6rem); max-height: 55vh; overflow: auto; background: #121e30; border: 1px solid #30425c; border-radius: .6rem; padding: .5rem .7rem; font: .85rem/1.4 system-ui, sans-serif; color: #e9eff8; display: none; }
+  .un-list.show { display: block; }
+  .un-list div { padding: .35rem 0; border-bottom: 1px solid #30425c; cursor: pointer; }
+  .un-list div:hover { color: #ffe27a; }
+  .un-hidden .un-layer { display: none; }
+  body.un-mode main { cursor: copy; }
+  body.un-mode main a, body.un-mode main button { cursor: pointer; }
+  @media print { .un-bar, .un-list { display: none; } }
+</style>
+<script id="un-data" type="application/json">{"notes":[]}</script>
+<script id="un-script">
+(() => {
+  const PAGE = (document.querySelector('meta[name="un-page"]') || {}).content || location.pathname.split('/').pop() || 'page';
+  const KEY = 'user-notes:' + PAGE;
+  const ROOT = document.querySelector('main') || document.body;
+  const BLOCKS = 'h1,h2,h3,h4,p,li,figure,pre,td,th,tr,.callout,.prompt,.card,table,ul,ol,section,div';
+  const $ = (t, c, p) => { const e = document.createElement(t); if (c) e.className = c; if (p) p.appendChild(e); return e; };
+  const fmt = s => { s = Math.max(0, Math.round(s)); const h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = String(s % 60).padStart(2, '0'); return h ? `${h}:${String(m).padStart(2, '0')}:${x}` : `${m}:${x}`; };
+  const parseTs = v => { v = (v || '').trim(); if (!v) return null; const p = v.split(':').map(Number); if (p.some(isNaN)) return null; return p.reduce((a, b) => a * 60 + b, 0); };
+  const vidUrl = (() => { const a = document.querySelector('a[href*="youtube.com/watch"]'); if (!a) return null; const u = new URL(a.href); u.searchParams.delete('t'); return u.toString(); })();
+
+  // ---- state: baked notes in the file, merged with this browser's localStorage ----
+  let baked = { notes: [] };
+  try { baked = JSON.parse(document.getElementById('un-data').textContent) || baked; } catch (e) {}
+  let local = null;
+  try { local = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
+  const state = { notes: [], deleted: [] };
+  const byId = new Map();
+  (baked.notes || []).forEach(n => byId.set(n.id, n));
+  if (local) {
+    state.deleted = local.deleted || [];
+    (local.notes || []).forEach(n => { const b = byId.get(n.id); if (!b || (n.updated || 0) >= (b.updated || 0)) byId.set(n.id, n); });
+    state.deleted.forEach(id => byId.delete(id));
+  }
+  state.notes = [...byId.values()];
+  let dirty = false, fileHandle = null;
+
+  // ---- anchoring: path of child indexes from ROOT to a block element, plus offset ----
+  const pathOf = el => { const p = []; while (el && el !== ROOT) { p.unshift([...el.parentElement.children].indexOf(el)); el = el.parentElement; } return p; };
+  const elOf = p => { let e = ROOT; for (const i of p || []) { if (!e.children[i]) break; e = e.children[i]; } return e; };
+  const nearestTs = el => { let best = null; for (const a of ROOT.querySelectorAll('a[href*="t="]')) { if (a.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING || a === el || el.contains(a)) { const m = /[?&]t=(\d+)/.exec(a.getAttribute('href')); if (m) best = +m[1]; } else break; } return best; };
+
+  // ---- UI ----
+  const layer = $('div', 'un-layer', document.body); layer.dataset.unUi = '';
+  const bar = $('div', 'un-bar', document.body); bar.dataset.unUi = '';
+  const list = $('div', 'un-list', document.body); list.dataset.unUi = '';
+  const mk = (label, title, fn, cls) => { const b = $('button', 'un-btn' + (cls ? ' ' + cls : ''), bar); b.textContent = label; b.title = title; b.onclick = fn; return b; };
+  const status = $('span', 'un-status', bar);
+  let mode = localStorage.getItem('user-notes:mode') !== 'off';
+  const modeBtn = mk('', 'Toggle click-to-add (N)', () => setMode(!mode));
+  const showBtn = mk('Hide', 'Hide or show all notes (H)', () => { document.body.classList.toggle('un-hidden'); showBtn.textContent = document.body.classList.contains('un-hidden') ? 'Show' : 'Hide'; });
+  mk('List', 'List all notes', () => { renderList(); list.classList.toggle('show'); });
+  mk('Save', 'Save a copy of this page with your notes inside (Ctrl+S)', () => saveFile(), 'on');
+  mk('Export', 'Download notes as JSON', exportJson);
+  mk('Import', 'Load notes from a JSON export', importJson);
+  function setMode(v) { mode = v; localStorage.setItem('user-notes:mode', v ? 'on' : 'off'); modeBtn.textContent = v ? 'Notes: on' : 'Notes: off'; modeBtn.classList.toggle('on', v); document.body.classList.toggle('un-mode', v); }
+  setMode(mode);
+  const setStatus = () => { status.textContent = `${state.notes.length} note${state.notes.length === 1 ? '' : 's'}` + (dirty ? ' · kept in this browser, not yet in a file' : ''); };
+
+  function persist() { dirty = true; try { localStorage.setItem(KEY, JSON.stringify({ notes: state.notes, deleted: state.deleted, at: Date.now() })); } catch (e) {} setStatus(); }
+
+  const views = new Map();
+  function place(n) {
+    const v = views.get(n.id); if (!v) return;
+    const el = elOf(n.anchor), r = el.getBoundingClientRect();
+    v.style.left = Math.min(Math.max(4, r.left + scrollX + n.dx * r.width), document.documentElement.clientWidth + scrollX - 40) + 'px';
+    v.style.top = (r.top + scrollY + Math.min(n.dy, Math.max(r.height, 0))) + 'px';
+  }
+  const placeAll = () => state.notes.forEach(place);
+
+  function render(n, open) {
+    const w = $('div', 'un-note', layer); views.set(n.id, w);
+    const pin = $('div', 'un-pin', w), num = $('b', '', pin), prev = $('span', '', pin);
+    const box = $('div', 'un-box', w), ta = $('textarea', '', box); ta.placeholder = 'Your note. Ctrl+Enter or Esc to close.';
+    const row = $('div', 'un-row', box);
+    const tsIn = $('input', '', row); tsIn.placeholder = 'm:ss'; tsIn.title = 'Video time for this note';
+    const tsLink = $('a', '', row); tsLink.target = '_blank'; tsLink.rel = 'noopener';
+    $('span', 'un-sp', row);
+    const del = $('button', 'un-btn danger', row); del.textContent = 'Delete';
+    const done = $('button', 'un-btn primary', row); done.textContent = 'Done';
+    const refresh = () => {
+      num.textContent = state.notes.indexOf(n) + 1;
+      prev.textContent = (n.ts != null ? '@' + fmt(n.ts) + ' ' : '') + (n.text.split('\n')[0] || '(empty)');
+      tsIn.value = n.ts != null ? fmt(n.ts) : '';
+      if (vidUrl && n.ts != null) { tsLink.href = vidUrl + '&t=' + n.ts + 's'; tsLink.textContent = 'open video'; } else { tsLink.removeAttribute('href'); tsLink.textContent = ''; }
+    };
+    ta.value = n.text;
+    ta.oninput = () => { n.text = ta.value; n.updated = Date.now(); refresh(); persist(); };
+    tsIn.onchange = () => { n.ts = parseTs(tsIn.value); n.updated = Date.now(); refresh(); persist(); };
+    const close = () => { w.classList.remove('open'); if (!n.text.trim()) remove(n); };
+    let drag = null, dragged = false;
+    pin.title = 'Click to open, drag to move';
+    pin.addEventListener('pointerdown', e => { if (e.button !== 0) return; const r = w.getBoundingClientRect(); drag = { x: e.clientX, y: e.clientY, ox: e.clientX - r.left, oy: e.clientY - r.top, moved: false }; pin.setPointerCapture(e.pointerId); });
+    pin.addEventListener('pointermove', e => {
+      if (!drag) return;
+      if (!drag.moved && Math.hypot(e.clientX - drag.x, e.clientY - drag.y) < 5) return;
+      drag.moved = true; w.classList.add('dragging');
+      w.style.left = (e.clientX - drag.ox + scrollX) + 'px'; w.style.top = (e.clientY - drag.oy + scrollY) + 'px';
+    });
+    const endDrag = e => {
+      if (!drag) return; const d = drag; drag = null; w.classList.remove('dragging');
+      if (!d.moved) return;
+      dragged = true; setTimeout(() => dragged = false, 0);
+      const x = e.clientX - d.ox, y = e.clientY - d.oy;
+      layer.style.display = 'none'; let el = document.elementFromPoint(Math.max(1, x + 2), Math.max(1, y + 2)); layer.style.display = '';
+      el = el && ROOT.contains(el) ? (el.closest(BLOCKS) || ROOT) : ROOT;
+      if (!ROOT.contains(el)) el = ROOT;
+      const r = el.getBoundingClientRect();
+      n.anchor = pathOf(el); n.dx = r.width ? Math.min(Math.max((x - r.left) / r.width, 0), 1) : 0; n.dy = Math.max(0, y - r.top); n.updated = Date.now();
+      place(n); persist();
+    };
+    pin.addEventListener('pointerup', endDrag);
+    pin.addEventListener('pointercancel', endDrag);
+    pin.onclick = e => { e.stopPropagation(); if (dragged) return; const o = !w.classList.contains('open'); layer.querySelectorAll('.un-note.open').forEach(x => x !== w && x.classList.remove('open')); w.classList.toggle('open', o); if (o) ta.focus(); };
+    done.onclick = close;
+    del.onclick = () => { if (!n.text.trim() || confirmDelete()) remove(n); };
+    ta.onkeydown = e => { if (e.key === 'Escape' || (e.key === 'Enter' && (e.ctrlKey || e.metaKey))) { e.preventDefault(); close(); } };
+    w.addEventListener('click', e => e.stopPropagation());
+    w._refresh = refresh; refresh(); place(n);
+    if (open) { w.classList.add('open'); ta.focus(); }
+  }
+  const confirmDelete = () => { const t = Date.now(); if (confirmDelete.t && t - confirmDelete.t < 3000) return true; confirmDelete.t = t; status.textContent = 'Click Delete again to confirm'; setTimeout(setStatus, 3000); return false; };
+  function remove(n) { state.notes = state.notes.filter(x => x !== n); state.deleted.push(n.id); const v = views.get(n.id); if (v) v.remove(); views.delete(n.id); views.forEach(v => v._refresh && v._refresh()); persist(); }
+
+  function renderList() {
+    list.replaceChildren();
+    if (!state.notes.length) { $('div', '', list).textContent = 'No notes yet. Click anywhere on the page to add one.'; return; }
+    const sorted = [...state.notes].sort((a, b) => views.get(a.id).offsetTop - views.get(b.id).offsetTop);
+    sorted.forEach(n => { const d = $('div', '', list); d.textContent = `${state.notes.indexOf(n) + 1}. ${n.ts != null ? '@' + fmt(n.ts) + ' ' : ''}${n.text.slice(0, 120) || '(empty)'}`; d.onclick = () => { const v = views.get(n.id); scrollTo({ top: v.offsetTop - innerHeight / 3, behavior: 'smooth' }); v.classList.add('open'); }; });
+  }
+
+  // ---- click anywhere in the article to add a note ----
+  document.addEventListener('click', e => {
+    if (!mode || document.body.classList.contains('un-hidden')) return;
+    if (e.target.closest('a,button,input,textarea,select,label,summary,[data-un-ui],.un-note')) return;
+    if (!ROOT.contains(e.target)) return;
+    if (String(getSelection()).length) return; // user was selecting text
+    if (layer.querySelector('.un-note.open')) { layer.querySelectorAll('.un-note.open').forEach(w => w.querySelector('.un-btn.primary').click()); return; }
+    const el = e.target.closest(BLOCKS) || ROOT, r = el.getBoundingClientRect();
+    const n = { id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), anchor: pathOf(el), dx: Math.min(Math.max((e.clientX - r.left) / r.width, 0), 1), dy: Math.max(0, e.clientY - r.top), text: '', ts: nearestTs(el), created: Date.now(), updated: Date.now() };
+    state.notes.push(n); render(n, true); setStatus();
+  });
+  document.addEventListener('keydown', e => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') { e.preventDefault(); saveFile(); return; }
+    if (e.target.closest && e.target.closest('input,textarea')) return;
+    if (e.key === 'n' || e.key === 'N') setMode(!mode);
+    if (e.key === 'h' || e.key === 'H') showBtn.click();
+  });
+  addEventListener('resize', placeAll);
+  addEventListener('load', placeAll);
+  new ResizeObserver(placeAll).observe(ROOT);
+
+  // ---- saving ----
+  function pageWithNotes() {
+    const doc = document.documentElement.cloneNode(true);
+    doc.querySelectorAll('[data-un-ui]').forEach(x => x.remove());
+    const b = doc.querySelector('body'); b.classList.remove('un-mode', 'un-hidden'); if (!b.className) b.removeAttribute('class');
+    doc.querySelector('#un-data').textContent = JSON.stringify({ notes: state.notes.filter(n => n.text.trim()), savedAt: new Date().toISOString() }).replace(/</g, '\\u003c');
+    return '<!doctype html>\n' + doc.outerHTML;
+  }
+  function download(name, text, type) { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type })); a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); }
+  async function saveFile() {
+    const html = pageWithNotes(), name = decodeURIComponent(location.pathname.split('/').pop() || PAGE + '.html');
+    if (window.showSaveFilePicker) {
+      try {
+        if (!fileHandle) fileHandle = await showSaveFilePicker({ suggestedName: name, types: [{ description: 'HTML page', accept: { 'text/html': ['.html'] } }] });
+        const w = await fileHandle.createWritable(); await w.write(html); await w.close();
+        dirty = false; setStatus(); status.textContent += ' · saved to ' + fileHandle.name; return;
+      } catch (e) { if (e.name === 'AbortError') return; fileHandle = null; }
+    }
+    download(name, html, 'text/html'); dirty = false; setStatus();
+  }
+  function exportJson() { download(PAGE.replace(/\.html$/, '') + '.notes.json', JSON.stringify({ page: PAGE, notes: state.notes }, null, 2), 'application/json'); }
+  function importJson() {
+    const i = document.createElement('input'); i.type = 'file'; i.accept = '.json,application/json';
+    i.onchange = async () => { try { const d = JSON.parse(await i.files[0].text()); let k = 0; (d.notes || []).forEach(n => { if (!state.notes.some(x => x.id === n.id)) { state.notes.push(n); render(n, false); k++; } }); persist(); status.textContent = `Imported ${k} note${k === 1 ? '' : 's'}`; } catch (e) { status.textContent = 'Import failed: not a notes JSON'; } };
+    i.click();
+  }
+
+  state.notes.forEach(n => render(n, false));
+  dirty = false; setStatus();
+})();
+</script>
+
+</body></html>
