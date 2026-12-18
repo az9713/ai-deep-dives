@@ -1,6 +1,17 @@
 [
  {
   "date": "2026-12-18",
+  "title": "An AI paper-trading bot from Claude Code, Zapier MCP and Grok Bot: Eric Tech's build works, the strategy loses to buy and hold",
+  "creator": "Eric Tech",
+  "video_ids": [
+   "oIo1IzEBFeU"
+  ],
+  "page": "2026-12/2026-12-18/ai-trading-bot-claude-grokbot-eric-tech.html",
+  "source_url": "",
+  "page_url": "https://az9713.github.io/ai-deep-dives/2026-12/2026-12-18/ai-trading-bot-claude-grokbot-eric-tech.html"
+ },
+ {
+  "date": "2026-12-18",
   "title": "Seven cents a minute to be watched: Nate Herk puts GPT-Live-1.2 through five camera tests",
   "creator": "Nate Herk",
   "video_ids": [
