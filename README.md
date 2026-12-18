@@ -23,6 +23,7 @@ https://az9713.github.io/ai-deep-dives/
 
 | Page | Source |
 | --- | --- |
+| [Santa vs. the monster in HappyWan 4K: Higgsfield Animation's full action scene, every prompt](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-18/happywan-4k-action-scene-higgsfield.html) | [Higgsfield Animation](https://www.youtube.com/watch?v=Bp54xQIiUFY) |
 | [Kling 4.5 for AI anime: Dan Kieft's Claude-skill prompting workflow and a three-model shootout](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-18/kling-4-5-ai-animation-dan-kieft.html) | [Dan Kieft](https://www.youtube.com/watch?v=ytdJGdKAE7c) |
 | [Four bets for 2027: Cole Medin on software factories, one orchestrator, Skydive and the frontier gap](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-18/succeed-with-ai-2027-four-bets-cole-medin.html) | [Cole Medin](https://www.youtube.com/watch?v=y8nmX6CG4CM) |
 | [Is GPT-6.3 Astra a spy? Better Stack's handwriting, keystroke, lip and phone tests against Claude Fable 5.2](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-18/gpt-6-3-spy-tests-better-stack.html) | [Better Stack](https://www.youtube.com/watch?v=1-khcO1reIM) |
