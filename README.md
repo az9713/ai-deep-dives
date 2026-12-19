@@ -19,6 +19,12 @@ https://az9713.github.io/ai-deep-dives/
 
 ## Pages
 
+### 2026-12-19
+
+| Page | Source |
+| --- | --- |
+| [Everything new in Claude this month: widgets, desktop apps, Explore remixes and Claude Code themes](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-19/claude-december-roundup-widgets-apps-anthropic.html) | [Claude (Anthropic)](https://www.youtube.com/watch?v=KM40iaIkzPY) |
+
 ### 2026-12-18
 
 | Page | Source |
