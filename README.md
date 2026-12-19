@@ -23,6 +23,7 @@ https://az9713.github.io/ai-deep-dives/
 
 | Page | Source |
 | --- | --- |
+| [Claude Design, 19 tips from Ben AI: from the default AI look to a design project that judges its own work](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-19/claude-design-19-tips-ben-ai.html) | [Ben AI](https://www.youtube.com/watch?v=UCf67jYLT1I) |
 | [Plan the camera in Blender, render in Happy Wan: Higgsfield's Astra 6.3 blocking for six AI video shots](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-19/astra-6-3-blender-blocking-higgsfield.html) | [Higgsfield AI](https://www.youtube.com/watch?v=sc4sUCCUKFk) · [Blog](https://higgsfield.ai/@adilinthewildtempo/blogs/gpt-astra-6-3-blender-is-the-best-way-to-make-ai-videos-full-tutorial) |
 | [Strider Mechsuit in one day: Stefan rebuilds a Wuthering Waves mech with Tripo P2, Claude and Unity](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-19/strider-mech-one-day-rebuild-stefan-3d-ai.html) | [Stefan 3D AI](https://www.youtube.com/watch?v=8cQe-11nyCQ) |
 | [Hover: Mark Kashef's open-source Skydive you can talk to, built from six repos, Decision 2 and full-duplex voice](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-19/hover-open-source-skydive-any-model-mark-kashef.html) | [Mark Kashef](https://www.youtube.com/watch?v=nuDQ-xR0nLY) |
