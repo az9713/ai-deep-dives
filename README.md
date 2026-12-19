@@ -23,6 +23,7 @@ https://az9713.github.io/ai-deep-dives/
 
 | Page | Source |
 | --- | --- |
+| [One chat, many threads, no laptop: Nate Herk runs Claude Projects entirely in the cloud](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-19/claude-projects-cloud-setup-nate-herk.html) | [Nate Herk](https://www.youtube.com/watch?v=9WxDKVf3DWY) |
 | [GPT-6.3 Astra for developers: Romain Huet's Codex tour, every prompt verbatim](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-19/gpt-6-3-astra-for-developers-romain-huet-openai.html) | [OpenAI (Romain Huet)](https://www.youtube.com/watch?v=rULRmRt6UT0) |
 | [Everything new in Claude this month: widgets, desktop apps, Explore remixes and Claude Code themes](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-19/claude-december-roundup-widgets-apps-anthropic.html) | [Claude (Anthropic)](https://www.youtube.com/watch?v=KM40iaIkzPY) |
 

@@ -1,6 +1,17 @@
 [
  {
   "date": "2026-12-19",
+  "title": "One chat, many threads, no laptop: Nate Herk runs Claude Projects entirely in the cloud",
+  "creator": "Nate Herk | AI Automation",
+  "video_ids": [
+   "9WxDKVf3DWY"
+  ],
+  "page": "2026-12/2026-12-19/claude-projects-cloud-setup-nate-herk.html",
+  "source_url": "",
+  "page_url": "https://az9713.github.io/ai-deep-dives/2026-12/2026-12-19/claude-projects-cloud-setup-nate-herk.html"
+ },
+ {
+  "date": "2026-12-19",
   "title": "GPT-6.3 Astra for developers: Romain Huet's Codex tour, every prompt verbatim",
   "creator": "OpenAI (Romain Huet)",
   "video_ids": [
