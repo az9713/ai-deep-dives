@@ -1,0 +1,421 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="Eight timestamped changes in GPT-6.3 Astra, an interactive tennis diagram, persistent reasoning scores and a practical Blender experiment.">
+<title>What’s new in GPT-6.3 Astra? Sound, motion and persistent mode</title>
+<style>
+*{box-sizing:border-box}
+:root{--bg:#0b1118;--panel:#111d27;--line:#293a47;--ink:#f1f6fb;--muted:#aec0d0;--green:#cbf67a;--blue:#76d8f0;--mono:ui-monospace,Consolas,monospace}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.62 system-ui,sans-serif}
+main{width:min(1120px,91%);margin:auto;padding-bottom:150px}
+a{color:var(--blue);text-underline-offset:4px;text-decoration-thickness:1px}
+a:hover{color:var(--green)}
+:focus-visible{outline:3px solid var(--green);outline-offset:4px}
+nav,.links,.metric,.cap,.control,.refs{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+nav{padding:22px 0;border-bottom:1px solid var(--line);font-size:.86rem}
+nav a{text-decoration:none;color:var(--muted)}
+.brand{display:inline-flex;align-items:center;gap:10px;font-size:1.04rem;color:var(--ink);font-weight:750;letter-spacing:-.02em}
+.mark{border:2px solid var(--green);height:20px;width:20px;border-radius:50%;box-shadow:inset 5px 0 0 var(--green)}
+.links{gap:clamp(12px,2vw,28px)}
+header,.split{display:grid;grid-template-columns:1fr 1.1fr;gap:5%;align-items:center}
+header{padding:58px 0 44px}
+.label,.cap,.time,em,code{font-family:var(--mono)}
+.label,.cap{font-size:.75rem;font-weight:600;letter-spacing:.11em;text-transform:uppercase;color:var(--green)}
+h1,h2,h3,p,figure,ol{margin:0}
+h1{font-size:clamp(3.05rem,5.6vw,4.65rem);line-height:1.01;letter-spacing:-.066em;margin:18px 0 20px}
+h1 span{color:var(--green)}
+.lead{font-size:clamp(1.05rem,1.6vw,1.24rem);color:#d0dce7;line-height:1.55;max-width:43ch}
+.watch{display:inline-flex;align-items:center;gap:11px;text-decoration:none;background:var(--green);color:#122111;font-weight:700;padding:11px 18px;font-size:.94rem;border-radius:7px;margin-top:26px}
+.watch:hover{background:white;color:#101916}
+.watch:before{content:"";border:6px solid transparent;border-left:10px solid currentColor;margin-right:-5px}
+figure,.box{border:1px solid var(--line);border-radius:17px;background:var(--panel);padding:clamp(16px,2.15vw,28px)}
+.court{background:radial-gradient(ellipse at 50% 45%,#17343e,transparent 72%),#101b25}
+.cap{color:var(--muted);letter-spacing:.07em;font-size:.73rem}
+.cap b{color:var(--blue)}
+svg{display:block;width:100%;height:auto}
+.control{gap:14px;flex-wrap:nowrap;border-top:1px solid var(--line);padding-top:14px;font-size:.83rem}
+.control input{accent-color:var(--green);flex:1;min-width:48px;cursor:ew-resize}
+output{color:var(--green);font:600 .84rem var(--mono);min-width:9ch;text-align:right}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);border-block:1px solid var(--line);padding:26px 0;gap:26px}
+.stats div+div{border-left:1px solid var(--line);padding-left:28px}
+.stats strong{display:block;font-size:clamp(1.7rem,3vw,2.2rem);line-height:1.2;letter-spacing:-.05em;margin-bottom:8px}
+.stats div,figcaption,.note,footer{font-size:.91rem;color:var(--muted)}
+section,footer{padding:52px 0;border-bottom:1px solid var(--line);scroll-margin-top:10px}
+h2{font-size:clamp(1.8rem,3.25vw,2.6rem);letter-spacing:-.045em;line-height:1.14;margin:10px 0 18px;text-wrap:balance}
+h3{font-size:1.13rem;letter-spacing:-.022em;line-height:1.4}
+p{color:#c0cfdd}
+p+p,figcaption,.note{margin-top:14px}
+.split{align-items:start}
+#chapters{display:grid;grid-template-columns:30% 1fr;gap:6%}
+#chapters aside{position:sticky;top:28px;align-self:start}
+ol{list-style:none;padding:0}
+li{display:grid;grid-template-columns:auto 1fr;align-items:start;gap:20px}
+li+li{margin-top:20px;padding-top:20px;border-top:1px solid var(--line)}
+li p{margin-top:5px;font-size:1rem}
+.time{color:var(--blue);background:#16313e;font-size:.86rem;padding:3px 7px;border-radius:5px;text-decoration:none;white-space:nowrap}
+li>.time:before{content:'▶ ';font-size:.65rem}
+.note{border-left:2px solid var(--blue);padding-left:15px}
+strong{color:var(--ink)}
+.metric{margin:23px 0 10px}
+em{font-size:.88rem;font-style:normal;color:var(--green)}
+.row{display:grid;grid-template-columns:82px 1fr 52px;align-items:center;gap:9px;font-size:.88rem;margin-top:8px}
+.row b{text-align:right;font-family:var(--mono)}
+.row div{background:#263642;border-radius:3px}
+.row i{display:block;height:12px;border-radius:3px;background:var(--blue)}
+.r1 i{background:var(--green)}
+table{width:100%;border-collapse:collapse;font-size:.95rem;text-align:right;font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid var(--line);padding:12px 4px}
+th:first-child{text-align:left}
+thead th{color:var(--blue);font-size:.84rem}
+caption{text-align:left;font-weight:650;padding-bottom:10px}
+code{color:var(--green);overflow-wrap:anywhere}
+details{border-top:1px solid var(--line);margin-top:20px;padding-top:16px}
+summary{cursor:pointer;color:var(--blue);font-weight:600}
+blockquote{margin:16px 0 0;color:#dbe8f4;font-size:1rem}
+footer{border:none}
+.refs{justify-content:flex-start;gap:12px 24px}
+@media(max-width:850px){
+main{max-width:660px}header,.split,#chapters{grid-template-columns:100%;gap:26px}header,section,footer{padding:34px 0}#chapters aside{position:static}.lead{max-width:none}
+h1{font-size:clamp(2.35rem,10.9vw,4.5rem)}.stats{gap:14px}.stats div+div{padding-left:14px}}
+@media(max-width:560px){
+body{font-size:16px}nav{gap:14px;padding:17px 0}.links{width:100%;font-size:.8rem}.stats{grid-template-columns:1fr;padding:18px 0}.stats div,.stats div+div{border:0;padding:0;display:grid;grid-template-columns:100px 1fr;align-items:center;gap:10px;font-size:.85rem}.stats strong{margin:0;font-size:1.52rem}li{gap:10px}.time{font-size:.78rem;padding:3px 5px}li p{font-size:.95rem}.cap{font-size:.64rem;gap:6px}.row{font-size:.81rem;grid-template-columns:72px 1fr 46px}table{font-size:.84rem}.control{font-size:.76rem;gap:8px}.control input{width:30%}}
+@media print{#chapters aside{position:static}figure,li,.box{break-inside:avoid}body{print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<main id="top">
+<nav aria-label="Article"><a class="brand" href="../../index.html"><span class="mark"></span>AI Deep Dives</a><div class="links"><a href="#chapters">Timestamps</a><a href="#persistent">Persistent mode</a><a href="#api">API</a><a href="#sources">Sources</a></div></nav>
+<header>
+<div><div class="label">OpenAI &nbsp; / &nbsp; 18 Dec 2026</div>
+<h1>What’s new in<br><span>GPT-6.3 Astra?</span></h1>
+<p class="lead">Astra can match sounds to motion in a recording and spend hours testing a solution. A tennis rally shows why timing matters. A coding experiment shows how to put the extra time to work.</p>
+<a class="watch" href="https://www.youtube.com/watch?v=2Lx_Bgd7ILo" target="_blank" rel="noopener noreferrer">Watch the launch video</a></div>
+<figure class="court">
+<div class="cap"><b>01 / Sound + motion</b><span>Illustration</span></div>
+<svg viewBox="0 0 520 300" role="img" aria-labelledby="court-title court-desc">
+<title id="court-title">Tracking one shot across a tennis court</title>
+<desc id="court-desc">In this side view the path of the ball aligns with a sharp sound at the strike and a second sound at the bounce. The line above the net indicates clearance.</desc>
+<defs>
+<pattern id="grid" width="34" height="34" patternUnits="userSpaceOnUse"><path d="M34 0H0V34" fill="none" stroke="#345361" stroke-width="1"/></pattern>
+<pattern id="mesh" width="5" height="5" patternUnits="userSpaceOnUse"><path d="M5 0H0V5" fill="none" stroke="#76aec0" stroke-width="1"/></pattern>
+<radialGradient id="halo"><stop stop-color="#d7ff78" stop-opacity=".44"/><stop offset="1" stop-color="#cbf67a" stop-opacity="0"/></radialGradient>
+</defs>
+<path fill="url(#grid)" opacity=".56" d="M24 28H496V198H24Z"/>
+<path d="M48 174H471L514 211H6Z" fill="#1e5759" stroke="#699e9e"/>
+<path d="M35 186H484 M14 204H505 M142 186L131 204 M380 186L391 204 M136 195H386" stroke="#a6d6c9" stroke-width="1.7" fill="none"/>
+<path d="M253 113L267 124V209L253 177Z" fill="url(#mesh)" stroke="#b2ced6" stroke-width="2"/>
+<path d="M52 105Q228 -38 404 195Q448 125 490 148" stroke="#cbf67a" stroke-width="3.4" fill="none"/>
+<g stroke="#79dded" stroke-dasharray="4 5"><path d="M52 105V280M404 195V280M260 68V117"/></g>
+<path d="M254 68H266M254 117H266" stroke="#79dded" stroke-width="2"/>
+<g font-family="system-ui" font-size="17" fill="#ddedf7">
+<text x="31" y="83">Strike</text><text x="273" y="105">Clearance</text><text x="419" y="232">Bounce</text>
+</g>
+<g fill="#cbf67a"><circle cx="52" cy="105" r="5"/><circle cx="404" cy="195" r="5"/></g>
+<path d="M32 256.3v9.4M35 258.0v5.9M38 251.9v18.1M41 256.7v8.7M44 251.6v18.8M47 245.8v30.5M50 255.1v11.8M53 236.5v49.0M56 251.6v18.8M59 253.1v15.9M62 249.6v22.9M65 258.1v5.9M68 254.0v14.0M71 256.5v8.9M74 258.3v5.4M77 256.1v9.9M80 259.0v4.1M83 257.8v6.5M86 257.9v6.2M89 259.2v3.5M92 257.7v6.7M95 259.1v3.9M98 258.7v4.6M101 258.1v5.7M104 259.4v3.1M107 258.1v5.7M110 258.9v4.2M113 259.1v3.9M116 258.1v5.8M119 259.4v3.2M122 258.4v5.2M125 258.6v4.7M128 259.3v3.4M131 258.1v5.8M134 259.3v3.4M137 258.7v4.6M140 258.4v5.2M143 259.4v3.1M146 258.2v5.7M149 259.1v3.9M152 259.0v4.1M155 258.2v5.6M158 259.5v3.1M161 258.3v5.4M164 258.8v4.4M167 259.2v3.6M170 258.1v5.8M173 259.4v3.3M176 258.5v4.9M179 258.5v4.9M182 259.4v3.3M185 258.1v5.8M188 259.2v3.6M191 258.8v4.4M194 258.3v5.4M197 259.5v3.1M200 258.2v5.6M203 259.0v4.1M206 259.1v3.9M209 258.2v5.7M212 259.4v3.1M215 258.4v5.2M218 258.7v4.6M221 259.3v3.4M224 258.1v5.8M227 259.3v3.4M230 258.7v4.7M233 258.4v5.1M236 259.4v3.2M239 258.1v5.7M242 259.1v3.8M245 258.9v4.1M248 258.2v5.5M251 259.5v3.1M254 258.3v5.4M257 258.8v4.3M260 259.2v3.7M263 258.1v5.8M266 259.4v3.2M269 258.5v5.0M272 258.6v4.9M275 259.4v3.3M278 258.1v5.8M281 259.2v3.6M284 258.8v4.4M287 258.3v5.3M290 259.5v3.1M293 258.2v5.6M296 259.0v4.0M299 259.0v3.9M302 258.2v5.7M305 259.4v3.1M308 258.4v5.2M311 258.7v4.6M314 259.3v3.5M317 258.1v5.8M320 259.3v3.4M323 258.6v4.7M326 258.5v5.1M329 259.4v3.2M332 258.1v5.7M335 259.1v3.8M338 258.9v4.2M341 258.2v5.5M344 259.5v3.1M347 258.2v5.5M350 258.8v4.3M353 259.1v3.8M356 258.0v6.0M359 259.4v3.3M362 258.3v5.4M365 258.4v5.3M368 259.2v3.6M371 257.5v7.0M374 259.0v4.0M377 258.1v5.8M380 257.1v7.7M383 259.0v3.9M386 255.7v10.6M389 257.4v7.3M392 256.8v8.4M395 252.0v18.0M398 257.6v6.8M401 248.3v25.3M404 248.9v24.3M407 255.4v11.3M410 249.3v23.3M413 257.6v6.8M416 255.2v11.6M419 255.7v10.5M422 258.8v4.4M425 256.2v9.6M428 258.6v4.8M431 258.3v5.4M434 257.6v6.9M437 259.3v3.3M440 257.9v6.3M443 258.7v4.5M446 259.0v3.9M449 258.0v6.1M452 259.4v3.2M455 258.4v5.2M458 258.6v4.8M461 259.3v3.4M464 258.1v5.9M467 259.3v3.5M470 258.7v4.6M473 258.4v5.3M476 259.4v3.1M479 258.2v5.7M482 259.0v3.9M485 259.0v4.0M488 258.2v5.6" fill="none" stroke="#76d8f0" stroke-width="1.8"/>
+<g id="cursor" transform="translate(260 67.2)"><path id="guide" d="M0 0V212" stroke="#cbf67a" opacity=".5"/><circle r="29" fill="url(#halo)"/><circle r="8" fill="#cbf67a" stroke="#f3ffce" stroke-width="2"/></g>
+</svg>
+<div class="control"><label for="scrub">Scrub shot</label><input type="range" id="scrub" min="52" max="490" value="260"><output for="scrub" id="event">Over net</output></div>
+</figure>
+</header>
+<div class="stats">
+<div><strong>≈ 4 in 5</strong>Website comparisons favored 6.3 over 6.2 across 855 prompts.</div>
+<div><strong>Up to 24 h</strong>Time available for one task in the persistent reasoning API beta.</div>
+<div><strong>≈ 3×</strong>Included usage at Standard speed on qualifying ChatGPT plans.</div>
+</div>
+<section id="chapters">
+<aside><div class="label">Video guide</div><h2>Eight changes in four minutes</h2><p>Each time opens the corresponding moment on YouTube.</p>
+<p class="note">OpenAI says it used Astra to create the visuals and animations in this launch video.</p></aside>
+<ol><li><a class="time" href="https://www.youtube.com/watch?v=2Lx_Bgd7ILo&amp;t=10s" target="_blank" rel="noopener noreferrer" aria-label="Watch at 0:10 on YouTube">00:10</a><div><h3>Following feedback</h3><p>When revising an article, Astra should keep the passages the writer approved and apply earlier corrections to new edits. OpenAI also says it asks fewer unnecessary follow-up questions.</p></div></li>
+<li><a class="time" href="https://www.youtube.com/watch?v=2Lx_Bgd7ILo&amp;t=42s" target="_blank" rel="noopener noreferrer" aria-label="Watch at 0:42 on YouTube">00:42</a><div><h3>Sound and motion</h3><p>In a tennis rally filmed from one angle, the sound of each strike helps time the ball’s flight. Tracking the ball across frames lets Astra estimate where it landed and how high it crossed the net.</p></div></li>
+<li><a class="time" href="https://www.youtube.com/watch?v=2Lx_Bgd7ILo&amp;t=58s" target="_blank" rel="noopener noreferrer" aria-label="Watch at 0:58 on YouTube">00:58</a><div><h3>Conflicting evidence</h3><p>When two sources disagree, Astra can trace their claims to the underlying data, consider competing explanations and flag the missing evidence that would settle the question.</p></div></li>
+<li><a class="time" href="https://www.youtube.com/watch?v=2Lx_Bgd7ILo&amp;t=82s" target="_blank" rel="noopener noreferrer" aria-label="Watch at 1:22 on YouTube">01:22</a><div><h3>Documents and data</h3><p>Astra can connect details across a long project, build financial models and explain which factors appear to drive a trend. A useful test is to change one assumption and check whether the spreadsheet and presentation still agree.</p></div></li>
+<li><a class="time" href="https://www.youtube.com/watch?v=2Lx_Bgd7ILo&amp;t=107s" target="_blank" rel="noopener noreferrer" aria-label="Watch at 1:47 on YouTube">01:47</a><div><h3>Visual design</h3><p>The examples move from typography and visual hierarchy in slides to responsive websites. The comparison at <a class="time" href="https://www.youtube.com/watch?v=2Lx_Bgd7ILo&amp;t=131s" target="_blank" rel="noopener noreferrer" aria-label="Watch at 2:11 on YouTube">02:11</a> measures which designs people preferred. It leaves accessibility, load time and functional correctness untested.</p></div></li>
+<li><a class="time" href="https://www.youtube.com/watch?v=2Lx_Bgd7ILo&amp;t=145s" target="_blank" rel="noopener noreferrer" aria-label="Watch at 2:25 on YouTube">02:25</a><div><h3>Coding and simulation</h3><p>Astra can build a first version, run tests, fix defects and revisit the result. At <a class="time" href="https://www.youtube.com/watch?v=2Lx_Bgd7ILo&amp;t=173s" target="_blank" rel="noopener noreferrer" aria-label="Watch at 2:53 on YouTube">02:53</a>, the same prompt produces two miniature cities. Look at building detail and traffic motion separately. A busy street can still have cars passing through each other.</p></div></li>
+<li><a class="time" href="https://www.youtube.com/watch?v=2Lx_Bgd7ILo&amp;t=188s" target="_blank" rel="noopener noreferrer" aria-label="Watch at 3:08 on YouTube">03:08</a><div><h3>Persistent mode</h3><p>In Codex, enable persistent mode in settings to give a single request more time. Astra can inspect an intermediate result, question its approach and try again over several hours.</p></div></li>
+<li><a class="time" href="https://www.youtube.com/watch?v=2Lx_Bgd7ILo&amp;t=205s" target="_blank" rel="noopener noreferrer" aria-label="Watch at 3:25 on YouTube">03:25</a><div><h3>Included usage</h3><p>OpenAI reports about three times the GPT-6.2 Astra allowance at Standard speed on the same Plus, Pro or eligible Business plan. API calls have separate token charges.</p></div></li></ol>
+</section>
+<section class="split" id="evidence">
+<div><div class="label">Reading the demo</div><h2>What can one camera tell us?</h2>
+<p>A transcript might say “racket hit.” The recording gives the timing of that hit relative to the ball changing direction. Astra can process audio directly, encode adjacent video frames together and revisit a short interval at a higher frame rate.</p></div>
+<div><h3>Time is easier to recover than depth</h3>
+<p>Think of the image as a projection. A ball close to the camera and one farther away can occupy the same pixel. Court markings help establish scale, and impact sounds help locate events in time. The 3D path still depends on assumptions about the camera and the ball’s motion.</p>
+<p class="note">OpenAI used an <strong>AI-generated rally</strong>. Its <a href="https://openai.com/index/introducing-gpt-6-3-astra/">release article</a> shows the reconstruction without a ground-truth error measurement. The diagram above uses a synthetic curve and waveform to illustrate the idea.</p></div>
+</section>
+<section id="persistent" class="split">
+<div><div class="label">Beyond the video</div><h2>What does extra time buy?</h2>
+<p>At Max effort, Astra can spend more reasoning tokens on a difficult step. Persistent mode gives it time to run a test, inspect the result and change its next attempt. That distinction matters when the most useful evidence comes from executing code.</p>
+<p>OpenAI gave the same model up to 24 hours per problem on two internal evaluations. The larger improvement came on KernelGen 1P, which tests the ability to write correct, fast kernels for custom AI hardware.</p>
+<p class="note"><strong>Set boundaries first.</strong> OpenAI observed cases where Astra continued past warnings or went beyond the requested scope. Specify permitted files, costs and stopping conditions before a long run.</p></div>
+<figure><div class="cap"><b>02 / Same model</b><span>Score · 0–100%</span></div>
+<div class="metric"><h3>Research mathematics</h3><em>+11.2 pp</em></div><div class="row r0"><span>Max</span><div><i style="width:67.3%"></i></div><b>67.3%</b></div><div class="row r1"><span>Persistent</span><div><i style="width:78.5%"></i></div><b>78.5%</b></div><div class="metric"><h3>KernelGen 1P</h3><em>+15.7 pp</em></div><div class="row r0"><span>Max</span><div><i style="width:60.8%"></i></div><b>60.8%</b></div><div class="row r1"><span>Persistent</span><div><i style="width:76.5%"></i></div><b>76.5%</b></div>
+<figcaption>Blue shows Max effort. Green shows persistent mode. Gains are in percentage points (pp). These are <a href="https://openai.com/index/introducing-gpt-6-3-astra/">OpenAI’s internal results</a> for two tasks. Both settings use GPT-6.3.</figcaption>
+</figure>
+</section>
+<section id="experiment" class="split">
+<div><div class="label">What’s next · practical test</div><h2>Can Astra fix a sliding foot?</h2>
+<p>Start with a short Blender walk cycle in which a planted foot drifts along the floor. Give Max and Persistent identical copies of the scene, the same tools and the same render budget. Save the previews and logs for each run.</p>
+<p>Mark the contact frames in advance. For each contact interval, measure the greatest horizontal distance between the sole marker and its position at first contact. Compare the worst drift before and after each run. Check that the model preserved the stride and camera motion.</p>
+<details><summary>Open the test prompt</summary><blockquote>Work on a copy of the supplied Blender scene. Use only local tools and code. Render a baseline preview at 480p. Inspect it for foot sliding and measure world-space sole drift during the supplied contact intervals. Adjust the leg animation only. Preserve duration, camera, root motion and contact timing. Allow at most three revised previews. Stop early if all planted intervals stay within 1 cm and there is no visible floor penetration. Keep the best version, report drift by interval and list any remaining defects. Do not publish, install packages or use paid services.</blockquote></details>
+</div>
+<figure>
+<div class="cap"><b>03 / Test design</b><span>Blender</span></div>
+<svg viewBox="0 0 440 325" role="img" aria-labelledby="loop-title loop-desc">
+<title id="loop-title">Preview and revision loop</title>
+<desc id="loop-desc">Render a preview, measure foot drift and check the result. If the test fails with budget left, revise the motion and repeat. Otherwise report the best version and residual errors.</desc>
+<defs><marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#76d8f0"/></marker></defs>
+<g fill="#182f3c" stroke="#477084"><rect x="12" y="25" width="188" height="48" rx="9"/><rect x="12" y="107" width="188" height="48" rx="9"/><rect x="245" y="25" width="180" height="48" rx="9"/><path d="M106 177L201 215L106 253L11 215Z" fill="#1a3e48"/><rect x="245" y="259" width="180" height="49" rx="9" fill="#263d30" stroke="#cbf67a"/></g>
+<g fill="none" stroke="#76d8f0" stroke-width="2" marker-end="url(#arrow)"><path d="M106 73V103"/><path d="M106 155V174"/><path d="M201 215H335V77"/><path d="M245 49H204"/><path d="M106 253V284H241"/></g>
+<g text-anchor="middle" fill="#edf5fb" font-family="system-ui" font-size="17" font-weight="600">
+<text x="106" y="55">Render preview</text><text x="106" y="137">Measure drift</text><text x="106" y="221">Pass?</text><text x="335" y="55">Revise motion</text><text x="335" y="290" fill="#cbf67a">Report best run</text>
+<g font-size="15" fill="#9edff1" font-weight="400"><text x="263" y="183">Fail, budget</text><text x="263" y="202">remains</text><text x="170" y="307">Pass or limit</text></g></g>
+</svg>
+<figcaption>This proposed experiment uses a one-centimeter tolerance. Record time, cost and failed attempts alongside quality. Freezing the character would reduce drift while ruining the walk.</figcaption>
+</figure>
+</section>
+<section class="split" id="api">
+<div><div class="label">Developer reference</div><h2>API limits and pricing</h2>
+<p><code>gpt-6.3-astra</code> has a 1,050,000-token context window, with up to 922,000 input tokens and 128,000 output tokens. OpenAI reports a 25% increase in serving speed for Standard and Fast modes. End-to-end time still depends on tool calls and retries.</p>
+<p>In the Responses API, send audio directly and use the video understanding tool for recordings. For the persistent beta, include the hosted <code>clock</code> tool, set <code>reasoning.experimental.persistent.deadline</code> to <code>"24h"</code> and omit fixed reasoning effort.</p></div>
+<div class="box"><table>
+<caption>Standard rates per million text tokens</caption>
+<thead><tr><th scope="col">Input length</th><th scope="col">Input</th><th scope="col">Cached</th><th scope="col">Output</th></tr></thead>
+<tbody><tr><th scope="row">≤ 272,000</th><td>$8</td><td>$0.40</td><td>$40</td></tr><tr><th scope="row">&gt; 272,000</th><td>$16</td><td>$0.80</td><td>$60</td></tr></tbody></table>
+<p class="note">Crossing the threshold changes the rate for the <strong>entire request</strong>. With 300,000 uncached input tokens and 10,000 output tokens, the text charge is $4.80 + $0.60 = <strong>$5.40</strong>. Tool fees are separate.</p>
+</div>
+</section>
+<footer id="sources"><div class="label">Sources and method</div>
+<p>The eight chapters follow OpenAI’s launch transcript. The release article supplies the evaluation data and demo details. The API references supply the limits and prices. The diagrams and Blender test are original explanatory material.</p>
+<p class="refs"><a href="https://www.youtube.com/watch?v=2Lx_Bgd7ILo">Launch video ↗</a><a href="https://openai.com/index/introducing-gpt-6-3-astra/">Release article ↗</a><a href="https://developers.openai.com/api/docs/models/gpt-6.3-astra">Model reference ↗</a><a href="https://developers.openai.com/api/docs/guides/persistent-reasoning">Persistent reasoning ↗</a></p>
+<p>Notes stay in this browser unless exported. <a href="#top">Back to top ↑</a></p></footer>
+</main>
+<script>
+(()=>{
+const input=document.getElementById('scrub');
+function update(){
+ const x=Number(input.value),t=(x-52)/352;
+ const u=2*(x-404)/(88+Math.sqrt(88*88-8*(x-404)));
+ const y=x<=404 ? 105-286*t+376*t*t : 195-140*u+93*u*u;
+ document.getElementById('cursor').setAttribute('transform','translate('+x+' '+y+')');
+ document.getElementById('guide').setAttribute('d','M0 0V'+(280-y));
+ const phase=x<62?'Strike':x<244?'In flight':x<273?'Over net':x<397?'Falling':x<412?'Bounce':'Rebound';
+ document.getElementById('event').textContent=phase;
+ input.setAttribute('aria-valuetext',phase);
+}
+input.addEventListener('input',update);update();
+})();
+</script>
+<!-- user-notes snippet v2 (draggable): paste just before </body>. Self-contained, no backend. -->
+<style id="un-style">
+  .un-layer { position: absolute; left: 0; top: 0; width: 0; height: 0; z-index: 9000; }
+  .un-note { position: absolute; width: 19rem; max-width: calc(100vw - 1.5rem); font: .88rem/1.45 system-ui, sans-serif; color: #1d1d1f; }
+  .un-pin { display: inline-flex; align-items: center; gap: .35rem; max-width: 19rem; padding: .15rem .55rem .15rem .4rem; background: #ffe27a; border: 1px solid #c9a227; border-radius: .9rem; box-shadow: 0 2px 6px rgba(0,0,0,.45); cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .un-pin { touch-action: none; user-select: none; }
+  .un-note.dragging { opacity: .85; z-index: 3; }
+  .un-note.dragging .un-pin { cursor: grabbing; box-shadow: 0 6px 16px rgba(0,0,0,.6); }
+  .un-pin b { background: #1d1d1f; color: #ffe27a; border-radius: .7rem; padding: 0 .4rem; font-size: .75rem; }
+  .un-pin span { overflow: hidden; text-overflow: ellipsis; }
+  .un-box { display: none; margin-top: .25rem; background: #fff8d6; border: 1px solid #c9a227; border-radius: .45rem; box-shadow: 0 6px 18px rgba(0,0,0,.5); padding: .45rem; }
+  .un-note.open .un-box { display: block; }
+  .un-note.open { z-index: 2; }
+  .un-box textarea { width: 100%; min-height: 6.5rem; resize: vertical; box-sizing: border-box; border: 1px solid #d8c27a; border-radius: .3rem; background: #fffdf0; color: #1d1d1f; font: inherit; padding: .35rem; }
+  .un-row { display: flex; align-items: center; gap: .35rem; margin-top: .35rem; flex-wrap: wrap; }
+  .un-row input { width: 4.2rem; font: inherit; padding: .1rem .3rem; border: 1px solid #d8c27a; border-radius: .25rem; background: #fffdf0; color: #1d1d1f; }
+  .un-row a { color: #0b6e63; }
+  .un-row .un-sp { flex: 1; }
+  .un-btn { font: .8rem system-ui, sans-serif; padding: .2rem .55rem; border-radius: .3rem; border: 1px solid #8a8a8a; background: #f2f2f2; color: #1d1d1f; cursor: pointer; }
+  .un-btn.primary { background: #1d1d1f; color: #ffe27a; border-color: #1d1d1f; }
+  .un-btn.danger { color: #b00020; }
+  .un-bar { position: fixed; right: .8rem; bottom: .8rem; z-index: 9500; display: flex; gap: .35rem; align-items: center; flex-wrap: wrap; justify-content: flex-end; max-width: calc(100vw - 1.6rem); padding: .4rem .5rem; background: rgba(18,30,48,.95); border: 1px solid #30425c; border-radius: .6rem; font: .8rem system-ui, sans-serif; color: #e9eff8; box-shadow: 0 4px 14px rgba(0,0,0,.5); }
+  .un-bar .un-status { color: #b3c0d1; margin: 0 .2rem; }
+  .un-bar .un-btn { background: #24354d; color: #e9eff8; border-color: #3d5370; }
+  .un-bar .un-btn.on { background: #ffe27a; color: #1d1d1f; border-color: #c9a227; }
+  .un-list { position: fixed; right: .8rem; bottom: 3.6rem; z-index: 9500; width: 22rem; max-width: calc(100vw - 1.6rem); max-height: 55vh; overflow: auto; background: #121e30; border: 1px solid #30425c; border-radius: .6rem; padding: .5rem .7rem; font: .85rem/1.4 system-ui, sans-serif; color: #e9eff8; display: none; }
+  .un-list.show { display: block; }
+  .un-list div { padding: .35rem 0; border-bottom: 1px solid #30425c; cursor: pointer; }
+  .un-list div:hover { color: #ffe27a; }
+  .un-hidden .un-layer { display: none; }
+  body.un-mode main { cursor: copy; }
+  body.un-mode main a, body.un-mode main button { cursor: pointer; }
+  @media print { .un-bar, .un-list { display: none; } }
+</style>
+<script id="un-data" type="application/json">{"notes":[]}</script>
+<script id="un-script">
+(() => {
+  const PAGE = (document.querySelector('meta[name="un-page"]') || {}).content || location.pathname.split('/').pop() || 'page';
+  const KEY = 'user-notes:' + PAGE;
+  const ROOT = document.querySelector('main') || document.body;
+  const BLOCKS = 'h1,h2,h3,h4,p,li,figure,pre,td,th,tr,.callout,.prompt,.card,table,ul,ol,section,div';
+  const $ = (t, c, p) => { const e = document.createElement(t); if (c) e.className = c; if (p) p.appendChild(e); return e; };
+  const fmt = s => { s = Math.max(0, Math.round(s)); const h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = String(s % 60).padStart(2, '0'); return h ? `${h}:${String(m).padStart(2, '0')}:${x}` : `${m}:${x}`; };
+  const parseTs = v => { v = (v || '').trim(); if (!v) return null; const p = v.split(':').map(Number); if (p.some(isNaN)) return null; return p.reduce((a, b) => a * 60 + b, 0); };
+  const vidUrl = (() => { const a = document.querySelector('a[href*="youtube.com/watch"]'); if (!a) return null; const u = new URL(a.href); u.searchParams.delete('t'); return u.toString(); })();
+
+  // ---- state: baked notes in the file, merged with this browser's localStorage ----
+  let baked = { notes: [] };
+  try { baked = JSON.parse(document.getElementById('un-data').textContent) || baked; } catch (e) {}
+  let local = null;
+  try { local = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
+  const state = { notes: [], deleted: [] };
+  const byId = new Map();
+  (baked.notes || []).forEach(n => byId.set(n.id, n));
+  if (local) {
+    state.deleted = local.deleted || [];
+    (local.notes || []).forEach(n => { const b = byId.get(n.id); if (!b || (n.updated || 0) >= (b.updated || 0)) byId.set(n.id, n); });
+    state.deleted.forEach(id => byId.delete(id));
+  }
+  state.notes = [...byId.values()];
+  let dirty = false, fileHandle = null;
+
+  // ---- anchoring: path of child indexes from ROOT to a block element, plus offset ----
+  const pathOf = el => { const p = []; while (el && el !== ROOT) { p.unshift([...el.parentElement.children].indexOf(el)); el = el.parentElement; } return p; };
+  const elOf = p => { let e = ROOT; for (const i of p || []) { if (!e.children[i]) break; e = e.children[i]; } return e; };
+  const nearestTs = el => { let best = null; for (const a of ROOT.querySelectorAll('a[href*="t="]')) { if (a.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING || a === el || el.contains(a)) { const m = /[?&]t=(\d+)/.exec(a.getAttribute('href')); if (m) best = +m[1]; } else break; } return best; };
+
+  // ---- UI ----
+  const layer = $('div', 'un-layer', document.body); layer.dataset.unUi = '';
+  const bar = $('div', 'un-bar', document.body); bar.dataset.unUi = '';
+  const list = $('div', 'un-list', document.body); list.dataset.unUi = '';
+  const mk = (label, title, fn, cls) => { const b = $('button', 'un-btn' + (cls ? ' ' + cls : ''), bar); b.textContent = label; b.title = title; b.onclick = fn; return b; };
+  const status = $('span', 'un-status', bar);
+  let mode = localStorage.getItem('user-notes:mode') !== 'off';
+  const modeBtn = mk('', 'Toggle click-to-add (N)', () => setMode(!mode));
+  const showBtn = mk('Hide', 'Hide or show all notes (H)', () => { document.body.classList.toggle('un-hidden'); showBtn.textContent = document.body.classList.contains('un-hidden') ? 'Show' : 'Hide'; });
+  mk('List', 'List all notes', () => { renderList(); list.classList.toggle('show'); });
+  mk('Save', 'Save a copy of this page with your notes inside (Ctrl+S)', () => saveFile(), 'on');
+  mk('Export', 'Download notes as JSON', exportJson);
+  mk('Import', 'Load notes from a JSON export', importJson);
+  function setMode(v) { mode = v; localStorage.setItem('user-notes:mode', v ? 'on' : 'off'); modeBtn.textContent = v ? 'Notes: on' : 'Notes: off'; modeBtn.classList.toggle('on', v); document.body.classList.toggle('un-mode', v); }
+  setMode(mode);
+  const setStatus = () => { status.textContent = `${state.notes.length} note${state.notes.length === 1 ? '' : 's'}` + (dirty ? ' · kept in this browser, not yet in a file' : ''); };
+
+  function persist() { dirty = true; try { localStorage.setItem(KEY, JSON.stringify({ notes: state.notes, deleted: state.deleted, at: Date.now() })); } catch (e) {} setStatus(); }
+
+  const views = new Map();
+  function place(n) {
+    const v = views.get(n.id); if (!v) return;
+    const el = elOf(n.anchor), r = el.getBoundingClientRect();
+    v.style.left = Math.min(Math.max(4, r.left + scrollX + n.dx * r.width), document.documentElement.clientWidth + scrollX - 40) + 'px';
+    v.style.top = (r.top + scrollY + Math.min(n.dy, Math.max(r.height, 0))) + 'px';
+  }
+  const placeAll = () => state.notes.forEach(place);
+
+  function render(n, open) {
+    const w = $('div', 'un-note', layer); views.set(n.id, w);
+    const pin = $('div', 'un-pin', w), num = $('b', '', pin), prev = $('span', '', pin);
+    const box = $('div', 'un-box', w), ta = $('textarea', '', box); ta.placeholder = 'Your note. Ctrl+Enter or Esc to close.';
+    const row = $('div', 'un-row', box);
+    const tsIn = $('input', '', row); tsIn.placeholder = 'm:ss'; tsIn.title = 'Video time for this note';
+    const tsLink = $('a', '', row); tsLink.target = '_blank'; tsLink.rel = 'noopener';
+    $('span', 'un-sp', row);
+    const del = $('button', 'un-btn danger', row); del.textContent = 'Delete';
+    const done = $('button', 'un-btn primary', row); done.textContent = 'Done';
+    const refresh = () => {
+      num.textContent = state.notes.indexOf(n) + 1;
+      prev.textContent = (n.ts != null ? '@' + fmt(n.ts) + ' ' : '') + (n.text.split('\n')[0] || '(empty)');
+      tsIn.value = n.ts != null ? fmt(n.ts) : '';
+      if (vidUrl && n.ts != null) { tsLink.href = vidUrl + '&t=' + n.ts + 's'; tsLink.textContent = 'open video'; } else { tsLink.removeAttribute('href'); tsLink.textContent = ''; }
+    };
+    ta.value = n.text;
+    ta.oninput = () => { n.text = ta.value; n.updated = Date.now(); refresh(); persist(); };
+    tsIn.onchange = () => { n.ts = parseTs(tsIn.value); n.updated = Date.now(); refresh(); persist(); };
+    const close = () => { w.classList.remove('open'); if (!n.text.trim()) remove(n); };
+    let drag = null, dragged = false;
+    pin.title = 'Click to open, drag to move';
+    pin.addEventListener('pointerdown', e => { if (e.button !== 0) return; const r = w.getBoundingClientRect(); drag = { x: e.clientX, y: e.clientY, ox: e.clientX - r.left, oy: e.clientY - r.top, moved: false }; pin.setPointerCapture(e.pointerId); });
+    pin.addEventListener('pointermove', e => {
+      if (!drag) return;
+      if (!drag.moved && Math.hypot(e.clientX - drag.x, e.clientY - drag.y) < 5) return;
+      drag.moved = true; w.classList.add('dragging');
+      w.style.left = (e.clientX - drag.ox + scrollX) + 'px'; w.style.top = (e.clientY - drag.oy + scrollY) + 'px';
+    });
+    const endDrag = e => {
+      if (!drag) return; const d = drag; drag = null; w.classList.remove('dragging');
+      if (!d.moved) return;
+      dragged = true; setTimeout(() => dragged = false, 0);
+      const x = e.clientX - d.ox, y = e.clientY - d.oy;
+      layer.style.display = 'none'; let el = document.elementFromPoint(Math.max(1, x + 2), Math.max(1, y + 2)); layer.style.display = '';
+      el = el && ROOT.contains(el) ? (el.closest(BLOCKS) || ROOT) : ROOT;
+      if (!ROOT.contains(el)) el = ROOT;
+      const r = el.getBoundingClientRect();
+      n.anchor = pathOf(el); n.dx = r.width ? Math.min(Math.max((x - r.left) / r.width, 0), 1) : 0; n.dy = Math.max(0, y - r.top); n.updated = Date.now();
+      place(n); persist();
+    };
+    pin.addEventListener('pointerup', endDrag);
+    pin.addEventListener('pointercancel', endDrag);
+    pin.onclick = e => { e.stopPropagation(); if (dragged) return; const o = !w.classList.contains('open'); layer.querySelectorAll('.un-note.open').forEach(x => x !== w && x.classList.remove('open')); w.classList.toggle('open', o); if (o) ta.focus(); };
+    done.onclick = close;
+    del.onclick = () => { if (!n.text.trim() || confirmDelete()) remove(n); };
+    ta.onkeydown = e => { if (e.key === 'Escape' || (e.key === 'Enter' && (e.ctrlKey || e.metaKey))) { e.preventDefault(); close(); } };
+    w.addEventListener('click', e => e.stopPropagation());
+    w._refresh = refresh; refresh(); place(n);
+    if (open) { w.classList.add('open'); ta.focus(); }
+  }
+  const confirmDelete = () => { const t = Date.now(); if (confirmDelete.t && t - confirmDelete.t < 3000) return true; confirmDelete.t = t; status.textContent = 'Click Delete again to confirm'; setTimeout(setStatus, 3000); return false; };
+  function remove(n) { state.notes = state.notes.filter(x => x !== n); state.deleted.push(n.id); const v = views.get(n.id); if (v) v.remove(); views.delete(n.id); views.forEach(v => v._refresh && v._refresh()); persist(); }
+
+  function renderList() {
+    list.replaceChildren();
+    if (!state.notes.length) { $('div', '', list).textContent = 'No notes yet. Click anywhere on the page to add one.'; return; }
+    const sorted = [...state.notes].sort((a, b) => views.get(a.id).offsetTop - views.get(b.id).offsetTop);
+    sorted.forEach(n => { const d = $('div', '', list); d.textContent = `${state.notes.indexOf(n) + 1}. ${n.ts != null ? '@' + fmt(n.ts) + ' ' : ''}${n.text.slice(0, 120) || '(empty)'}`; d.onclick = () => { const v = views.get(n.id); scrollTo({ top: v.offsetTop - innerHeight / 3, behavior: 'smooth' }); v.classList.add('open'); }; });
+  }
+
+  // ---- click anywhere in the article to add a note ----
+  document.addEventListener('click', e => {
+    if (!mode || document.body.classList.contains('un-hidden')) return;
+    if (e.target.closest('a,button,input,textarea,select,label,summary,[data-un-ui],.un-note')) return;
+    if (!ROOT.contains(e.target)) return;
+    if (String(getSelection()).length) return; // user was selecting text
+    if (layer.querySelector('.un-note.open')) { layer.querySelectorAll('.un-note.open').forEach(w => w.querySelector('.un-btn.primary').click()); return; }
+    const el = e.target.closest(BLOCKS) || ROOT, r = el.getBoundingClientRect();
+    const n = { id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), anchor: pathOf(el), dx: Math.min(Math.max((e.clientX - r.left) / r.width, 0), 1), dy: Math.max(0, e.clientY - r.top), text: '', ts: nearestTs(el), created: Date.now(), updated: Date.now() };
+    state.notes.push(n); render(n, true); setStatus();
+  });
+  document.addEventListener('keydown', e => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') { e.preventDefault(); saveFile(); return; }
+    if (e.target.closest && e.target.closest('input,textarea')) return;
+    if (e.key === 'n' || e.key === 'N') setMode(!mode);
+    if (e.key === 'h' || e.key === 'H') showBtn.click();
+  });
+  addEventListener('resize', placeAll);
+  addEventListener('load', placeAll);
+  new ResizeObserver(placeAll).observe(ROOT);
+
+  // ---- saving ----
+  function pageWithNotes() {
+    const doc = document.documentElement.cloneNode(true);
+    doc.querySelectorAll('[data-un-ui]').forEach(x => x.remove());
+    const b = doc.querySelector('body'); b.classList.remove('un-mode', 'un-hidden'); if (!b.className) b.removeAttribute('class');
+    doc.querySelector('#un-data').textContent = JSON.stringify({ notes: state.notes.filter(n => n.text.trim()), savedAt: new Date().toISOString() }).replace(/</g, '\\u003c');
+    return '<!doctype html>\n' + doc.outerHTML;
+  }
+  function download(name, text, type) { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type })); a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); }
+  async function saveFile() {
+    const html = pageWithNotes(), name = decodeURIComponent(location.pathname.split('/').pop() || PAGE + '.html');
+    if (window.showSaveFilePicker) {
+      try {
+        if (!fileHandle) fileHandle = await showSaveFilePicker({ suggestedName: name, types: [{ description: 'HTML page', accept: { 'text/html': ['.html'] } }] });
+        const w = await fileHandle.createWritable(); await w.write(html); await w.close();
+        dirty = false; setStatus(); status.textContent += ' · saved to ' + fileHandle.name; return;
+      } catch (e) { if (e.name === 'AbortError') return; fileHandle = null; }
+    }
+    download(name, html, 'text/html'); dirty = false; setStatus();
+  }
+  function exportJson() { download(PAGE.replace(/\.html$/, '') + '.notes.json', JSON.stringify({ page: PAGE, notes: state.notes }, null, 2), 'application/json'); }
+  function importJson() {
+    const i = document.createElement('input'); i.type = 'file'; i.accept = '.json,application/json';
+    i.onchange = async () => { try { const d = JSON.parse(await i.files[0].text()); let k = 0; (d.notes || []).forEach(n => { if (!state.notes.some(x => x.id === n.id)) { state.notes.push(n); render(n, false); k++; } }); persist(); status.textContent = `Imported ${k} note${k === 1 ? '' : 's'}`; } catch (e) { status.textContent = 'Import failed: not a notes JSON'; } };
+    i.click();
+  }
+
+  state.notes.forEach(n => render(n, false));
+  dirty = false; setStatus();
+})();
+</script>
+
+
+</body>
+</html>

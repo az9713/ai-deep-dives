@@ -23,6 +23,7 @@ https://az9713.github.io/ai-deep-dives/
 
 | Page | Source |
 | --- | --- |
+| [What’s new in GPT-6.3 Astra? Sound, motion and persistent mode](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-18/gpt-6-3-astra-whats-new-openai.html) | [OpenAI](https://www.youtube.com/watch?v=2Lx_Bgd7ILo) |
 | [An AI paper-trading bot from Claude Code, Zapier MCP and Grok Bot: Eric Tech's build works, the strategy loses to buy and hold](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-18/ai-trading-bot-claude-grokbot-eric-tech.html) | [Eric Tech](https://www.youtube.com/watch?v=oIo1IzEBFeU) |
 | [Seven cents a minute to be watched: Nate Herk puts GPT-Live-1.2 through five camera tests](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-18/gpt-live-1-2-camera-tests-nate-herk.html) | [Nate Herk](https://www.youtube.com/watch?v=cBf_vImVP10) |
 | [Seedance 2.6 tested: Brock Mesarich's four Claude-written film scenes and a cost shootout vs Seedance 2.5 and Muse 2](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-18/seedance-2-6-tests-brock-mesarich.html) | [Brock Mesarich](https://www.youtube.com/watch?v=Om3zxVWH_xI) |
