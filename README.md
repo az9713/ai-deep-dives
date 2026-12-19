@@ -23,6 +23,7 @@ https://az9713.github.io/ai-deep-dives/
 
 | Page | Source |
 | --- | --- |
+| [Grok Build 201: from one agent to a software factory, and why trust is the real bottleneck](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-18/grok-build-201-software-factory-spacexsi.html) | [Grok Build](https://www.youtube.com/watch?v=DNqY1KlOz_A) |
 | [What’s new in GPT-6.3 Astra? Sound, motion and persistent mode](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-18/gpt-6-3-astra-whats-new-openai.html) | [OpenAI](https://www.youtube.com/watch?v=2Lx_Bgd7ILo) |
 | [An AI paper-trading bot from Claude Code, Zapier MCP and Grok Bot: Eric Tech's build works, the strategy loses to buy and hold](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-18/ai-trading-bot-claude-grokbot-eric-tech.html) | [Eric Tech](https://www.youtube.com/watch?v=oIo1IzEBFeU) |
 | [Seven cents a minute to be watched: Nate Herk puts GPT-Live-1.2 through five camera tests](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-18/gpt-live-1-2-camera-tests-nate-herk.html) | [Nate Herk](https://www.youtube.com/watch?v=cBf_vImVP10) |
