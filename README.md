@@ -23,6 +23,7 @@ https://az9713.github.io/ai-deep-dives/
 
 | Page | Source |
 | --- | --- |
+| [Strider Mechsuit in one day: Stefan rebuilds a Wuthering Waves mech with Tripo P2, Claude and Unity](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-19/strider-mech-one-day-rebuild-stefan-3d-ai.html) | [Stefan 3D AI](https://www.youtube.com/watch?v=8cQe-11nyCQ) |
 | [Hover: Mark Kashef's open-source Skydive you can talk to, built from six repos, Decision 2 and full-duplex voice](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-19/hover-open-source-skydive-any-model-mark-kashef.html) | [Mark Kashef](https://www.youtube.com/watch?v=nuDQ-xR0nLY) |
 | [Anthropic's new Claude Code playbook: AI LABS walks through Lydia Hallie's setup guide](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-19/claude-code-playbook-lydia-hallie-ai-labs.html) | [AI LABS](https://www.youtube.com/watch?v=A7DCx2ZTEWg) |
 | [One chat, many threads, no laptop: Nate Herk runs Claude Projects entirely in the cloud](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-19/claude-projects-cloud-setup-nate-herk.html) | [Nate Herk](https://www.youtube.com/watch?v=9WxDKVf3DWY) |
