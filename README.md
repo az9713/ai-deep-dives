@@ -23,6 +23,7 @@ https://az9713.github.io/ai-deep-dives/
 
 | Page | Source |
 | --- | --- |
+| [Hover: Mark Kashef's open-source Skydive you can talk to, built from six repos, Decision 2 and full-duplex voice](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-19/hover-open-source-skydive-any-model-mark-kashef.html) | [Mark Kashef](https://www.youtube.com/watch?v=nuDQ-xR0nLY) |
 | [Anthropic's new Claude Code playbook: AI LABS walks through Lydia Hallie's setup guide](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-19/claude-code-playbook-lydia-hallie-ai-labs.html) | [AI LABS](https://www.youtube.com/watch?v=A7DCx2ZTEWg) |
 | [One chat, many threads, no laptop: Nate Herk runs Claude Projects entirely in the cloud](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-19/claude-projects-cloud-setup-nate-herk.html) | [Nate Herk](https://www.youtube.com/watch?v=9WxDKVf3DWY) |
 | [GPT-6.3 Astra for developers: Romain Huet's Codex tour, every prompt verbatim](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-19/gpt-6-3-astra-for-developers-romain-huet-openai.html) | [OpenAI (Romain Huet)](https://www.youtube.com/watch?v=rULRmRt6UT0) |
