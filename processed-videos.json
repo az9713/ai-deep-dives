@@ -1,6 +1,17 @@
 [
  {
   "date": "2026-12-19",
+  "title": "Anthropic's new Claude Code playbook: AI LABS walks through Lydia Hallie's setup guide",
+  "creator": "AI LABS",
+  "video_ids": [
+   "A7DCx2ZTEWg"
+  ],
+  "page": "2026-12/2026-12-19/claude-code-playbook-lydia-hallie-ai-labs.html",
+  "source_url": "",
+  "page_url": "https://az9713.github.io/ai-deep-dives/2026-12/2026-12-19/claude-code-playbook-lydia-hallie-ai-labs.html"
+ },
+ {
+  "date": "2026-12-19",
   "title": "One chat, many threads, no laptop: Nate Herk runs Claude Projects entirely in the cloud",
   "creator": "Nate Herk | AI Automation",
   "video_ids": [
