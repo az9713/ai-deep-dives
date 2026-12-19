@@ -1,6 +1,17 @@
 [
  {
   "date": "2026-12-19",
+  "title": "GPT-6.3 Astra for developers: Romain Huet's Codex tour, every prompt verbatim",
+  "creator": "OpenAI (Romain Huet)",
+  "video_ids": [
+   "rULRmRt6UT0"
+  ],
+  "page": "2026-12/2026-12-19/gpt-6-3-astra-for-developers-romain-huet-openai.html",
+  "source_url": "",
+  "page_url": "https://az9713.github.io/ai-deep-dives/2026-12/2026-12-19/gpt-6-3-astra-for-developers-romain-huet-openai.html"
+ },
+ {
+  "date": "2026-12-19",
   "title": "Everything new in Claude this month: widgets, desktop apps, Explore remixes and Claude Code themes",
   "creator": "Claude (Anthropic)",
   "video_ids": [
