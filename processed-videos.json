@@ -1,6 +1,17 @@
 [
  {
   "date": "2026-12-19",
+  "title": "Qwen 4 at 4-bit on a base 16 GB Mac mini: Bart tests 31 local engines, and six Splash flags hit 54 tok/s and 100K context",
+  "creator": "Bart Explains Local AI",
+  "video_ids": [
+   "ayxQ_vkuUqM"
+  ],
+  "page": "2026-12/2026-12-19/qwen4-16gb-mac-mini-31-engines-bart-slodyczka.html",
+  "source_url": "",
+  "page_url": "https://az9713.github.io/ai-deep-dives/2026-12/2026-12-19/qwen4-16gb-mac-mini-31-engines-bart-slodyczka.html"
+ },
+ {
+  "date": "2026-12-19",
   "title": "Alex Finn's ChatGPT 6.3 Astra Persistent-mode workflow: the gauntlet prompt, a five-day game build, and the usage argument",
   "creator": "Alex Finn",
   "video_ids": [

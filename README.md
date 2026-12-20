@@ -23,6 +23,7 @@ https://az9713.github.io/ai-deep-dives/
 
 | Page | Source |
 | --- | --- |
+| [Qwen 4 at 4-bit on a base 16 GB Mac mini: Bart tests 31 local engines, and six Splash flags hit 54 tok/s and 100K context](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-19/qwen4-16gb-mac-mini-31-engines-bart-slodyczka.html) | [Bart Explains Local AI](https://www.youtube.com/watch?v=ayxQ_vkuUqM) |
 | [Alex Finn's ChatGPT 6.3 Astra Persistent-mode workflow: the gauntlet prompt, a five-day game build, and the usage argument](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-19/astra-persistent-mode-hack-alex-finn.html) | [Alex Finn](https://www.youtube.com/watch?v=5k_-NL3LLDM) |
 | [Anthropic Rattle: a Rust-like language with compile-time proofs, the AnTT proof assistant built for agents, and a formal x86-64 Linux model](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-19/anthropic-rattle-formal-verification-developers-digest.html) | [Developers Digest](https://www.youtube.com/watch?v=KZW4Z11MnuM) · [Repo](https://github.com/anthropics/rattle) |
 | [Riley Brown's six AI predictions for 2027](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-19/riley-brown-six-ai-predictions-2027.html) | [Riley Brown](https://www.youtube.com/watch?v=Uw8L2R6Mrbo) |
