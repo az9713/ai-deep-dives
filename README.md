@@ -23,6 +23,7 @@ https://az9713.github.io/ai-deep-dives/
 
 | Page | Source |
 | --- | --- |
+| [Anthropic Rattle: a Rust-like language with compile-time proofs, the AnTT proof assistant built for agents, and a formal x86-64 Linux model](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-19/anthropic-rattle-formal-verification-developers-digest.html) | [Developers Digest](https://www.youtube.com/watch?v=KZW4Z11MnuM) · [Repo](https://github.com/anthropics/rattle) |
 | [Riley Brown's six AI predictions for 2027](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-19/riley-brown-six-ai-predictions-2027.html) | [Riley Brown](https://www.youtube.com/watch?v=Uw8L2R6Mrbo) |
 | [Claude Design, 19 tips from Ben AI: from the default AI look to a design project that judges its own work](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-19/claude-design-19-tips-ben-ai.html) | [Ben AI](https://www.youtube.com/watch?v=UCf67jYLT1I) |
 | [Plan the camera in Blender, render in Happy Wan: Higgsfield's Astra 6.3 blocking for six AI video shots](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-19/astra-6-3-blender-blocking-higgsfield.html) | [Higgsfield AI](https://www.youtube.com/watch?v=sc4sUCCUKFk) · [Blog](https://higgsfield.ai/@adilinthewildtempo/blogs/gpt-astra-6-3-blender-is-the-best-way-to-make-ai-videos-full-tutorial) |

@@ -1,6 +1,17 @@
 [
  {
   "date": "2026-12-19",
+  "title": "Anthropic Rattle: a Rust-like language with compile-time proofs, the AnTT proof assistant built for agents, and a formal x86-64 Linux model",
+  "creator": "Developers Digest",
+  "video_ids": [
+   "KZW4Z11MnuM"
+  ],
+  "page": "2026-12/2026-12-19/anthropic-rattle-formal-verification-developers-digest.html",
+  "source_url": "",
+  "page_url": "https://az9713.github.io/ai-deep-dives/2026-12/2026-12-19/anthropic-rattle-formal-verification-developers-digest.html"
+ },
+ {
+  "date": "2026-12-19",
   "title": "Riley Brown's six AI predictions for 2027: hit games by non-coders, computer use too fast to watch, hirable AI employees, permanent agents, a one-person Pixar film, and editors leaving Premiere",
   "creator": "Riley Brown",
   "video_ids": [
