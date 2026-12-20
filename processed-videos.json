@@ -1,6 +1,17 @@
 [
  {
   "date": "2026-12-20",
+  "title": "Hill climbing: how Gemini 4 Neon made Gemma 4 7x faster on a DGX Spark without training, and the four-part loop that keeps it honest",
+  "creator": "Prompt Engineering",
+  "video_ids": [
+   "N5BlCkiw7HQ"
+  ],
+  "page": "2026-12/2026-12-20/gemma-4-7x-faster-hill-climbing-prompt-engineering.html",
+  "source_url": "",
+  "page_url": "https://az9713.github.io/ai-deep-dives/2026-12/2026-12-20/gemma-4-7x-faster-hill-climbing-prompt-engineering.html"
+ },
+ {
+  "date": "2026-12-20",
   "title": "Seven open-source privacy tools Nate Herk says the FBI wishes it could ban: OnionShare, VeraCrypt, Signal, MVT, Mullvad, Tor, GrapheneOS",
   "creator": "Nate Herk | AI Automation",
   "video_ids": [
