@@ -1,6 +1,17 @@
 [
  {
   "date": "2026-12-20",
+  "title": "GPT-6.3 Astra alone vs Astra inside Aura: three game builds, the cost cards, and a 24-hour pirate battle in Unreal",
+  "creator": "Stefan 3D AI",
+  "video_ids": [
+   "16DEaqVG92U"
+  ],
+  "page": "2026-12/2026-12-20/best-way-make-games-astra-aura-stefan-3d-ai.html",
+  "source_url": "",
+  "page_url": "https://az9713.github.io/ai-deep-dives/2026-12/2026-12-20/best-way-make-games-astra-aura-stefan-3d-ai.html"
+ },
+ {
+  "date": "2026-12-20",
   "title": "Hill climbing: how Gemini 4 Neon made Gemma 4 7x faster on a DGX Spark without training, and the four-part loop that keeps it honest",
   "creator": "Prompt Engineering",
   "video_ids": [
