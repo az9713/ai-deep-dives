@@ -1,6 +1,17 @@
 [
  {
   "date": "2026-12-19",
+  "title": "Alex Finn's ChatGPT 6.3 Astra Persistent-mode workflow: the gauntlet prompt, a five-day game build, and the usage argument",
+  "creator": "Alex Finn",
+  "video_ids": [
+   "5k_-NL3LLDM"
+  ],
+  "page": "2026-12/2026-12-19/astra-persistent-mode-hack-alex-finn.html",
+  "source_url": "",
+  "page_url": "https://az9713.github.io/ai-deep-dives/2026-12/2026-12-19/astra-persistent-mode-hack-alex-finn.html"
+ },
+ {
+  "date": "2026-12-19",
   "title": "Anthropic Rattle: a Rust-like language with compile-time proofs, the AnTT proof assistant built for agents, and a formal x86-64 Linux model",
   "creator": "Developers Digest",
   "video_ids": [
