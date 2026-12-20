@@ -1,5 +1,16 @@
 [
  {
+  "date": "2026-12-20",
+  "title": "Seven open-source privacy tools Nate Herk says the FBI wishes it could ban: OnionShare, VeraCrypt, Signal, MVT, Mullvad, Tor, GrapheneOS",
+  "creator": "Nate Herk | AI Automation",
+  "video_ids": [
+   "xrNpxpGz_os"
+  ],
+  "page": "2026-12/2026-12-20/seven-privacy-repos-fbi-nate-herk.html",
+  "source_url": "",
+  "page_url": "https://az9713.github.io/ai-deep-dives/2026-12/2026-12-20/seven-privacy-repos-fbi-nate-herk.html"
+ },
+ {
   "date": "2026-12-19",
   "title": "Qwen 4 at 4-bit on a base 16 GB Mac mini: Bart tests 31 local engines, and six Splash flags hit 54 tok/s and 100K context",
   "creator": "Bart Explains Local AI",

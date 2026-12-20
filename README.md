@@ -19,6 +19,12 @@ https://az9713.github.io/ai-deep-dives/
 
 ## Pages
 
+### 2026-12-20
+
+| Page | Source |
+| --- | --- |
+| [Seven open-source privacy tools Nate Herk says the FBI wishes it could ban: OnionShare, VeraCrypt, Signal, MVT, Mullvad, Tor, GrapheneOS](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-20/seven-privacy-repos-fbi-nate-herk.html) | [Nate Herk](https://www.youtube.com/watch?v=xrNpxpGz_os) |
+
 ### 2026-12-19
 
 | Page | Source |
