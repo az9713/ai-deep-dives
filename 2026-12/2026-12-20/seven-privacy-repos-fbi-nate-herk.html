@@ -69,7 +69,7 @@
 <p class="lede">A clickbait title over a sound list. Nate walks through seven open-source projects, each closing one hole a warrant or a thief could use: OnionShare for sending files without a cloud in the middle, VeraCrypt for encryption with no spare key, Signal for messages the provider cannot read, Amnesty's MVT for spyware checks, Mullvad for a VPN with no account identity, Tor Browser for hiding who you are, and GrapheneOS for a Pixel that re-locks itself. Each story he tells (BitLocker keys handed to the FBI, the Dantas drives the FBI could not open, the Mullvad raid that found nothing) checks out against the sources he flashes on screen. None of these tools is illegal or under threat of a ban; the FBI itself told Americans in December 2024 to use encrypted messaging.</p>
 <p class="meta">Source: <a href="https://www.youtube.com/watch?v=xrNpxpGz_os">I Tested 7 Github Repos the FBI Wishes It Could Ban</a>, Nate Herk | AI Automation, published 20 December 2026 (10:25). Grounded in YouTube's auto-captions and the whole video captured once per second (590 frames), with 1080p re-grabs of every screen shown here. Repo links are from the video description and were checked to resolve. Setup steps marked <span class="docs">from docs</span> fill gaps from each project's official documentation. Analyst commentary sits in green boxes. A Mullvad account number shown in the video is blurred.</p>
 <nav class="toc" aria-label="Contents">
-<a href="#tldr">TL;DR</a><a href="#table">All 7 at a glance</a><a href="#prompts">Every prompt</a><a href="#onionshare">1 OnionShare</a><a href="#veracrypt">2 VeraCrypt</a><a href="#signal">3 Signal</a><a href="#mvt">4 MVT</a><a href="#mullvad">5 Mullvad VPN</a><a href="#tor">6 Tor Browser</a><a href="#grapheneos">7 GrapheneOS</a><a href="#analysis">Analysis</a><a href="#build">Build ideas</a><a href="#sources">Sources</a>
+<a href="#tldr">TL;DR</a><a href="#table">All 7 at a glance</a><a href="#prompts">Every prompt</a><a href="#onionshare">1 OnionShare</a><a href="#veracrypt">2 VeraCrypt</a><a href="#signal">3 Signal</a><a href="#mvt">4 MVT</a><a href="#mullvad">5 Mullvad VPN</a><a href="#tor">6 Tor Browser</a><a href="#grapheneos">7 GrapheneOS</a><a href="#analysis">Analysis</a><a href="#build">Build ideas</a><a href="#transcript">Transcript</a><a href="#sources">Sources</a>
 </nav>
 
 <section id="tldr">
@@ -283,6 +283,103 @@ Can you walk me through each step of the setup</blockquote><p class="source">Typ
 <li><b>OnionShare for client hand-offs:</b> wrap <code>onionshare-cli</code> in a small script that shares a folder, sends the address by email and the private key by Signal, and auto-stops after the first download; a fit for the contracts and API keys he mentions.</li>
 <li><b>Scheduled MVT check:</b> a monthly job that runs <code>mvt-ios download-iocs</code> and <code>check-backup</code> against your latest encrypted backup and alerts only on <code>_detected</code> files.</li>
 </ul>
+</section>
+
+<section id="transcript">
+<h2>Full transcript</h2>
+<details><summary>YouTube auto-captions, lightly cleaned (click to expand)</summary>
+<pre id="transcript-text" style="white-space:pre-wrap;font-size:.88rem;color:var(--muted)">I Tested 7 Github Repos the FBI Wishes It Could Ban - Nate Herk | AI Automation (10:25, 2026-12-20)
+https://www.youtube.com/watch?v=xrNpxpGz_os
+YouTube auto-captions (lightly cleaned: Veracrypt/Tor/Mullvad/GrapheneOS spellings).
+
+0:00 I don&#x27;t think the FBI wants me to show you this, but I found seven GitHub repos that I&#x27;m honestly surprised are still up. These repos are made to make any investigator&#x27;s job as hard as possible.
+0:09 Some of the repos I found can hide your phone files and conversations from anyone who wants to get to them. So, I&#x27;m going to show you what each one does and how you can use them. So, let&#x27;s get into
+0:17 it. Okay, so this first one fixes something that you probably do every week without even thinking about it.
+0:21 When you send someone a big file, you probably use something like Google Drive or Dropbox or WeTransfer where you upload it, you send them a link, and then they have the ability to download
+0:29 it. But the whole time your file is sitting on that company&#x27;s computers and anyone with the right paperwork can ask that company to hand it over. So basically every file you share can be
+0:37 accessed by someone else. So this repo is called OnionShare. Instead of uploading your file anywhere, it turns your own computer into the place where that file is hosted and it gives you a
+0:45 link that&#x27;s just a long random web address and the person that you&#x27;re sending it to opens that link in the Tor browser and it downloads that file straight from your machine. And this
+0:53 repo is completely free. You also don&#x27;t need to be technical to use any of the repos on the list because you can literally just give Claude the link to the GitHub repo and you can have it walk
+1:00 you through exactly what you need to do to set it up. And a lot of the times like with OnionShare, you can just download the app and it&#x27;s good to go right away. Now, this one is really
+1:08 useful if you want to send something sensitive to a client like a contract, a customer list, passwords, API keys, or screen recording of their process for an automation that you&#x27;re building. And
+1:16 it&#x27;s also great for sharing and receiving company files with your team.
+1:19 Now, as always, there are things that you need to be careful about. Anyone who gets that address can download the file.
+1:24 So don&#x27;t paste it into an app that somebody else might be able to read. And the other stipulation is that your computer has to stay on until they&#x27;ve downloaded it because if you close the
+1:32 laptop or you turn off the computer, the link will not be accessible. So that first one, OnionShare, helps you secure the files you send. But I&#x27;m sure you also want to secure the files that are
+1:40 sitting on your computer right now. And that&#x27;s exactly what this next repo, VeraCrypt, actually does. If you&#x27;re on Windows, your drive might already be
+1:48 locked with something like BitLocker, which means if someone steals your laptop and pulls the drive out, they can&#x27;t read it without that specific BitLocker key. The problem is that Windows
+1:56 saves a spare copy of that key to your Microsoft account so that you can get back in if you ever get locked out. But that also means Microsoft is holding a copy of the key to your laptop. And
+2:04 earlier this year, Microsoft handed the FBI the keys to three laptops in a fraud case in Guam. So what VeraCrypt does is lock your files without making a
+2:11 spare. You basically can pick a password and it locks a folder, a USB drive or your whole drive. And to anyone who doesn&#x27;t have that password, what&#x27;s inside just looks like random gibberish.
+2:20 There is no copy of this key anywhere.
+2:22 And not even VeraCrypt knows what it is. And this is so effective that the FBI has already tried to get past it and failed. In 2008, Brazilian police seized
+2:30 five hard drives from a banker named Daniel Dantas and they were locked with TrueCrypt, which is the program that VeraCrypt was built from. Brazil&#x27;s own experts tried and couldn&#x27;t get in. So
+2:38 they sent the drives to the FBI and the FBI tried for 12 months before they gave up and sent them [music] back. Now setting something like this up is pretty simple because once again you just
+2:46 download VeraCrypt, you create a new encrypted container which you can think of as a vault that sits on your computer just like any other file and then you pick how big you want it to be and you
+2:54 can set a long password that you&#x27;ve never used anywhere else and then whenever you need it you open it in VeraCrypt with your password and it shows up like a normal drive. You drag
+3:02 your files in, you close it and it&#x27;s locked again. Just to give you some ideas, you could also use this to keep your intellectual property or, you know, scans of your ID secure. And you could
+3:10 lock an external drive with all of your important projects on it. But remember, this thing is meant to be super secure.
+3:15 You really have to remember your password. You have to be careful with it because there&#x27;s no spare key. So, if you forget it, nobody can help you out.
+3:21 There&#x27;s not just like a forgot password reset option. Not even VeraCrypt can help you out here. Real quick, guys, I&#x27;ve got this completely free kit that I want to give to you all on helping you
+3:28 build your own AIOS. Whether you need to build it or whether you need to scale it up, this is the full kit. It&#x27;s based on my actual framework I call the Herk Loop. Context, connections,
+3:36 capabilities, and cadence. This thing comes with six skills. It helps you set up a brain. It helps you set up your priorities in your business and it interviews you. It is exactly how I
+3:44 built my own actual AI operating system and it&#x27;s how I&#x27;m able to move so fast.
+3:47 So, if you guys want this, the link for this is down in the description. But anyways, let&#x27;s get back to the video.
+3:52 Okay, so far we&#x27;ve secured the files on your computer. But there&#x27;s another place where you want the same level of security, and that is your phone, your mobile device. In 2021, a transparency
+4:01 group used a public records request to get an internal FBI document called lawful access. And it shows agents what they can legally get from nine of the
+4:08 biggest messaging apps. So with WhatsApp, the FBI can see who you&#x27;re messaging updated every 15 minutes. And with iMessage, if your messages are backed up to iCloud, they can get those
+4:17 messages themselves. So there&#x27;s this repo called Signal. And Signal only has to hand over two things, which are the date you signed up and the last time you connected. That&#x27;s because Signal itself
+4:25 can&#x27;t read your messages and keeps almost no data about you. Each message gets locked on your phone before it&#x27;s sent and only the other person&#x27;s phone can actually unlock it. So, not even
+4:34 Signal themselves can read them. And even the FBI themselves has told people to use apps like this. In late 2024, Chinese hackers broke into US phone
+4:41 companies like AT&amp;T and Verizon. So, in December, FBI officials told Americans, &quot;Hey, use encrypted apps instead of regular texts.&quot; And the government cyber
+4:49 security agency put out a guide for high-profile targets that names Signal specifically. Setting this thing up is super simple because you just download
+4:56 Signal on your iPhone or Android and sign up with your phone number. And if you want it on your computer, there&#x27;s also a desktop app for Mac and Windows and Linux as well. And then you just use
+5:04 it like any other messaging app. So if you&#x27;re already sending information that&#x27;s sensitive and you don&#x27;t want it seeing the light of day or being able to be tracked down or caught, then Signal
+5:12 will be your friend here. All right. So now the problem is that if your phone has some kind of spyware on it, an attacker could still see your messages even if you&#x27;re using something like
+5:21 Signal. And that&#x27;s what this next repo is for. It&#x27;s called MVT, which stands for mobile verification toolkit, and it was built by Amnesty International&#x27;s
+5:28 Security Lab. Most spyware out there is designed to be almost invisible, but MVT can still detect it. The way it does this is by collecting all the small
+5:36 traces that spyware leaves behind, like the web addresses that it talks to and the names of programs it runs. And then what it does is it checks a backup of your phone against all of those things.
+5:45 And if it finds a match, there&#x27;s a really good chance that spyware is on your device. So, think about this like a crime scene where police search for DNA fingerprints and then they compare those
+5:53 things to the ones that they already have on file in their database. MVT does that same thing with your phone where it pulls out what it finds and compares it to every spyware fingerprint that they
+6:02 have on file. So, this one command in the GitHub repo runs from the command line. So, it&#x27;s the one where I would literally just paste the link into Claude and have it walk me through each
+6:10 step of the setup. You install MVT on your computer and if you have an iPhone, you make an encrypted backup of it on that computer. And then you just run one command to download the latest list of
+6:18 spyware prints. You point MVT at your backup and if anything matches, it shows up in the results. And this also works for Android phones. One thing to keep in
+6:26 mind though is that MVT can only catch spyware that&#x27;s already been documented.
+6:29 So something brand new that nobody has found yet won&#x27;t show up because it&#x27;s not going to be in their database. But unless you&#x27;re a journalist or you work for the government, I don&#x27;t think that&#x27;s very likely to be on your phone. All
+6:38 right, so this next repo is called Mullvad and it&#x27;s a VPN that doesn&#x27;t even know who you are. A VPN is a virtual private network and it basically hides
+6:46 what you do online from your internet provider because your traffic goes through Mullvad&#x27;s computers first. So your provider only sees that you&#x27;re using a VPN instead of every single site
+6:53 that you&#x27;re visiting. Now think about every app you signed up for this year.
+6:56 It probably asked you for your email, a password, and probably your name and maybe a credit card on file. And every one of those things is something that a company can be ordered to hand over.
+7:04 Mullvad skips all of that because there&#x27;s no email, no username, no password. You just click one button and you get a random 16-digit number and that is your
+7:12 account and you can pay by card or crypto or literally mail them cash in an envelope. And this has already been put to the test because in 2023, at least
+7:20 six officers from Sweden&#x27;s national police walked into Mullvad&#x27;s office in Gothenburg with a search warrant and they came to take computers with customer data on them. But Mullvad showed
+7:28 them how the service works and there just wasn&#x27;t any customer data to take.
+7:31 So after checking with the prosecutor, they left with literally nothing. So to get this thing set up, you generate your account number on Mullvad site and you add time to it. And then you download the app which is open source on GitHub.
+7:40 Then if you&#x27;re working, you know, at a coffee shop or an airport, you can just turn it on and whoever else is on that Wi-Fi can&#x27;t see what you&#x27;re doing. Or you can even just use this at home so
+7:48 your internet provider can&#x27;t build a list of every site that you&#x27;re visiting.
+7:51 So you can think of this like any other VPN provider, just way more private. All right. Now, this next one is probably the most popular one on the list and a lot of people don&#x27;t even know it still
+7:59 exists. It&#x27;s called Tor and it hides who you are normally. You might have heard us mention this one earlier in this video. Normally, every site that you visit can see where you&#x27;re
+8:07 connecting from, but with Tor, your traffic bounces through three volunteer computers around the world before it actually goes to the site. The first one knows who you are, but not where you&#x27;re
+8:14 going. And the last one knows where you&#x27;re going, but not who you are, which makes it really, really hard to trace what you&#x27;re doing back to you. The reason a lot of people think it&#x27;s gone
+8:21 is that back in 2013, the FBI shut down Silk Road, which was the most famous site running on Tor. But Tor itself was never shut down, and the code is
+8:29 still public on GitHub, so you can still use it to keep your activity private.
+8:31 You just go ahead and download the Tor browser and then you go into its settings and you set the security level to safest and that basically turns off JavaScript which is the code that runs
+8:39 inside most web pages and is a big part of how sites can track you. So think of it as a normal browser that&#x27;s always in private mode that&#x27;s actually private
+8:46 mode. The downside is that it&#x27;s pretty slow and that&#x27;s just because of the way it works. Your traffic takes the long way around. So pages load slower than you&#x27;re used to and some websites might
+8:54 not work at all. I would only use this for things that are extremely sensitive.
+8:58 All right, moving on to the last repo of the day. This one is GrapheneOS, which is a free open source operating system that replaces the normal Android on a
+9:06 Pixel phone and it makes it way more secure. Now, the main reason is a setting that restarts your phone on its own. When your phone is just restarted and you haven&#x27;t typed your PIN yet, your
+9:14 data is fully [music] locked and that&#x27;s called before first unlock. But once you unlock it, the keys to your data are sitting in the phone&#x27;s memory. And that&#x27;s what cracking tools go after to
+9:21 pull your information out. So, GrapheneOS restarts your phone by itself once it&#x27;s been locked for 18 hours, which clears those keys out of the memory, and it locks everything back up. And then
+9:30 you can just set the timer anywhere from 10 minutes to 72 hours. You can also set a panic pin. So if anyone ever forces you to unlock your phone, you can just
+9:37 type that panic pin instead and it wipes the phone. So to get it, first you need a Pixel because GrapheneOS only runs on Google Pixel phones. You back up everything because installing it wipes
+9:46 the phone and then you plug the Pixel into your computer and you install it from there. Now Google apps aren&#x27;t built on it by default, but you can add a walled off version of Google Play if you
+9:54 need to get some Google apps. So now if your phone gets lost or stolen, it locks itself on its own. And to be fair, iPhones and regular Androids have already started doing a version of this
+10:02 too, but only after they&#x27;ve been locked for about 3 days, and you don&#x27;t have the ability to pick the timer. So if you want that kind of control, then GrapheneOS is still the way to go. So anyways,
+10:10 all of these repos on the list are super super interesting and super useful. But if you want to see 15 more mind-blowing ways that people are actually using Claude, then check out this video, which
+10:18 I&#x27;ll tag right up here and let me know in the comments which repo you&#x27;re going to start using today. Thanks for watching till the end and I&#x27;ll see you guys in the next one.
+</pre>
+</details>
 </section>
 
 <section id="sources">
