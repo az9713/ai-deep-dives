@@ -23,6 +23,7 @@ https://az9713.github.io/ai-deep-dives/
 
 | Page | Source |
 | --- | --- |
+| [OpenAI's Skydive launch film: seven jobs Cova and Jason hand to it, from picking this video's take to building its name cards](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-20/introducing-skydive-use-cases-openai.html) | [OpenAI](https://www.youtube.com/watch?v=OA4coY6IbQ4) |
 | [Is Meta's Muse Glimmer 1.5 worth running locally? Bijan Bowen's ten tests at 4-bit and 8-bit](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-20/muse-glimmer-1-5-local-tests-bijan-bowen.html) | [Bijan Bowen](https://www.youtube.com/watch?v=dutZgLL7-cc) |
 | [Claude Duet's product lead shows the channels he actually runs: one chief of staff, a dozen single-goal channels, two shipped prototypes](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-20/claude-duet-10-use-cases-karan-ahuja-peter-yang.html) | [Peter Yang](https://www.youtube.com/watch?v=0mBU9pch-SI) |
 | [GPT-6.3 Astra alone vs Astra inside Aura: three game builds, the cost cards, and a 24-hour pirate battle in Unreal](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-20/best-way-make-games-astra-aura-stefan-3d-ai.html) | [Stefan 3D AI](https://www.youtube.com/watch?v=16DEaqVG92U) |
