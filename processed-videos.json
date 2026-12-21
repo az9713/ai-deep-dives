@@ -1,6 +1,17 @@
 [
  {
   "date": "2026-12-21",
+  "title": "Pack of Pups: Loyal AI's ternary Qwen4-35B in under 20 GB, tested against the full model, and the quality it gives up",
+  "creator": "Sam Witteveen",
+  "video_ids": [
+   "ewlVaxIgn8s"
+  ],
+  "page": "2026-12/2026-12-21/pack-of-pups-ternary-qwen4-sam-witteveen.html",
+  "source_url": "",
+  "page_url": "https://az9713.github.io/ai-deep-dives/2026-12/2026-12-21/pack-of-pups-ternary-qwen4-sam-witteveen.html"
+ },
+ {
+  "date": "2026-12-21",
   "title": "INTELLECT-4 and Prime Agent: a model trained inside its recursive Python harness beats the same DeepSeek base on 13 of 14 benchmarks, and why the harness confounds the table",
   "creator": "Prompt Engineering",
   "video_ids": [
