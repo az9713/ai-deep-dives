@@ -23,6 +23,7 @@ https://az9713.github.io/ai-deep-dives/
 
 | Page | Source |
 | --- | --- |
+| [AI writes the code now: Theo on which developer skills lost their value, and why software may start to pay like basketball](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-21/agents-90-percent-code-theo-t3gg.html) | [Theo - t3.gg](https://www.youtube.com/watch?v=4I3xRJ5xwtA) |
 | [Games as benchmarks: IndyDevDan races GPT-6.3 Astra, Claude Fable 5.2 and DeepSeek in a shared RuneScape world](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-21/games-as-benchmarks-runescape-indydevdan.html) | [IndyDevDan](https://www.youtube.com/watch?v=FNYRLqo2o64) |
 | [Viral PS2-style AI animation with Claude: Dan Kieft's brand-first course, two skills, every prompt and Seedance vs HappyWan](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-21/viral-ps2-ai-animation-claude-dan-kieft.html) | [Dan Kieft](https://www.youtube.com/watch?v=FIBjaWuGSI8) |
 | [The Iron String: Higgsfield Animation's anime Western built in one Claude chat with Soul 2.0 and Anime Studio, every prompt](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-21/anime-studio-iron-string-claude-higgsfield.html) | [Higgsfield Animation](https://www.youtube.com/watch?v=LFxKd0FbuQ4) |
