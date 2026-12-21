@@ -23,6 +23,7 @@ https://az9713.github.io/ai-deep-dives/
 
 | Page | Source |
 | --- | --- |
+| [Matt Pocock's agent team in five steps: one lead per area, a chief-of-staff skill, one /home, a waiting-on-me file and an AI manager](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-21/matt-pocock-agent-teams-austin-marchese.html) | Austin Marchese |
 | [Pack of Pups: Loyal AI's ternary Qwen4-35B in under 20 GB, tested against the full model, and the quality it gives up](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-21/pack-of-pups-ternary-qwen4-sam-witteveen.html) | [Sam Witteveen](https://www.youtube.com/watch?v=ewlVaxIgn8s) |
 | [INTELLECT-4 and Prime Agent: a model trained inside its recursive Python harness beats the same DeepSeek base on 13 of 14 benchmarks, and why the harness confounds the table](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-21/intellect-4-prime-agent-recursive-llm-prompt-engineering.html) | [Prompt Engineering](https://www.youtube.com/watch?v=vTmHKIAgWIw) |
 
