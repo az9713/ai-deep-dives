@@ -23,6 +23,7 @@ https://az9713.github.io/ai-deep-dives/
 
 | Page | Source |
 | --- | --- |
+| [Games as benchmarks: IndyDevDan races GPT-6.3 Astra, Claude Fable 5.2 and DeepSeek in a shared RuneScape world](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-21/games-as-benchmarks-runescape-indydevdan.html) | [IndyDevDan](https://www.youtube.com/watch?v=FNYRLqo2o64) |
 | [Viral PS2-style AI animation with Claude: Dan Kieft's brand-first course, two skills, every prompt and Seedance vs HappyWan](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-21/viral-ps2-ai-animation-claude-dan-kieft.html) | [Dan Kieft](https://www.youtube.com/watch?v=FIBjaWuGSI8) |
 | [The Iron String: Higgsfield Animation's anime Western built in one Claude chat with Soul 2.0 and Anime Studio, every prompt](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-21/anime-studio-iron-string-claude-higgsfield.html) | [Higgsfield Animation](https://www.youtube.com/watch?v=LFxKd0FbuQ4) |
 | [20 scary GPT-6.3 Astra demos: a key from photos, unshredded paper, car faults by sound, worlds from one photo](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-21/gpt-6-3-astra-20-scary-examples-brock-mesarich.html) | Brock Mesarich |
