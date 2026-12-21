@@ -1,4 +1,4 @@
-<!-- user-notes snippet v2 (draggable): paste just before </body>. Self-contained, no backend. -->
+<!-- user-notes snippet v3 (draggable, double-click to add): paste just before </body>. Self-contained, no backend. -->
 <style id="un-style">
   .un-layer { position: absolute; left: 0; top: 0; width: 0; height: 0; z-index: 9000; }
   .un-note { position: absolute; width: 19rem; max-width: calc(100vw - 1.5rem); font: .88rem/1.45 system-ui, sans-serif; color: #1d1d1f; }
@@ -72,7 +72,7 @@
   const mk = (label, title, fn, cls) => { const b = $('button', 'un-btn' + (cls ? ' ' + cls : ''), bar); b.textContent = label; b.title = title; b.onclick = fn; return b; };
   const status = $('span', 'un-status', bar);
   let mode = localStorage.getItem('user-notes:mode') !== 'off';
-  const modeBtn = mk('', 'Toggle click-to-add (N)', () => setMode(!mode));
+  const modeBtn = mk('', 'Toggle double-click-to-add (N)', () => setMode(!mode));
   const showBtn = mk('Hide', 'Hide or show all notes (H)', () => { document.body.classList.toggle('un-hidden'); showBtn.textContent = document.body.classList.contains('un-hidden') ? 'Show' : 'Hide'; });
   mk('List', 'List all notes', () => { renderList(); list.classList.toggle('show'); });
   mk('Save', 'Save a copy of this page with your notes inside (Ctrl+S)', () => saveFile(), 'on');
@@ -149,18 +149,23 @@
 
   function renderList() {
     list.replaceChildren();
-    if (!state.notes.length) { $('div', '', list).textContent = 'No notes yet. Click anywhere on the page to add one.'; return; }
+    if (!state.notes.length) { $('div', '', list).textContent = 'No notes yet. Double-click anywhere on the page to add one.'; return; }
     const sorted = [...state.notes].sort((a, b) => views.get(a.id).offsetTop - views.get(b.id).offsetTop);
     sorted.forEach(n => { const d = $('div', '', list); d.textContent = `${state.notes.indexOf(n) + 1}. ${n.ts != null ? '@' + fmt(n.ts) + ' ' : ''}${n.text.slice(0, 120) || '(empty)'}`; d.onclick = () => { const v = views.get(n.id); scrollTo({ top: v.offsetTop - innerHeight / 3, behavior: 'smooth' }); v.classList.add('open'); }; });
   }
 
-  // ---- click anywhere in the article to add a note ----
+  // ---- double-click anywhere in the article to add a note; a single click only closes open notes ----
+  const onArticle = e => mode && !document.body.classList.contains('un-hidden') && !e.target.closest('a,button,input,textarea,select,label,summary,[data-un-ui],.un-note') && ROOT.contains(e.target);
   document.addEventListener('click', e => {
-    if (!mode || document.body.classList.contains('un-hidden')) return;
-    if (e.target.closest('a,button,input,textarea,select,label,summary,[data-un-ui],.un-note')) return;
-    if (!ROOT.contains(e.target)) return;
+    if (!onArticle(e)) return;
     if (String(getSelection()).length) return; // user was selecting text
-    if (layer.querySelector('.un-note.open')) { layer.querySelectorAll('.un-note.open').forEach(w => w.querySelector('.un-btn.primary').click()); return; }
+    layer.querySelectorAll('.un-note.open').forEach(w => w.querySelector('.un-btn.primary').click());
+  });
+  let firstOnArticle = false; // double-clicking Done or Delete must not drop a note on the page underneath
+  document.addEventListener('mousedown', e => { if (e.detail <= 1) firstOnArticle = onArticle(e); }, true);
+  document.addEventListener('dblclick', e => {
+    if (!firstOnArticle || !onArticle(e)) return;
+    getSelection().removeAllRanges(); // a double-click selects the word under it
     const el = e.target.closest(BLOCKS) || ROOT, r = el.getBoundingClientRect();
     const n = { id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), anchor: pathOf(el), dx: Math.min(Math.max((e.clientX - r.left) / r.width, 0), 1), dy: Math.max(0, e.clientY - r.top), text: '', ts: nearestTs(el), created: Date.now(), updated: Date.now() };
     state.notes.push(n); render(n, true); setStatus();
