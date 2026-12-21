@@ -23,6 +23,7 @@ https://az9713.github.io/ai-deep-dives/
 
 | Page | Source |
 | --- | --- |
+| [Lex Fridman #507: Boris Cherny and Katelyn Lesse on Claude writing 100% of Claude Code, Projects by voice, tokens with jobs and the Bitter Lesson](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-20/lex-fridman-507-boris-cherny-katelyn-lesse-claude-code.html) | [Lex Fridman](https://www.youtube.com/watch?v=Ghu6Od2nCuA) |
 | [Opus 5.5 vs Gemini Helium vs DeepSeek V4.1 Flash: Opus wins 4 of 5 blind rounds at $43.51, DeepSeek does all five for 95 cents](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-20/opus-helium-deepseek-blind-test-chase-ai.html) | [Chase AI](https://www.youtube.com/watch?v=dvOIp3YK4gQ) |
 | [25 wild GPT-6.3 Astra and ChatGPT Skydive moments, checked against the frames](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-20/chatgpt-25-wild-moments-vaibhav-sisinty.html) | [Vaibhav Sisinty](https://www.youtube.com/watch?v=D80KFhH3tUw) |
 | [OpenAI's Skydive launch film: seven jobs Cova and Jason hand to it, from picking this video's take to building its name cards](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-20/introducing-skydive-use-cases-openai.html) | [OpenAI](https://www.youtube.com/watch?v=OA4coY6IbQ4) |

@@ -1,6 +1,17 @@
 [
  {
   "date": "2026-12-20",
+  "title": "Lex Fridman #507: Boris Cherny and Katelyn Lesse on Claude writing 100% of Claude Code, Projects by voice, tokens with jobs and the Bitter Lesson",
+  "creator": "Lex Fridman",
+  "video_ids": [
+   "Ghu6Od2nCuA"
+  ],
+  "page": "2026-12/2026-12-20/lex-fridman-507-boris-cherny-katelyn-lesse-claude-code.html",
+  "source_url": "",
+  "page_url": "https://az9713.github.io/ai-deep-dives/2026-12/2026-12-20/lex-fridman-507-boris-cherny-katelyn-lesse-claude-code.html"
+ },
+ {
+  "date": "2026-12-20",
   "title": "Opus 5.5 vs Gemini Helium vs DeepSeek V4.1 Flash: Opus wins 4 of 5 blind rounds at $43.51, DeepSeek does all five for 95 cents",
   "creator": "Chase AI",
   "video_ids": [
