@@ -23,6 +23,7 @@ https://az9713.github.io/ai-deep-dives/
 
 | Page | Source |
 | --- | --- |
+| [Opus 5.5 vs Gemini Helium vs DeepSeek V4.1 Flash: Opus wins 4 of 5 blind rounds at $43.51, DeepSeek does all five for 95 cents](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-20/opus-helium-deepseek-blind-test-chase-ai.html) | [Chase AI](https://www.youtube.com/watch?v=dvOIp3YK4gQ) |
 | [25 wild GPT-6.3 Astra and ChatGPT Skydive moments, checked against the frames](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-20/chatgpt-25-wild-moments-vaibhav-sisinty.html) | [Vaibhav Sisinty](https://www.youtube.com/watch?v=D80KFhH3tUw) |
 | [OpenAI's Skydive launch film: seven jobs Cova and Jason hand to it, from picking this video's take to building its name cards](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-20/introducing-skydive-use-cases-openai.html) | [OpenAI](https://www.youtube.com/watch?v=OA4coY6IbQ4) |
 | [Is Meta's Muse Glimmer 1.5 worth running locally? Bijan Bowen's ten tests at 4-bit and 8-bit](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-20/muse-glimmer-1-5-local-tests-bijan-bowen.html) | [Bijan Bowen](https://www.youtube.com/watch?v=dutZgLL7-cc) |
