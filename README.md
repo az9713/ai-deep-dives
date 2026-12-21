@@ -23,6 +23,7 @@ https://az9713.github.io/ai-deep-dives/
 
 | Page | Source |
 | --- | --- |
+| [Every's Opus 5.6 vibe check: six of seven use it daily, Astra still wins the big rewrite, and refusals are the sore point](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-21/opus-5-6-vibe-check-every.html) | [Every](https://www.youtube.com/watch?v=xScUdrBRN5I) |
 | [Claude Opus 5.6 in six minutes: Brock Mesarich's launch-day breakdown, checked against Anthropic's own post](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-21/claude-opus-5-6-full-breakdown-brock-mesarich.html) | [Brock Mesarich](https://www.youtube.com/watch?v=0RiE31ixq7A) |
 | [The most confusing AI: Matthew Berman on Claude Opus 5.6, superb games and constant check-ins](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-21/claude-opus-5-6-confusing-matthew-berman.html) | [Matthew Berman](https://www.youtube.com/watch?v=8uLH3ik23T0) |
 | [Opus 5.6 vs GPT-6.3 Astra vs Gemini 4 Neon: Peter Yang scores nine use cases, with seven blind picks and a leak in the blind test](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-21/opus-5-6-vs-astra-gemini-neon-peter-yang.html) | [Peter Yang](https://www.youtube.com/watch?v=OMM7JFrMXQM) |
