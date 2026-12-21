@@ -238,6 +238,129 @@ python Pack-of-Pups/unpack.py ./Pack-of-Pups-bf16</blockquote><p class="source">
 <li>On screen only (no link given): the community PTQ1_S GGUF repack with its llama.cpp patch, the PrismML llama.cpp fork, the "Pack of Pups on a Mac" Apple-silicon port, and <code>nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-24GB</code>.</li>
 <li>Background: BitNet b1.58 (Ma et al., Microsoft, 2024) for ternary arithmetic; DeepSeek's Engram conditional-memory paper (January 2026).</li>
 </ul>
+<details><summary>Full transcript (YouTube auto-captions, unedited)</summary><pre id="transcript-text" style="white-space:pre-wrap;font-size:.85rem">[0:00] Okay, so it&#x27;s been a couple of weeks since Quen 435B released and we&#x27;re already starting to see a bunch of fine tunes of that and I&#x27;ve got a video about
+[0:09] that coming. But in this video, I wanted to look at a particular version of this model. So this model comes from Loyal AI
+[0:16] and it&#x27;s called Pack of Pubs. It&#x27;s their customized version of the Quinn for 35 billion parameter model. It&#x27;s even got
+[0:23] the same amount of active weights per token. The big story here though is all about memory. So on my GPU right now, PUPS is using under 20 gigs of memory.
+[0:34] And just to put that in context, the standard 4bit version of the Quen 435B model, the NVFP41
+[0:42] is using about 53 gigs of memory. So this is not a story about speed, right?
+[0:48] It&#x27;s about just being able to load the model up and having a version of the model that you can load up on a smaller GPU. So, like I&#x27;ll show you in the demo
+[0:57] on my machine. The MVF FPV4 version here is actually faster for this, but I&#x27;ve got the memory to run that full version.
+[1:05] On a big card, probably doesn&#x27;t make a lot of sense. But if you&#x27;ve got a smaller card that you&#x27;re looking to be able to run something on, then that&#x27;s
+[1:13] exactly what this model has been built for. It&#x27;s all about to save memory. Now, it&#x27;s supposed to actually win on a Mac, and they&#x27;ve actually made their own
+[1:21] inference engine, but unfortunately, Loyal hasn&#x27;t actually released that yet.
+[1:25] So, what I was curious to see myself was, okay, can I actually run this? Do I actually see some of the memory savings here? And actually, how good is this model when you cut it down like this?
+[1:35] So, Loyal AI&#x27;s pack of pubs model is a turnary model. So, let&#x27;s start first with what does turnary actually mean? A
+[1:42] model is basically billions of numbers where you&#x27;ve got the weights, etc.
+[1:46] Right? In the original Quen, each one is stored at 16 bits. So each single weight is about one of 65,000 values. Now, most
+[1:54] people actually going to run Quinn 4 with a quantized version. So that&#x27;s going to squeeze it down. At 8 bits, you get 256 possible values. At four bits,
+[2:05] you get down to 16. Turner takes that right to the end of the line. Right?
+[2:10] Each weight can only be one of three things. can be minus one, can be zero, or it can be + one. And you can kind of
+[2:19] think of a normal weight as a dial and a turnary weight as just a three-way switch, right? Subtract, ignore, or add.
+[2:26] So these three options or turnary works out to be about 1.58 bits per weight if you pack them perfectly, which is where
+[2:35] the whole 1.58 bit label comes from. So we&#x27;re going here from a 16 bits down to sort of 1 and a half bits. And really in
+[2:44] many ways that&#x27;s the whole game here, right? This is a memory technique. Fewer bits per weights means a smaller file and less you need to hold in RAM. Now of
+[2:53] course what you&#x27;re giving up there is precision, right? So each weight carries far less information. So the question
+[3:01] with any kind of turnary model is how much of the original 16 bits abilities actually survive here? All right. So, as
+[3:08] I mentioned in a few of my videos recently, my team has been pointing out how many of you are just not subscribed to the channel. If you want to see the
+[3:15] latest videos in your feed, you really need to subscribe to the channel so you can actually see what&#x27;s getting released and when. Okay, so let&#x27;s look at how
+[3:23] Packup Pups actually uses the turnary here. So, it&#x27;s built on the Quen 4. It&#x27;s a mixture of experts model. Each of its
+[3:30] 40 layers has 256 small experts. Loyal calls them pups and that&#x27;s where the name comes from. So for every token, the
+[3:39] router picks eight of them plus one shared expert that always runs there.
+[3:43] And in the case of a model like this, those experts are where nearly all of the weights actually are. About 32
+[3:51] billion of the 35 billion parameters are in the weights for those experts there.
+[3:56] So that&#x27;s what loyal made turner. At 16 bits, the experts take 64 gigs. In popups, they take 8.7. Now here&#x27;s the
+[4:06] thing. The whole thing is not a pure 1.58 bit model. And that&#x27;s because the attention layers and other parts of the
+[4:15] network that are not those 256 experts, in fact, even the shared expert, they aren&#x27;t turnary at all. They&#x27;re mostly
+[4:23] 8bit. And then the whole sort of big lookup table, the engram, that&#x27;s 20 and a half billion entries there. So if you
+[4:31] sort of average it out across the entire model, you&#x27;re probably looking at sort of calling this, you know, on average about 2 1/2 bits per parameter. But
+[4:40] there&#x27;s no doubting for those 256 experts, they&#x27;re shrinking the amount of memory that you need by a huge factor there. Now, the other game that they&#x27;re
+[4:47] playing here is that because only eight experts per layer fire for each token, you don&#x27;t need all of them to be in
+[4:57] memory at the same time. You can keep the always on parts loaded which is about 2.9 gigs. You can actually just
+[5:04] pull the experts off the SSD as you actually need them. And that&#x27;s how basically Loyal comes to their number of 3.2 gigs for actually running this.
+[5:13] You&#x27;re going to have some weights loaded. You&#x27;re going to be loading some weights as you go through. So you can kind of think of it as turnary makes the
+[5:20] experts small and then the mixture of experts design means you only need to touch a few of them at a time. All right. So, that&#x27;s the key pitch for it
+[5:29] there. And it&#x27;s really a pitch for Macs, right? If you&#x27;re running this on a recent Mac, Loyal&#x27;s numbers themselves come from a MacBook Pro with an M5 Max.
+[5:39] And in the lowest mode, with the experts streaming from the SSD there, they report 3.4 gigs of memory. With all the experts on the GPU, that&#x27;s 12.4 gigs.
+[5:50] And then with the Engram lookup table as well, you&#x27;re looking at about 15.7. And that&#x27;s clearly really impressive if you
+[5:57] can actually do that. The problem is at the moment you can&#x27;t actually check it, right? Those numbers come from Loyal&#x27;s own inference engine and they just
+[6:04] haven&#x27;t released it yet. What they did release was the weights under Apache 2.0 and a recipe that unpacks the model back out to 16 bits, which takes the whole thing back up to about 112 gig on disk.
+[6:17] And if you&#x27;re serving that with VLM, you&#x27;re going to need something like an H200 to be able to actually run that.
+[6:23] Now, I got to say it is a bit frustrating that they didn&#x27;t actually release their inference engine so people could actually test it out and see, you know, how much of this actually holds.
+[6:32] But what we do have is the community and sort of within a day you had people basically repacking loyals weights into
+[6:39] a GGUF. So basically the same numbers just a different container and along with that they&#x27;ve basically put a patch
+[6:46] for a fork of llama CPP that runs turnary experts directly from that. I think someone else has actually ported
+[6:53] that to Apple silicon and they are reporting that it looks like they can run it on a 16 gig MacBook Air. So the memory size definitely looks plausible,
+[7:01] but that&#x27;s not Loyal&#x27;s engine and I haven&#x27;t actually run that myself. So what I can test is the Nvidia size of things. So the GGUF file is just over 17
+[7:10] gigs and I got to say that&#x27;s pretty awesome for this model that usually is a lot lot bigger than this. From there, I was able to build the patched version of
+[7:19] Llama CPP. And at the time when I was actually putting all this together, I only had about 15 gigs of free disc on the machine. So, what I ended up doing
+[7:28] was actually staging the model file in RAM. And for me to basically speed this up and just make it easier where I could, I put things on the GPU. So, the
+[7:36] memory footprint that I&#x27;m getting is definitely a lot bigger than what they claim, but it&#x27;s also way smaller than
+[7:42] even the NVFP4 version of the Quen 435B model. What personally I was more interested to see was how do the actual
+[7:51] turnary weights hold up when we compare them to the NVFP4 model. And actually, because it was using so little memory, I
+[8:00] was actually able to load the NVFP4 version, the Pack of Pups version, and Meta&#x27;s Muse Glimmer 1.5 that I just made
+[8:09] a video about the other day. Okay, so if you look in here, you can see the GPU memory. Pack of Pups is taking up a bit
+[8:18] under 19 gig here. That&#x27;s basically because I&#x27;m trying to put as much on the GPU rather than streaming anything from
+[8:24] disk here. The NVFP4 version of Quen is just taking up a bit under 53 gigs. Muse
+[8:31] Glimmer about 22 gig there. If we look at the token generation, we can see that the packet pubs is not slow here, right?
+[8:40] The Quen 4 is definitely a lot faster for this mostly just cuz it&#x27;s optimized for this. And remember, like I said
+[8:47] before, this model is not a story about, you know, getting you super fast tokens.
+[8:53] And certainly this can be optimized to be faster and the pack of pubs can be optimized to be faster as well. Okay. So
+[9:00] if we pick something just like the standard prompt they ask for 5,000 words here. I can pick the reasoning. I&#x27;ll set that to be default. You&#x27;ll see the kickoff. We&#x27;re getting good token speed.
+[9:11] We&#x27;re getting lots of nice reasoning coming through. But interestingly, does that reasoning actually convert to a
+[9:21] proper sort of 5,000word essay for the actual output etc. And there you can see
+[9:28] it did a lot of reasoning, you know, quite a lot of reasoning in there.
+[9:33] Although when you look at the reasoning, certainly great reasoning in there, but look at the output, right? This certainly isn&#x27;t 5,000 words and it&#x27;s
+[9:42] used 4,400 tokens here. it could have kept going. It basically decided to do this. And this is one of the challenges
+[9:49] that I find with it is that it&#x27;s often doing, you know, really short answers.
+[9:54] And I think this is probably a result of them doing the actual quantization, doing the weight changes and stuff, but
+[10:02] perhaps not doing a lot of sort of tuning of the model to basically try and get it to go back to like what it was
+[10:10] beforehand. And that said, that&#x27;s something that you just can&#x27;t do with really low precision. So now I&#x27;m running
+[10:17] the same thing with the Quen 4 version here. So remember, we had sort of a few thousand tokens of thinking and then we
+[10:25] had, you know, the output which was probably only a few hundred tokens.
+[10:30] Let&#x27;s see how Quen 4 does at the same thing. Now you can see after 8,000 tokens, the Quen model is still going.
+[10:38] This is, you know, obviously one of the issues with the Quen models is they just tend to overthink, right? That said, if we look at the thinking in here, we
+[10:46] definitely see a lot better quality thinking and planning than we did in the
+[10:52] turnary version. So, after about 25,000 tokens of thinking, it&#x27;s now getting to the actual essay. And we can see that
+[11:01] sure enough this is giving us a much longer you know output more along the lines of what we actually asked for
+[11:10] rather than just sort of three paragraphs or four paragraphs that we got out. This is definitely a pattern I&#x27;ve seen with a lot of the outputs from
+[11:18] the pack of pups model. And my guess is that it just basically likes to try and get to an answer, you know, pretty quickly even when you&#x27;ve asked for 5,000
+[11:27] words at the output there. All right. In total, we ended up with 35,000 tokens.
+[11:34] You can see the token speed was just under 230 there. And I see the same kind of patterns even when we set the actual
+[11:41] reasoning of the pups model to be max or high or you know the different kinds of things. You will see that you get
+[11:50] something where it is pretty simple in its actual reasoning. Although the reasoning can be okay but no matter how
+[11:59] much it uses in the reasoning the outputs tend to be really short in here.
+[12:05] Now the other thing that can happen like has happened on this one is if we click into the reasoning see everything&#x27;s
+[12:11] going well until we get this repeated thing. So now we&#x27;re in a repeated loop.
+[12:18] It&#x27;s just going to keep going on. So you know in this case that&#x27;s just not working. What we can do there is basically I&#x27;ve got it set so that we can
+[12:26] basically fire off the sort of end thinking so that it&#x27;ll go to the answer out and then you can see in this case we&#x27;re getting our answer out here but
+[12:35] we&#x27;re still getting a loop even on the answer out here. Just to show you quickly the same thing on the quen 4.
+[12:42] It&#x27;s going to be still a fair bit of tokens for the actual reasoning part, but you can see that it very quickly
+[12:49] gets to the right answer and we don&#x27;t have any of that looping going on here.
+[12:53] So again, that&#x27;s probably a casualty of the precision there. If we try something where we&#x27;re basically getting it to do
+[13:01] some kind of short task out, in this case it&#x27;s basically doing some reasoning and giving us some JSON out. In this
+[13:08] case, it&#x27;s done a pretty valid job by the looks of it. And this may hint at that if you&#x27;ve got tasks where you just need a short answer back, this model
+[13:17] actually does make sense to be running for you. But it certainly is something that you want to test out for yourself.
+[13:23] And I certainly don&#x27;t think this is a good model for doing things like coding, etc. All right, so where does this actually leave us? Well, Pack of Pups is
+[13:31] clearly a memory play here, right? Even on my GPU, you can see that it&#x27;s using a lot less memory than even the 4-bit
+[13:38] version of this model. And I can see that if their inference engine does work the way that they claim, hopefully they&#x27;re going to open that up so people
+[13:46] can actually use that. Then on machines like Macs, this going to be a pretty cool model to actually be able to run on
+[13:53] a 16 gig Mac. Now, what my testing kind of showed is that yes, you can run this thing, but don&#x27;t expect it to be
+[14:02] anywhere near what the actual original Quen 4 model can actually do, right?
+[14:08] Even Loyal&#x27;s own table has it losing on most of the instruction following and definitely having to pay a price for this smaller model there. So, if you&#x27;re
+[14:16] on a decent size Nvidia card, I certainly wouldn&#x27;t suggest switching to this. But if you are on a Mac with only
+[14:23] 16 gigs or if you&#x27;ve got an Nvidia card which is a lot smaller, then this might be worth trying out for your use cases.
+[14:31] Now, I certainly wouldn&#x27;t be using this for code. I certainly wouldn&#x27;t be using this for anything that requires a lot of precision in the weights. The toner models are just not going to have that.
+[14:41] And I think the really good comparison to pack of pubs would be something like a Neotron Bolt made from Quen 4 where
+[14:50] they&#x27;re doing both, you know, heavy quantization but also some pruning also some cutting down of the number of experts actually needed. But I also
+[14:59] think it&#x27;s probably a safe bet to say that, you know, Nvidia&#x27;s got a lot more resources to do that than what Loyal AI has done here with their version of the
+[15:08] model. So overall, it&#x27;ll be an interesting project to see how this goes. I&#x27;m not sure what their plan is with the inference engine, whether they plan to basically bring that out and
+[15:17] make it open. If that was the case, it might have been better to actually release the weights with that or if they&#x27;re planning on making some sort of
+[15:25] business model around that kind of inference engine for people. But you certainly could imagine something like that being folded into Olama or folded
+[15:33] into LM Studio going forward in the future. Anyway, I put the links to the models, etc. in the description. Let me know in the comments what you think. If
+[15:42] you&#x27;ve tried running this on a Mac or a smaller card, I&#x27;d love to hear what you&#x27;re seeing memory-wise. And do you think that turnary models are something
+[15:50] that people are going to end up using for things like coding tasks, etc. going forward? As always, if you found the video useful, please click like and
+[15:57] subscribe. And I will talk to you in the next video. Bye for now.</pre></details>
 </section>
 
 </main>
