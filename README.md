@@ -19,6 +19,12 @@ https://az9713.github.io/ai-deep-dives/
 
 ## Pages
 
+### 2026-12-21
+
+| Page | Source |
+| --- | --- |
+| [INTELLECT-4 and Prime Agent: a model trained inside its recursive Python harness beats the same DeepSeek base on 13 of 14 benchmarks, and why the harness confounds the table](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-21/intellect-4-prime-agent-recursive-llm-prompt-engineering.html) | [Prompt Engineering](https://www.youtube.com/watch?v=vTmHKIAgWIw) |
+
 ### 2026-12-20
 
 | Page | Source |
