@@ -23,6 +23,7 @@ https://az9713.github.io/ai-deep-dives/
 
 | Page | Source |
 | --- | --- |
+| [The Iron String: Higgsfield Animation's anime Western built in one Claude chat with Soul 2.0 and Anime Studio, every prompt](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-21/anime-studio-iron-string-claude-higgsfield.html) | [Higgsfield Animation](https://www.youtube.com/watch?v=LFxKd0FbuQ4) |
 | [20 scary GPT-6.3 Astra demos: a key from photos, unshredded paper, car faults by sound, worlds from one photo](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-21/gpt-6-3-astra-20-scary-examples-brock-mesarich.html) | Brock Mesarich |
 | [Matt Pocock's agent team in five steps: one lead per area, a chief-of-staff skill, one /home, a waiting-on-me file and an AI manager](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-21/matt-pocock-agent-teams-austin-marchese.html) | Austin Marchese |
 | [Pack of Pups: Loyal AI's ternary Qwen4-35B in under 20 GB, tested against the full model, and the quality it gives up](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-21/pack-of-pups-ternary-qwen4-sam-witteveen.html) | [Sam Witteveen](https://www.youtube.com/watch?v=ewlVaxIgn8s) |
