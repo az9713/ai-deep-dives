@@ -23,6 +23,7 @@ https://az9713.github.io/ai-deep-dives/
 
 | Page | Source |
 | --- | --- |
+| [Your programming language is an agent harness: Turing Post on Lauren Tan's claim, from lint rules to proofs](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-21/lauren-tan-language-is-harness-turing-post.html) | [Turing Post](https://www.youtube.com/watch?v=MZBOhIZ14TU) |
 | [Opus 5.6 built a Devin clone from one sentence, and still needs your taste: Claire Vo tests Opus and Sonnet 5.6](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-21/opus-5-6-devin-clone-how-i-ai.html) | [How I AI](https://www.youtube.com/watch?v=7ID1BI4H1wM) |
 | [Every reply passed, the customer still left: Cole Medin on agent experience evals](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-21/agent-experience-evals-cole-medin.html) | [Cole Medin](https://www.youtube.com/watch?v=LUknbl8bMIQ) |
 | [GitHub for people who use AI agents: Greg Isenberg and Louise de Sadeleer's plain-English guide](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-21/github-ai-agents-skill-greg-isenberg.html) | Greg Isenberg |

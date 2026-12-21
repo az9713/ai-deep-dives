@@ -1,6 +1,17 @@
 [
  {
   "date": "2026-12-21",
+  "title": "Your programming language is an agent harness: Turing Post on Lauren Tan's claim, from lint rules to proofs",
+  "creator": "Turing Post",
+  "video_ids": [
+   "MZBOhIZ14TU"
+  ],
+  "page": "2026-12/2026-12-21/lauren-tan-language-is-harness-turing-post.html",
+  "source_url": "",
+  "page_url": "https://az9713.github.io/ai-deep-dives/2026-12/2026-12-21/lauren-tan-language-is-harness-turing-post.html"
+ },
+ {
+  "date": "2026-12-21",
   "title": "Opus 5.6 built a Devin clone from one sentence, and still needs your taste: Claire Vo tests Opus and Sonnet 5.6",
   "creator": "How I AI",
   "video_ids": [
