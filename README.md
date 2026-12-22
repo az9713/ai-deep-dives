@@ -23,6 +23,7 @@ https://az9713.github.io/ai-deep-dives/
 
 | Page | Source |
 | --- | --- |
+| [Opus 5.6 makes videos and games by writing code: AI Samson's 24 demos, every prompt, and what the on-screen labels add](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-22/opus-5-6-coded-videos-games-ai-samson.html) | [AI Samson](https://www.youtube.com/watch?v=dGp_UsTrqvQ) |
 | [Seven ugly websites get an Astra facelift, and only one provably still works: Brendan Jowett's redesigns, checked frame by frame](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-22/astra-ugliest-websites-brendan-jowett.html) | [Brendan Jowett](https://www.youtube.com/watch?v=f-RaeF4O-Bo) |
 | [Three spoken briefs, one bloody shooter: Alex Finn tests Claude Opus 5.6 live in Unreal Engine](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-22/opus-5-6-scariest-model-livestream-alex-finn.html) | [Alex Finn](https://www.youtube.com/watch?v=VXsC700A3RM) |
 | [Opus 5.6 builds, Opus 5.5 has the taste: Nate Herk's nine launch-day tests, checked](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-22/opus-5-6-tested-nate-herk.html) | [Nate Herk](https://www.youtube.com/watch?v=e_7gMyGeM1Q) |
