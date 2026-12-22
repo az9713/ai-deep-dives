@@ -23,6 +23,7 @@ https://az9713.github.io/ai-deep-dives/
 
 | Page | Source |
 | --- | --- |
+| [Trust the checker, not the author: Sam Witteveen on Anthropic's Rattle](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-22/rattle-verification-language-sam-witteveen.html) | Sam Witteveen |
 | [Skydive drives, Claude Code builds, Codex finds the false pass: Leon van Zyl on Windows, Blender and Unreal](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-22/skydive-windows-blender-unreal-leon-van-zyl.html) | [Leon van Zyl](https://www.youtube.com/watch?v=sOmt7S5DoSA) |
 | [Theo: Opus 5.6 is the most capable model, and the hardest to read](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-22/opus-5-6-back-on-top-theo-t3gg.html) | [Theo - t3.gg](https://www.youtube.com/watch?v=ezKv7ToxU60) |
 | [Opus 5.6 makes videos and games by writing code: AI Samson's 24 demos, every prompt, and what the on-screen labels add](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-22/opus-5-6-coded-videos-games-ai-samson.html) | [AI Samson](https://www.youtube.com/watch?v=dGp_UsTrqvQ) |
