@@ -1,6 +1,17 @@
 [
  {
   "date": "2026-12-22",
+  "title": "Claude Opus 5.6 against GPT-6.3 Astra: Brock Mesarich's website and video tests, and what the cost cards really say",
+  "creator": "Brock Mesarich",
+  "video_ids": [
+   "iO1Qmj-3t_o"
+  ],
+  "page": "2026-12/2026-12-22/claude-opus-5-6-vs-gpt-6-3-astra-five-tests-brock-mesarich.html",
+  "source_url": "",
+  "page_url": "https://az9713.github.io/ai-deep-dives/2026-12/2026-12-22/claude-opus-5-6-vs-gpt-6-3-astra-five-tests-brock-mesarich.html"
+ },
+ {
+  "date": "2026-12-22",
   "title": "Claude 3D Builds: Bart Slodyczka's three projects, and what the stress tests really say",
   "creator": "Bart Slodyczka",
   "video_ids": [

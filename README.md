@@ -23,6 +23,7 @@ https://az9713.github.io/ai-deep-dives/
 
 | Page | Source |
 | --- | --- |
+| [Claude Opus 5.6 against GPT-6.3 Astra: Brock Mesarich's website and video tests, and what the cost cards really say](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-22/claude-opus-5-6-vs-gpt-6-3-astra-five-tests-brock-mesarich.html) | [Brock Mesarich](https://www.youtube.com/watch?v=iO1Qmj-3t_o) |
 | [Claude 3D Builds: Bart Slodyczka's three projects, and what the stress tests really say](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-22/claude-3d-builds-bart-slodyczka.html) | [Bart Slodyczka](https://www.youtube.com/watch?v=IVl_aaBqCnU) |
 
 ### 2026-12-21
