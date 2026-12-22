@@ -23,6 +23,7 @@ https://az9713.github.io/ai-deep-dives/
 
 | Page | Source |
 | --- | --- |
+| [Nine builds with Claude Opus 5.6: Bijan Bowen's best results so far, and what they cost in hours](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-22/opus-5-6-nine-tests-bijan-bowen.html) | [Bijan Bowen](https://www.youtube.com/watch?v=nQc3uZ7E3eI) |
 | [122 tests passed, then agents used the app: AI LABS rebuilds Meta's Forum workflow in Claude Code](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-22/meta-forum-claude-code-workflow-ai-labs.html) | [AI LABS](https://www.youtube.com/watch?v=ljZqAFnEtDM) |
 | [Trust the checker, not the author: Sam Witteveen on Anthropic's Rattle](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-22/rattle-verification-language-sam-witteveen.html) | Sam Witteveen |
 | [Skydive drives, Claude Code builds, Codex finds the false pass: Leon van Zyl on Windows, Blender and Unreal](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-22/skydive-windows-blender-unreal-leon-van-zyl.html) | [Leon van Zyl](https://www.youtube.com/watch?v=sOmt7S5DoSA) |

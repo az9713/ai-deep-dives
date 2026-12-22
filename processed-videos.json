@@ -1,6 +1,17 @@
 [
  {
   "date": "2026-12-22",
+  "title": "Nine builds with Claude Opus 5.6: Bijan Bowen's best results so far, and what they cost in hours",
+  "creator": "Bijan Bowen",
+  "video_ids": [
+   "nQc3uZ7E3eI"
+  ],
+  "page": "2026-12/2026-12-22/opus-5-6-nine-tests-bijan-bowen.html",
+  "source_url": "",
+  "page_url": "https://az9713.github.io/ai-deep-dives/2026-12/2026-12-22/opus-5-6-nine-tests-bijan-bowen.html"
+ },
+ {
+  "date": "2026-12-22",
   "title": "122 tests passed, then agents used the app: AI LABS rebuilds Meta's Forum workflow in Claude Code",
   "creator": "AI LABS",
   "video_ids": [
