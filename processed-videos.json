@@ -1,6 +1,17 @@
 [
  {
   "date": "2026-12-21",
+  "title": "How to get the most from Opus 5.6: Nate Herk on Anthropic's guide, tip by tip",
+  "creator": "Nate Herk",
+  "video_ids": [
+   "4dgCIiKzS8Q"
+  ],
+  "page": "2026-12/2026-12-21/claude-actually-use-opus-5-6-nate-herk.html",
+  "source_url": "",
+  "page_url": "https://az9713.github.io/ai-deep-dives/2026-12/2026-12-21/claude-actually-use-opus-5-6-nate-herk.html"
+ },
+ {
+  "date": "2026-12-21",
   "title": "Opus 5.6 draws, animates and scores films in code: Paul Lipsky's four tests, and why everyday work left Paul unsold",
   "creator": "Paul J Lipsky",
   "video_ids": [

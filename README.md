@@ -23,6 +23,7 @@ https://az9713.github.io/ai-deep-dives/
 
 | Page | Source |
 | --- | --- |
+| [How to get the most from Opus 5.6: Nate Herk on Anthropic's guide, tip by tip](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-21/claude-actually-use-opus-5-6-nate-herk.html) | [Nate Herk](https://www.youtube.com/watch?v=4dgCIiKzS8Q) |
 | [Opus 5.6 draws, animates and scores films in code: Paul Lipsky's four tests, and why everyday work left Paul unsold](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-21/opus-5-6-code-made-visuals-paul-lipsky.html) | [Paul J Lipsky](https://www.youtube.com/watch?v=nBIWhEUmnzw) |
 | [A 250 GB model on a 24 GB GPU: Better Stack tests Magnitude against llama.cpp](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-21/huge-local-llms-ssd-magnitude-llama-cpp-better-stack.html) | [Better Stack](https://www.youtube.com/watch?v=yZVJL5sxkXk) |
 | [Your programming language is an agent harness: Turing Post on Lauren Tan's claim, from lint rules to proofs](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-21/lauren-tan-language-is-harness-turing-post.html) | [Turing Post](https://www.youtube.com/watch?v=MZBOhIZ14TU) |
