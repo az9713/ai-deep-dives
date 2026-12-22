@@ -23,6 +23,7 @@ https://az9713.github.io/ai-deep-dives/
 
 | Page | Source |
 | --- | --- |
+| [Opus 5.6 draws, animates and scores films in code: Paul Lipsky's four tests, and why everyday work left Paul unsold](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-21/opus-5-6-code-made-visuals-paul-lipsky.html) | [Paul J Lipsky](https://www.youtube.com/watch?v=nBIWhEUmnzw) |
 | [A 250 GB model on a 24 GB GPU: Better Stack tests Magnitude against llama.cpp](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-21/huge-local-llms-ssd-magnitude-llama-cpp-better-stack.html) | [Better Stack](https://www.youtube.com/watch?v=yZVJL5sxkXk) |
 | [Your programming language is an agent harness: Turing Post on Lauren Tan's claim, from lint rules to proofs](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-21/lauren-tan-language-is-harness-turing-post.html) | [Turing Post](https://www.youtube.com/watch?v=MZBOhIZ14TU) |
 | [Opus 5.6 built a Devin clone from one sentence, and still needs your taste: Claire Vo tests Opus and Sonnet 5.6](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-21/opus-5-6-devin-clone-how-i-ai.html) | [How I AI](https://www.youtube.com/watch?v=7ID1BI4H1wM) |
