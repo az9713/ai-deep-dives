@@ -19,6 +19,12 @@ https://az9713.github.io/ai-deep-dives/
 
 ## Pages
 
+### 2026-12-22
+
+| Page | Source |
+| --- | --- |
+| [Claude 3D Builds: Bart Slodyczka's three projects, and what the stress tests really say](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-22/claude-3d-builds-bart-slodyczka.html) | [Bart Slodyczka](https://www.youtube.com/watch?v=IVl_aaBqCnU) |
+
 ### 2026-12-21
 
 | Page | Source |
