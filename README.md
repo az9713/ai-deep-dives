@@ -23,6 +23,7 @@ https://az9713.github.io/ai-deep-dives/
 
 | Page | Source |
 | --- | --- |
+| [Three spoken briefs, one bloody shooter: Alex Finn tests Claude Opus 5.6 live in Unreal Engine](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-22/opus-5-6-scariest-model-livestream-alex-finn.html) | [Alex Finn](https://www.youtube.com/watch?v=VXsC700A3RM) |
 | [Opus 5.6 builds, Opus 5.5 has the taste: Nate Herk's nine launch-day tests, checked](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-22/opus-5-6-tested-nate-herk.html) | [Nate Herk](https://www.youtube.com/watch?v=e_7gMyGeM1Q) |
 | [Opus 5.6 vs GPT-6.3 Astra vs Fable 5.2: Stefan 3D AI’s eight game and Blender tests, with the bills](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-22/opus-5-6-vs-astra-game-tests-stefan-3d-ai.html) | [Stefan 3D AI](https://www.youtube.com/watch?v=0YfjxgmfTKA) |
 | [How many GPUs does an RL run take? Baseten gets from 500 chips to 200 by letting rollouts finish late](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-22/size-rl-gpus-baseten.html) | [Baseten](https://www.youtube.com/watch?v=eAQ5M44b4lw) |
