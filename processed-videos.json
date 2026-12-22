@@ -1,6 +1,17 @@
 [
  {
   "date": "2026-12-21",
+  "title": "A 250 GB model on a 24 GB GPU: Better Stack tests Magnitude against llama.cpp",
+  "creator": "Better Stack",
+  "video_ids": [
+   "yZVJL5sxkXk"
+  ],
+  "page": "2026-12/2026-12-21/huge-local-llms-ssd-magnitude-llama-cpp-better-stack.html",
+  "source_url": "",
+  "page_url": "https://az9713.github.io/ai-deep-dives/2026-12/2026-12-21/huge-local-llms-ssd-magnitude-llama-cpp-better-stack.html"
+ },
+ {
+  "date": "2026-12-21",
   "title": "Your programming language is an agent harness: Turing Post on Lauren Tan's claim, from lint rules to proofs",
   "creator": "Turing Post",
   "video_ids": [
