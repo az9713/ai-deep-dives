@@ -23,6 +23,7 @@ https://az9713.github.io/ai-deep-dives/
 
 | Page | Source |
 | --- | --- |
+| [122 tests passed, then agents used the app: AI LABS rebuilds Meta's Forum workflow in Claude Code](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-22/meta-forum-claude-code-workflow-ai-labs.html) | [AI LABS](https://www.youtube.com/watch?v=ljZqAFnEtDM) |
 | [Trust the checker, not the author: Sam Witteveen on Anthropic's Rattle](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-22/rattle-verification-language-sam-witteveen.html) | Sam Witteveen |
 | [Skydive drives, Claude Code builds, Codex finds the false pass: Leon van Zyl on Windows, Blender and Unreal](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-22/skydive-windows-blender-unreal-leon-van-zyl.html) | [Leon van Zyl](https://www.youtube.com/watch?v=sOmt7S5DoSA) |
 | [Theo: Opus 5.6 is the most capable model, and the hardest to read](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-22/opus-5-6-back-on-top-theo-t3gg.html) | [Theo - t3.gg](https://www.youtube.com/watch?v=ezKv7ToxU60) |

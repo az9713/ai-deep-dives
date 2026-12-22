@@ -1,6 +1,17 @@
 [
  {
   "date": "2026-12-22",
+  "title": "122 tests passed, then agents used the app: AI LABS rebuilds Meta's Forum workflow in Claude Code",
+  "creator": "AI LABS",
+  "video_ids": [
+   "ljZqAFnEtDM"
+  ],
+  "page": "2026-12/2026-12-22/meta-forum-claude-code-workflow-ai-labs.html",
+  "source_url": "",
+  "page_url": "https://az9713.github.io/ai-deep-dives/2026-12/2026-12-22/meta-forum-claude-code-workflow-ai-labs.html"
+ },
+ {
+  "date": "2026-12-22",
   "title": "Trust the checker, not the author: Sam Witteveen on Anthropic's Rattle",
   "creator": "Sam Witteveen",
   "video_ids": [
