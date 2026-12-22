@@ -23,6 +23,7 @@ https://az9713.github.io/ai-deep-dives/
 
 | Page | Source |
 | --- | --- |
+| [Five Opus 5.6 updates in five minutes: RoboNuggets' 20-brief video test, and why "pricier than Astra" only holds at Max effort](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-21/claude-opus-5-6-five-updates-robonuggets.html) | [RoboNuggets](https://www.youtube.com/watch?v=1zNyVrp4Z1A) |
 | [GPT-Ada against Fable 5.2: Higgsfield's 18 demos, and what the screen says that the narration doesn't](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-21/gpt-ada-vs-fable-5-2-higgsfield-ai.html) | [Higgsfield AI](https://www.youtube.com/watch?v=yoMTeGlYce4) |
 | [Skip the skills and talk for ten minutes: Riley Brown on what beginners get wrong about AI editing](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-21/everyones-lying-ai-editing-riley-brown.html) | [Riley Brown](https://www.youtube.com/watch?v=nErcUeAsP5c) |
 | [How to get the most from Opus 5.6: Nate Herk on Anthropic's guide, tip by tip](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-21/claude-actually-use-opus-5-6-nate-herk.html) | [Nate Herk](https://www.youtube.com/watch?v=4dgCIiKzS8Q) |
