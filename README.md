@@ -23,6 +23,7 @@ https://az9713.github.io/ai-deep-dives/
 
 | Page | Source |
 | --- | --- |
+| [19 Opus 5.6 builds, from a pelican film to a printed pelican: Bart Slodyczka's roundup, checked](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-23/opus-5-6-19-builds-bart-slodyczka.html) | [Bart Slodyczka](https://www.youtube.com/watch?v=ct_DHWdHhWQ) |
 | [Best model ever made, but Astra stays number one: Ben Davis on Opus 5.6](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-23/opus-5-6-better-than-astra-ben-davis.html) | [Ben Davis](https://www.youtube.com/watch?v=lsEJcimkcTo) |
 | [Opus 5.6 builds an Unreal sword-fighting game: Chong-U's five steps, every prompt, and what the dev log adds](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-23/unreal-sword-rpg-opus-5-6-chong-u.html) | [Chong-U](https://www.youtube.com/watch?v=iQa8v1BJ8q8) |
 | [From assistant to software factory: Matt Palmer's three levels of Grok Bot, and the person still in the loop](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-23/assistant-to-software-factory-matt-palmer.html) | [Matt Palmer](https://www.youtube.com/watch?v=nxi9M5jVTs0) |
