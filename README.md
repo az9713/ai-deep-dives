@@ -19,6 +19,12 @@ https://az9713.github.io/ai-deep-dives/
 
 ## Pages
 
+### 2026-12-23
+
+| Page | Source |
+| --- | --- |
+| [Microsoft's Jacob Andreou: why context may beat a smarter model](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-23/microsoft-copilot-context-jacob-andreou-how-i-ai.html) | [How I AI](https://www.youtube.com/watch?v=uXWFncEexBQ) |
+
 ### 2026-12-22
 
 | Page | Source |
