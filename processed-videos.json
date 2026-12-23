@@ -1,6 +1,17 @@
 [
  {
   "date": "2026-12-23",
+  "title": "What's new in Grok Bot #4: apps, a watch app, live Pages and event triggers, with the limits on screen",
+  "creator": "Grok",
+  "video_ids": [
+   "xl8e_5ukUZc"
+  ],
+  "page": "2026-12/2026-12-23/whats-new-grok-bot-4-grok.html",
+  "source_url": "",
+  "page_url": "https://az9713.github.io/ai-deep-dives/2026-12/2026-12-23/whats-new-grok-bot-4-grok.html"
+ },
+ {
+  "date": "2026-12-23",
   "title": "Three C++ games and a racer from ten prompts: Zinho's grey-box-first method with Opus 5.6",
   "creator": "Zinho Automates",
   "video_ids": [
