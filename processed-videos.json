@@ -1,6 +1,17 @@
 [
  {
   "date": "2026-12-23",
+  "title": "Claude 3D Builds from prompt to printed crab: Brock Mesarich's demo, checked against the screen",
+  "creator": "Brock Mesarich",
+  "video_ids": [
+   "LBoaKC6WVZs"
+  ],
+  "page": "2026-12/2026-12-23/claude-3d-builds-brock-mesarich.html",
+  "source_url": "",
+  "page_url": "https://az9713.github.io/ai-deep-dives/2026-12/2026-12-23/claude-3d-builds-brock-mesarich.html"
+ },
+ {
+  "date": "2026-12-23",
   "title": "Opus 5.6 vs Sonnet 5.6 vs Astra vs Neon: Sonnet and Opus split five blind builds, and Sonnet's bill is 38% smaller",
   "creator": "Chase AI",
   "video_ids": [
