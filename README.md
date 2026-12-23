@@ -23,6 +23,7 @@ https://az9713.github.io/ai-deep-dives/
 
 | Page | Source |
 | --- | --- |
+| [How Boris Cherny uses Claude Code now: 12 tips, with Nate Herk's take on each](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-23/boris-cherny-claude-code-today-nate-herk.html) | [Nate Herk](https://www.youtube.com/watch?v=vtI-k9Zt_LI) |
 | [36 things JeredBlu actually carries: a modular tech kit, what it costs, and what the listings say](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-23/everyday-carry-tech-gear-jeredblu.html) | [JeredBlu](https://www.youtube.com/watch?v=Vw1fy8UE-n0) |
 | [AI agents in 2027: Greg Isenberg's eight building blocks, with the numbers checked](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-23/ai-agents-masterclass-2027-greg-isenberg.html) | [Greg Isenberg](https://www.youtube.com/watch?v=UWYktifEeEc) |
 | [Skill loops: Nate Herk's six skills got 47% faster and 53% cheaper. Better is not proven](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-23/skill-loops-nate-herk.html) | [Nate Herk](https://www.youtube.com/watch?v=79WJ0YNDY6E) |
