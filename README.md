@@ -23,6 +23,7 @@ https://az9713.github.io/ai-deep-dives/
 
 | Page | Source |
 | --- | --- |
+| [Opus 5.6 vs Sonnet 5.6 vs Astra vs Neon: Sonnet and Opus split five blind builds, and Sonnet's bill is 38% smaller](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-23/opus-5-6-sonnet-5-6-astra-neon-blind-test-chase-ai.html) | [Chase AI](https://www.youtube.com/watch?v=sJKr_hRTdeg) |
 | [Directing Dark Butterfly: 22 tips for a Muse Video 2 film, every prompt, and the free-credit claim checked](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-23/dark-butterfly-muse-video-2-film-higgsfield.html) | [Higgsfield AI](https://www.youtube.com/watch?v=s2-LIwEI2cQ) |
 | [A virtual closet built with Claude Opus 5.6: Tristen O'Brien's eight steps, the real bill, and what the test report admits](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-23/virtual-closet-claude-opus-5-6-higgsfield-tristen-obrien.html) | [Tristen O'Brien](https://www.youtube.com/watch?v=c8JNaLgilyc) |
 | [AI cartoon animation with Seedance 2.6 and Claude: lock the style first, then test five video models](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-23/ai-cartoon-animation-seedance-2-6-claude-dan-kieft.html) | [Dan Kieft](https://www.youtube.com/watch?v=gZP1wMuvpfg) |
