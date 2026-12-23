@@ -23,6 +23,7 @@ https://az9713.github.io/ai-deep-dives/
 
 | Page | Source |
 | --- | --- |
+| [Three AI skills for 2027: how to get an edge from the same model everyone else has](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-23/ai-skills-same-model-nate-b-jones.html) | [Nate B Jones](https://www.youtube.com/watch?v=we5kyHc751I) |
 | [What's new in Grok Bot #4: apps, a watch app, live Pages and event triggers, with the limits on screen](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-23/whats-new-grok-bot-4-grok.html) | [Grok](https://www.youtube.com/watch?v=xl8e_5ukUZc) |
 | [Three C++ games and a racer from ten prompts: Zinho's grey-box-first method with Opus 5.6](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-23/opus-5-6-cpp-games-raylib-zinho-automates.html) | [Zinho Automates](https://www.youtube.com/watch?v=Gt4AnjEFX-Y) |
 | [Opus 5.6 against Astra: Nerd Snipe on trust, a broken evaluation and a game that copied its own bug](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-23/anthropic-response-to-astra-nerd-snipe.html) | [Nerd Snipe](https://www.youtube.com/watch?v=EQF75BPLQkA) |
