@@ -23,6 +23,7 @@ https://az9713.github.io/ai-deep-dives/
 
 | Page | Source |
 | --- | --- |
+| [AI cartoon animation with Seedance 2.6 and Claude: lock the style first, then test five video models](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-23/ai-cartoon-animation-seedance-2-6-claude-dan-kieft.html) | [Dan Kieft](https://www.youtube.com/watch?v=gZP1wMuvpfg) |
 | [Three AI skills for 2027: how to get an edge from the same model everyone else has](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-23/ai-skills-same-model-nate-b-jones.html) | [Nate B Jones](https://www.youtube.com/watch?v=we5kyHc751I) |
 | [What's new in Grok Bot #4: apps, a watch app, live Pages and event triggers, with the limits on screen](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-23/whats-new-grok-bot-4-grok.html) | [Grok](https://www.youtube.com/watch?v=xl8e_5ukUZc) |
 | [Three C++ games and a racer from ten prompts: Zinho's grey-box-first method with Opus 5.6](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-23/opus-5-6-cpp-games-raylib-zinho-automates.html) | [Zinho Automates](https://www.youtube.com/watch?v=Gt4AnjEFX-Y) |
