@@ -23,6 +23,7 @@ https://az9713.github.io/ai-deep-dives/
 
 | Page | Source |
 | --- | --- |
+| [35 Claude Code tips and one hidden debt: Peter Yang builds a chore app for kids](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-23/claude-code-course-35-tips-goodmark-peter-yang.html) | [Peter Yang](https://www.youtube.com/watch?v=qH1I5qr3PD4) |
 | [Four AIs trade $10,000 for a week. Random picks do as well: Brendan Jowett’s trading contest, checked](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-23/four-ai-models-trade-stocks-brendan-jowett.html) | [Brendan Jowett](https://www.youtube.com/watch?v=sDbodA3x5Yg) |
 | [Microsoft's Jacob Andreou: why context may beat a smarter model](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-23/microsoft-copilot-context-jacob-andreou-how-i-ai.html) | [How I AI](https://www.youtube.com/watch?v=uXWFncEexBQ) |
 
