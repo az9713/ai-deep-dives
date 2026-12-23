@@ -23,6 +23,7 @@ https://az9713.github.io/ai-deep-dives/
 
 | Page | Source |
 | --- | --- |
+| [Ten Grok Bot updates from RoboNuggets: how to set up each one, and the caveats that stay on screen](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-22/grok-bot-10-updates-robonuggets.html) | [RoboNuggets](https://www.youtube.com/watch?v=AKFSoNp6CQ4) |
 | [Five blocked prompts and a downgrade ladder: Mark Kashef on Opus 5.6's restrictions, checked against the fine print](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-22/opus-5-6-safeguards-dystopian-mark-kashef.html) | [Mark Kashef](https://www.youtube.com/watch?v=oJZ8NUy_c24) |
 | [From pictures to a 3D website: Chase AI's five steps with Opus 5.6 and 3D Builds, and the full bill](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-22/opus-5-6-3d-builds-web-design-chase-ai.html) | [Chase AI](https://www.youtube.com/watch?v=JAK_xEmRack) |
 | [Four daily routines and an empty database: Alex Finn builds a "self-running" business with Grok Bot](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-22/grok-bot-self-running-businesses-alex-finn.html) | [Alex Finn](https://www.youtube.com/watch?v=MeaWfjXJyiI) |
