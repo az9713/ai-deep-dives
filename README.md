@@ -23,6 +23,7 @@ https://az9713.github.io/ai-deep-dives/
 
 | Page | Source |
 | --- | --- |
+| [Skill loops: Nate Herk's six skills got 47% faster and 53% cheaper. Better is not proven](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-23/skill-loops-nate-herk.html) | [Nate Herk](https://www.youtube.com/watch?v=79WJ0YNDY6E) |
 | [Claude 3D Builds from prompt to printed crab: Brock Mesarich's demo, checked against the screen](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-23/claude-3d-builds-brock-mesarich.html) | [Brock Mesarich](https://www.youtube.com/watch?v=LBoaKC6WVZs) |
 | [Opus 5.6 vs Sonnet 5.6 vs Astra vs Neon: Sonnet and Opus split five blind builds, and Sonnet's bill is 38% smaller](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-23/opus-5-6-sonnet-5-6-astra-neon-blind-test-chase-ai.html) | [Chase AI](https://www.youtube.com/watch?v=sJKr_hRTdeg) |
 | [Directing Dark Butterfly: 22 tips for a Muse Video 2 film, every prompt, and the free-credit claim checked](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-23/dark-butterfly-muse-video-2-film-higgsfield.html) | [Higgsfield AI](https://www.youtube.com/watch?v=s2-LIwEI2cQ) |
