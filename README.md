@@ -23,6 +23,7 @@ https://az9713.github.io/ai-deep-dives/
 
 | Page | Source |
 | --- | --- |
+| [Three anime scenes with Kling 4.5: Higgsfield Animation's Claude workflow, every prompt, and how to repair the morphing](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-23/kling-4-5-anime-workflow-higgsfield.html) | [Higgsfield Animation](https://www.youtube.com/watch?v=vcQRGKdq1wE) |
 | [Eight new Claude features for people who build software: Eric Tech's picks, with setup steps and the small print](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-23/eight-claude-features-builders-eric-tech.html) | [Eric Tech](https://www.youtube.com/watch?v=4lXkkRKTz_Q) |
 | [19 Opus 5.6 builds, from a pelican film to a printed pelican: Bart Slodyczka's roundup, checked](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-23/opus-5-6-19-builds-bart-slodyczka.html) | [Bart Slodyczka](https://www.youtube.com/watch?v=ct_DHWdHhWQ) |
 | [Best model ever made, but Astra stays number one: Ben Davis on Opus 5.6](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-23/opus-5-6-better-than-astra-ben-davis.html) | [Ben Davis](https://www.youtube.com/watch?v=lsEJcimkcTo) |
