@@ -23,6 +23,7 @@ https://az9713.github.io/ai-deep-dives/
 
 | Page | Source |
 | --- | --- |
+| [Directing Dark Butterfly: 22 tips for a Muse Video 2 film, every prompt, and the free-credit claim checked](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-23/dark-butterfly-muse-video-2-film-higgsfield.html) | [Higgsfield AI](https://www.youtube.com/watch?v=s2-LIwEI2cQ) |
 | [A virtual closet built with Claude Opus 5.6: Tristen O'Brien's eight steps, the real bill, and what the test report admits](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-23/virtual-closet-claude-opus-5-6-higgsfield-tristen-obrien.html) | [Tristen O'Brien](https://www.youtube.com/watch?v=c8JNaLgilyc) |
 | [AI cartoon animation with Seedance 2.6 and Claude: lock the style first, then test five video models](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-23/ai-cartoon-animation-seedance-2-6-claude-dan-kieft.html) | [Dan Kieft](https://www.youtube.com/watch?v=gZP1wMuvpfg) |
 | [Three AI skills for 2027: how to get an edge from the same model everyone else has](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-23/ai-skills-same-model-nate-b-jones.html) | [Nate B Jones](https://www.youtube.com/watch?v=we5kyHc751I) |
