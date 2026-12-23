@@ -23,6 +23,7 @@ https://az9713.github.io/ai-deep-dives/
 
 | Page | Source |
 | --- | --- |
+| [From pictures to a 3D website: Chase AI's five steps with Opus 5.6 and 3D Builds, and the full bill](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-22/opus-5-6-3d-builds-web-design-chase-ai.html) | [Chase AI](https://www.youtube.com/watch?v=JAK_xEmRack) |
 | [Four daily routines and an empty database: Alex Finn builds a "self-running" business with Grok Bot](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-22/grok-bot-self-running-businesses-alex-finn.html) | [Alex Finn](https://www.youtube.com/watch?v=MeaWfjXJyiI) |
 | [Opus 5.6 in Blender and 3D: Stefan 3D AI’s seven tests against Astra and Fable, with every cost](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-22/opus-5-6-blender-3d-seven-tests-stefan-3d-ai.html) | Stefan 3D AI |
 | [A leap in realism, best used on High: Peter Gostev's first look at Opus 5.6 and Sonnet 5.6 on Arena](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-22/opus-5-6-sonnet-5-6-first-impressions-arena.html) | [Arena](https://www.youtube.com/watch?v=qbCGnDA-WhY) |
