@@ -23,6 +23,7 @@ https://az9713.github.io/ai-deep-dives/
 
 | Page | Source |
 | --- | --- |
+| [Three C++ games and a racer from ten prompts: Zinho's grey-box-first method with Opus 5.6](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-23/opus-5-6-cpp-games-raylib-zinho-automates.html) | [Zinho Automates](https://www.youtube.com/watch?v=Gt4AnjEFX-Y) |
 | [Opus 5.6 against Astra: Nerd Snipe on trust, a broken evaluation and a game that copied its own bug](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-23/anthropic-response-to-astra-nerd-snipe.html) | [Nerd Snipe](https://www.youtube.com/watch?v=EQF75BPLQkA) |
 | [Three anime scenes with Kling 4.5: Higgsfield Animation's Claude workflow, every prompt, and how to repair the morphing](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-23/kling-4-5-anime-workflow-higgsfield.html) | [Higgsfield Animation](https://www.youtube.com/watch?v=vcQRGKdq1wE) |
 | [Eight new Claude features for people who build software: Eric Tech's picks, with setup steps and the small print](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-23/eight-claude-features-builders-eric-tech.html) | [Eric Tech](https://www.youtube.com/watch?v=4lXkkRKTz_Q) |

@@ -1,6 +1,17 @@
 [
  {
   "date": "2026-12-23",
+  "title": "Three C++ games and a racer from ten prompts: Zinho's grey-box-first method with Opus 5.6",
+  "creator": "Zinho Automates",
+  "video_ids": [
+   "Gt4AnjEFX-Y"
+  ],
+  "page": "2026-12/2026-12-23/opus-5-6-cpp-games-raylib-zinho-automates.html",
+  "source_url": "",
+  "page_url": "https://az9713.github.io/ai-deep-dives/2026-12/2026-12-23/opus-5-6-cpp-games-raylib-zinho-automates.html"
+ },
+ {
+  "date": "2026-12-23",
   "title": "Opus 5.6 against Astra: Nerd Snipe on trust, a broken evaluation and a game that copied its own bug",
   "creator": "Nerd Snipe",
   "video_ids": [
