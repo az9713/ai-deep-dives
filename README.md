@@ -23,6 +23,7 @@ https://az9713.github.io/ai-deep-dives/
 
 | Page | Source |
 | --- | --- |
+| [Five blocked prompts and a downgrade ladder: Mark Kashef on Opus 5.6's restrictions, checked against the fine print](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-22/opus-5-6-safeguards-dystopian-mark-kashef.html) | [Mark Kashef](https://www.youtube.com/watch?v=oJZ8NUy_c24) |
 | [From pictures to a 3D website: Chase AI's five steps with Opus 5.6 and 3D Builds, and the full bill](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-22/opus-5-6-3d-builds-web-design-chase-ai.html) | [Chase AI](https://www.youtube.com/watch?v=JAK_xEmRack) |
 | [Four daily routines and an empty database: Alex Finn builds a "self-running" business with Grok Bot](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-22/grok-bot-self-running-businesses-alex-finn.html) | [Alex Finn](https://www.youtube.com/watch?v=MeaWfjXJyiI) |
 | [Opus 5.6 in Blender and 3D: Stefan 3D AI’s seven tests against Astra and Fable, with every cost](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-22/opus-5-6-blender-3d-seven-tests-stefan-3d-ai.html) | Stefan 3D AI |
