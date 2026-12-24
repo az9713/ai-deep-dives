@@ -1,6 +1,17 @@
 [
  {
   "date": "2026-12-24",
+  "title": "How Theo tries to burn 2x Claude usage: 30 prompts, an inbox workflow, and what the screens show",
+  "creator": "Theo - t3.gg",
+  "video_ids": [
+   "vndWIXZtD1A"
+  ],
+  "page": "2026-12/2026-12-24/2x-claude-usage-theo-t3gg.html",
+  "source_url": "",
+  "page_url": "https://az9713.github.io/ai-deep-dives/2026-12/2026-12-24/2x-claude-usage-theo-t3gg.html"
+ },
+ {
+  "date": "2026-12-24",
   "title": "OpenAI's five tips for GPT-6.3 Astra, with the small print",
   "creator": "OpenAI",
   "video_ids": [
