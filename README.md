@@ -23,6 +23,7 @@ https://az9713.github.io/ai-deep-dives/
 
 | Page | Source |
 | --- | --- |
+| [ChatGPT can score its own films now: Paul J Lipsky's holiday AI news, with every prompt and the small print](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-24/chatgpt-sound-generation-ai-news-paul-lipsky.html) | [Paul J Lipsky](https://www.youtube.com/watch?v=w_tgf08Ci8o) |
 | [Claude designed a race differential in 41 minutes, then said not to make it](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-24/claude-3d-builds-differential-making-for-motorsport.html) | [Making for Motorsport](https://www.youtube.com/watch?v=NBAoDrQbvq4) |
 | [Grinmoon: 54 Opus 5.6 agents built a 3D fighting game overnight. The method and the $7,915 bill, checked](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-24/grinmoon-14-billion-tokens-opus-5-6-stefan-3d-ai.html) | [Stefan 3D AI](https://www.youtube.com/watch?v=6X8fgDmwF68) |
 | [Same weights, more passes: Sam Witteveen on NVIDIA's Dory 2.0, and why his scores fall short of NVIDIA's](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-24/dory-2-looped-transformer-sam-witteveen.html) | [Sam Witteveen](https://www.youtube.com/watch?v=Au3czL4O4vA) |
