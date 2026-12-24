@@ -19,6 +19,12 @@ https://az9713.github.io/ai-deep-dives/
 
 ## Pages
 
+### 2026-12-24
+
+| Page | Source |
+| --- | --- |
+| [Same weights, more passes: Sam Witteveen on NVIDIA's Dory 2.0, and why his scores fall short of NVIDIA's](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-24/dory-2-looped-transformer-sam-witteveen.html) | [Sam Witteveen](https://www.youtube.com/watch?v=Au3czL4O4vA) |
+
 ### 2026-12-23
 
 | Page | Source |
