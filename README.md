@@ -23,6 +23,7 @@ https://az9713.github.io/ai-deep-dives/
 
 | Page | Source |
 | --- | --- |
+| [OpenAI's five tips for GPT-6.3 Astra, with the small print](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-24/five-tips-gpt-6-3-astra-openai.html) | [OpenAI](https://www.youtube.com/watch?v=0R96QvzoPfI) |
 | [8,527 job posts, three worth applying to: Vaibhav Sisinty's seven-step Claude job hunt, checked](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-24/find-a-job-with-ai-7-steps-vaibhav-sisinty.html) | [Vaibhav Sisinty](https://www.youtube.com/watch?v=_YRSEH3D9aw) |
 | [329 skills, 74 million tokens, one unfinished shop: AI LABS tests Everything Claude Code](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-24/everything-claude-code-ecc-ai-labs.html) | [AI LABS](https://www.youtube.com/watch?v=PBkk_NYlM38) |
 | [How Mitchell Hashimoto runs dozens of AI agents: six skills, checked against the full interview](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-24/mitchell-hashimoto-ai-agents-eric-tech.html) | [Eric Tech](https://www.youtube.com/watch?v=Sip9ssqevTs) |
