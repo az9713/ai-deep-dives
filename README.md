@@ -23,6 +23,7 @@ https://az9713.github.io/ai-deep-dives/
 
 | Page | Source |
 | --- | --- |
+| [How Mitchell Hashimoto runs dozens of AI agents: six skills, checked against the full interview](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-24/mitchell-hashimoto-ai-agents-eric-tech.html) | [Eric Tech](https://www.youtube.com/watch?v=Sip9ssqevTs) |
 | [Opus 5.6 vs Astra on three Unreal games: two leans to Astra, one near tie, and no final verdict](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-24/opus-5-6-vs-astra-three-games-brendan-jowett.html) | [Brendan Jowett](https://www.youtube.com/watch?v=sqf7vFvADRU) |
 | [ChatGPT can score its own films now: Paul J Lipsky's holiday AI news, with every prompt and the small print](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-24/chatgpt-sound-generation-ai-news-paul-lipsky.html) | [Paul J Lipsky](https://www.youtube.com/watch?v=w_tgf08Ci8o) |
 | [Claude designed a race differential in 41 minutes, then said not to make it](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-24/claude-3d-builds-differential-making-for-motorsport.html) | [Making for Motorsport](https://www.youtube.com/watch?v=NBAoDrQbvq4) |

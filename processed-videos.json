@@ -1,6 +1,17 @@
 [
  {
   "date": "2026-12-24",
+  "title": "How Mitchell Hashimoto runs dozens of AI agents: six skills, checked against the full interview",
+  "creator": "Eric Tech",
+  "video_ids": [
+   "Sip9ssqevTs"
+  ],
+  "page": "2026-12/2026-12-24/mitchell-hashimoto-ai-agents-eric-tech.html",
+  "source_url": "",
+  "page_url": "https://az9713.github.io/ai-deep-dives/2026-12/2026-12-24/mitchell-hashimoto-ai-agents-eric-tech.html"
+ },
+ {
+  "date": "2026-12-24",
   "title": "Opus 5.6 vs Astra on three Unreal games: two leans to Astra, one near tie, and no final verdict",
   "creator": "Brendan Jowett",
   "video_ids": [
