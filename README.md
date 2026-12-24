@@ -23,6 +23,7 @@ https://az9713.github.io/ai-deep-dives/
 
 | Page | Source |
 | --- | --- |
+| [329 skills, 74 million tokens, one unfinished shop: AI LABS tests Everything Claude Code](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-24/everything-claude-code-ecc-ai-labs.html) | [AI LABS](https://www.youtube.com/watch?v=PBkk_NYlM38) |
 | [How Mitchell Hashimoto runs dozens of AI agents: six skills, checked against the full interview](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-24/mitchell-hashimoto-ai-agents-eric-tech.html) | [Eric Tech](https://www.youtube.com/watch?v=Sip9ssqevTs) |
 | [Opus 5.6 vs Astra on three Unreal games: two leans to Astra, one near tie, and no final verdict](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-24/opus-5-6-vs-astra-three-games-brendan-jowett.html) | [Brendan Jowett](https://www.youtube.com/watch?v=sqf7vFvADRU) |
 | [ChatGPT can score its own films now: Paul J Lipsky's holiday AI news, with every prompt and the small print](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-24/chatgpt-sound-generation-ai-news-paul-lipsky.html) | [Paul J Lipsky](https://www.youtube.com/watch?v=w_tgf08Ci8o) |
