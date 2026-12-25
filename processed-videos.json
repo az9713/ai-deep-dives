@@ -1,6 +1,17 @@
 [
  {
   "date": "2026-12-24",
+  "title": "Direct AI video with a free 3D draft: LABS combines Opus 5.6, Three.js and Muse Video 2",
+  "creator": "LABS",
+  "video_ids": [
+   "8DVWyRjdcXA"
+  ],
+  "page": "2026-12/2026-12-24/opus-5-6-threejs-films-muse-video-2-labs.html",
+  "source_url": "",
+  "page_url": "https://az9713.github.io/ai-deep-dives/2026-12/2026-12-24/opus-5-6-threejs-films-muse-video-2-labs.html"
+ },
+ {
+  "date": "2026-12-24",
   "title": "18 more Opus 5.6 builds, checked against their makers’ posts",
   "creator": "Code With Sahand",
   "video_ids": [
