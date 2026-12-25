@@ -1,6 +1,17 @@
 [
  {
   "date": "2026-12-25",
+  "title": "Claude’s camera dock passed its strength test and couldn’t hold the camera",
+  "creator": "Chris from L3D",
+  "video_ids": [
+   "wFIcl5U5PU4"
+  ],
+  "page": "2026-12/2026-12-25/claude-3d-builds-camera-dock-chris-from-l3d.html",
+  "source_url": "",
+  "page_url": "https://az9713.github.io/ai-deep-dives/2026-12/2026-12-25/claude-3d-builds-camera-dock-chris-from-l3d.html"
+ },
+ {
+  "date": "2026-12-25",
   "title": "20 new Opus 5.6 builds, checked against their makers’ posts",
   "creator": "Code With Sahand",
   "video_ids": [

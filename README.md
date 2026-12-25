@@ -23,6 +23,7 @@ https://az9713.github.io/ai-deep-dives/
 
 | Page | Source |
 | --- | --- |
+| [Claude’s camera dock passed its strength test and couldn’t hold the camera](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-25/claude-3d-builds-camera-dock-chris-from-l3d.html) | [Chris from L3D](https://www.youtube.com/watch?v=wFIcl5U5PU4) |
 | [20 new Opus 5.6 builds, checked against their makers’ posts](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-25/opus-5-6-20-builds-code-with-sahand.html) | [Code With Sahand](https://www.youtube.com/watch?v=wrbNe7A8GVE) |
 | [Claude checked its own building parts twice: nine serious faults, then seven](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-25/claude-3d-builds-construction-ai-accelerator.html) | [Construction AI Accelerator](https://www.youtube.com/watch?v=VVOZEPtdns0) |
 | [Spawn makes multiplayer the easy part: Chong-U's three browser games with GPT-6.3 Astra](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-25/spawn-multiplayer-games-astra-chong-u.html) | [Chong-U](https://www.youtube.com/watch?v=_uQxSZP6bRs) |
