@@ -23,6 +23,7 @@ https://az9713.github.io/ai-deep-dives/
 
 | Page | Source |
 | --- | --- |
+| [Spawn makes multiplayer the easy part: Chong-U's three browser games with GPT-6.3 Astra](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-25/spawn-multiplayer-games-astra-chong-u.html) | [Chong-U](https://www.youtube.com/watch?v=_uQxSZP6bRs) |
 | [Fix the camera before you pay: 3D previz with Claude Opus 5.6 and Seedance 2.6](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-25/3d-previz-claude-opus-5-6-seedance-2-6-cyberjungle.html) | [CyberJungle](https://www.youtube.com/watch?v=I1s7ronhLZQ) |
 | [Claude failed its own strength test, fixed the hook, and ended 1.5% above the pass mark](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-25/claude-3d-builds-headphone-hook-eric-tech.html) | [Eric Tech](https://www.youtube.com/watch?v=I6IxX7OKfP0) |
 
