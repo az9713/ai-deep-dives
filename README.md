@@ -23,6 +23,7 @@ https://az9713.github.io/ai-deep-dives/
 
 | Page | Source |
 | --- | --- |
+| [18 more Opus 5.6 builds, checked against their makers’ posts](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-24/opus-5-6-18-builds-code-with-sahand.html) | [Code With Sahand](https://www.youtube.com/watch?v=aa6wJacGy48) |
 | [Opus 5.6 built the same ski game at four effort levels. Low beat Extra High, but one run each cannot say why](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-24/opus-5-6-effort-levels-ski-game-nate-herk.html) | [Nate Herk](https://www.youtube.com/watch?v=tQfzIHSw2ds) |
 | [How Theo tries to burn 2x Claude usage: 30 prompts, an inbox workflow, and what the screens show](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-24/2x-claude-usage-theo-t3gg.html) | [Theo - t3.gg](https://www.youtube.com/watch?v=vndWIXZtD1A) |
 | [OpenAI's five tips for GPT-6.3 Astra, with the small print](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-24/five-tips-gpt-6-3-astra-openai.html) | [OpenAI](https://www.youtube.com/watch?v=0R96QvzoPfI) |
