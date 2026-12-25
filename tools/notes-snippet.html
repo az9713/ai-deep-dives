@@ -1,4 +1,4 @@
-<!-- user-notes snippet v2 (draggable): paste just before </body>. Self-contained, no backend. -->
+<!-- user-notes snippet v4 (notes: double-click to add, draggable; highlighter: select text, pick a color): paste just before </body>. Self-contained, no backend. -->
 <style id="un-style">
   .un-layer { position: absolute; left: 0; top: 0; width: 0; height: 0; z-index: 9000; }
   .un-note { position: absolute; width: 19rem; max-width: calc(100vw - 1.5rem); font: .88rem/1.45 system-ui, sans-serif; color: #1d1d1f; }
@@ -30,13 +30,28 @@
   .un-hidden .un-layer { display: none; }
   body.un-mode main { cursor: copy; }
   body.un-mode main a, body.un-mode main button { cursor: pointer; }
-  @media print { .un-bar, .un-list { display: none; } }
+  ::highlight(un-yellow) { background-color: #ffe45c; color: #1d1d1f; }
+  ::highlight(un-green) { background-color: #9df08b; color: #1d1d1f; }
+  ::highlight(un-pink) { background-color: #ffadd2; color: #1d1d1f; }
+  ::highlight(un-blue) { background-color: #93d8ff; color: #1d1d1f; }
+  .un-pop { position: absolute; z-index: 9400; display: none; gap: .3rem; align-items: center; padding: .3rem .4rem; background: #121e30; border: 1px solid #3d5370; border-radius: .5rem; box-shadow: 0 4px 14px rgba(0,0,0,.5); font: .8rem system-ui, sans-serif; user-select: none; }
+  .un-pop.show { display: flex; }
+  .un-sw { width: 1.35rem; height: 1.35rem; box-sizing: border-box; padding: 0; border-radius: 50%; border: 2px solid transparent; cursor: pointer; }
+  .un-sw.cur { border-color: #fff; box-shadow: 0 0 0 1px #1d1d1f; }
+  .un-bar .un-pens { display: none; gap: .25rem; align-items: center; }
+  body.un-pen .un-bar .un-pens { display: inline-flex; }
+  body.un-pen main, body.un-pen main * { cursor: text; }
+  body.un-pen main a, body.un-pen main button { cursor: pointer; }
+  .un-list i { display: inline-block; width: .7rem; height: .7rem; border-radius: .15rem; margin-right: .4rem; }
+  @media print { .un-bar, .un-list, .un-pop { display: none; } }
 </style>
 <script id="un-data" type="application/json">{"notes":[]}</script>
 <script id="un-script">
 (() => {
   const PAGE = (document.querySelector('meta[name="un-page"]') || {}).content || location.pathname.split('/').pop() || 'page';
   const KEY = 'user-notes:' + PAGE;
+  // some file viewers block localStorage; the page must still work there
+  const store = { get: k => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} } };
   const ROOT = document.querySelector('main') || document.body;
   const BLOCKS = 'h1,h2,h3,h4,p,li,figure,pre,td,th,tr,.callout,.prompt,.card,table,ul,ol,section,div';
   const $ = (t, c, p) => { const e = document.createElement(t); if (c) e.className = c; if (p) p.appendChild(e); return e; };
@@ -48,8 +63,8 @@
   let baked = { notes: [] };
   try { baked = JSON.parse(document.getElementById('un-data').textContent) || baked; } catch (e) {}
   let local = null;
-  try { local = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
-  const state = { notes: [], deleted: [] };
+  try { local = JSON.parse(store.get(KEY)); } catch (e) {}
+  const state = { notes: [], deleted: [], highlights: [], hlDeleted: [] };
   const byId = new Map();
   (baked.notes || []).forEach(n => byId.set(n.id, n));
   if (local) {
@@ -58,6 +73,13 @@
     state.deleted.forEach(id => byId.delete(id));
   }
   state.notes = [...byId.values()];
+  const hlById = new Map((baked.highlights || []).map(h => [h.id, h]));
+  if (local) {
+    state.hlDeleted = local.hlDeleted || [];
+    (local.highlights || []).forEach(h => { const b = hlById.get(h.id); if (!b || (h.updated || 0) >= (b.updated || 0)) hlById.set(h.id, h); });
+    state.hlDeleted.forEach(id => hlById.delete(id));
+  }
+  state.highlights = [...hlById.values()];
   let dirty = false, fileHandle = null;
 
   // ---- anchoring: path of child indexes from ROOT to a block element, plus offset ----
@@ -71,18 +93,18 @@
   const list = $('div', 'un-list', document.body); list.dataset.unUi = '';
   const mk = (label, title, fn, cls) => { const b = $('button', 'un-btn' + (cls ? ' ' + cls : ''), bar); b.textContent = label; b.title = title; b.onclick = fn; return b; };
   const status = $('span', 'un-status', bar);
-  let mode = localStorage.getItem('user-notes:mode') !== 'off';
-  const modeBtn = mk('', 'Toggle click-to-add (N)', () => setMode(!mode));
-  const showBtn = mk('Hide', 'Hide or show all notes (H)', () => { document.body.classList.toggle('un-hidden'); showBtn.textContent = document.body.classList.contains('un-hidden') ? 'Show' : 'Hide'; });
-  mk('List', 'List all notes', () => { renderList(); list.classList.toggle('show'); });
-  mk('Save', 'Save a copy of this page with your notes inside (Ctrl+S)', () => saveFile(), 'on');
-  mk('Export', 'Download notes as JSON', exportJson);
-  mk('Import', 'Load notes from a JSON export', importJson);
-  function setMode(v) { mode = v; localStorage.setItem('user-notes:mode', v ? 'on' : 'off'); modeBtn.textContent = v ? 'Notes: on' : 'Notes: off'; modeBtn.classList.toggle('on', v); document.body.classList.toggle('un-mode', v); }
+  let mode = store.get('user-notes:mode') !== 'off';
+  const modeBtn = mk('', 'Toggle double-click-to-add (N)', () => setMode(!mode));
+  const showBtn = mk('Hide', 'Hide or show all notes and highlights (H)', () => { document.body.classList.toggle('un-hidden'); showBtn.textContent = document.body.classList.contains('un-hidden') ? 'Show' : 'Hide'; hidePop(); paint(); });
+  mk('List', 'List all notes and highlights', () => { renderList(); list.classList.toggle('show'); });
+  mk('Save', 'Save a copy of this page with your notes and highlights inside (Ctrl+S)', () => saveFile(), 'on');
+  mk('Export', 'Download notes and highlights as JSON', exportJson);
+  mk('Import', 'Load notes and highlights from a JSON export', importJson);
+  function setMode(v) { mode = v; store.set('user-notes:mode', v ? 'on' : 'off'); modeBtn.textContent = v ? 'Notes: on' : 'Notes: off'; modeBtn.classList.toggle('on', v); document.body.classList.toggle('un-mode', v); }
   setMode(mode);
-  const setStatus = () => { status.textContent = `${state.notes.length} note${state.notes.length === 1 ? '' : 's'}` + (dirty ? ' · kept in this browser, not yet in a file' : ''); };
+  const setStatus = () => { status.textContent = `${state.notes.length} note${state.notes.length === 1 ? '' : 's'}` + (state.highlights.length ? ` · ${state.highlights.length} highlight${state.highlights.length === 1 ? '' : 's'}` : '') + (dirty ? ' · kept in this browser, not yet in a file' : ''); };
 
-  function persist() { dirty = true; try { localStorage.setItem(KEY, JSON.stringify({ notes: state.notes, deleted: state.deleted, at: Date.now() })); } catch (e) {} setStatus(); }
+  function persist() { dirty = true; store.set(KEY, JSON.stringify({ notes: state.notes, deleted: state.deleted, highlights: state.highlights, hlDeleted: state.hlDeleted, at: Date.now() })); setStatus(); }
 
   const views = new Map();
   function place(n) {
@@ -149,18 +171,163 @@
 
   function renderList() {
     list.replaceChildren();
-    if (!state.notes.length) { $('div', '', list).textContent = 'No notes yet. Click anywhere on the page to add one.'; return; }
-    const sorted = [...state.notes].sort((a, b) => views.get(a.id).offsetTop - views.get(b.id).offsetTop);
-    sorted.forEach(n => { const d = $('div', '', list); d.textContent = `${state.notes.indexOf(n) + 1}. ${n.ts != null ? '@' + fmt(n.ts) + ' ' : ''}${n.text.slice(0, 120) || '(empty)'}`; d.onclick = () => { const v = views.get(n.id); scrollTo({ top: v.offsetTop - innerHeight / 3, behavior: 'smooth' }); v.classList.add('open'); }; });
+    if (!state.notes.length && !state.highlights.length) { $('div', '', list).textContent = 'Nothing yet. Double-click anywhere to add a note, or select text to highlight it.'; return; }
+    const hlTop = h => { const g = rangesOf(h)[0]; return g ? g.getBoundingClientRect().top + scrollY : Infinity; };
+    const items = [...state.notes.map(n => ({ n, top: views.get(n.id).offsetTop })), ...state.highlights.map(h => ({ h, top: hlTop(h) }))].sort((a, b) => a.top - b.top);
+    items.forEach(({ n, h, top }) => {
+      if (h) {
+        const d = $('div', '', list); $('i', '', d).style.background = COLORS[h.color];
+        const q = h.quote.replace(/\s+/g, ' ');
+        d.append(q.slice(0, 140) + (q.length > 140 ? '…' : '') + (top === Infinity ? ' (this text is no longer on the page)' : ''));
+        d.onclick = () => { if (top !== Infinity) scrollTo({ top: hlTop(h) - innerHeight / 3, behavior: 'smooth' }); };
+        return;
+      } const d = $('div', '', list); d.textContent = `${state.notes.indexOf(n) + 1}. ${n.ts != null ? '@' + fmt(n.ts) + ' ' : ''}${n.text.slice(0, 120) || '(empty)'}`; d.onclick = () => { const v = views.get(n.id); scrollTo({ top: v.offsetTop - innerHeight / 3, behavior: 'smooth' }); v.classList.add('open'); }; });
   }
 
-  // ---- click anywhere in the article to add a note ----
+  // ---- highlighter: marks are painted with the CSS Custom Highlight API, so the page's own DOM (and note anchors) never change ----
+  const COLORS = { yellow: '#ffe45c', green: '#9df08b', pink: '#ffadd2', blue: '#93d8ff' };
+  const canPaint = !!(window.CSS && CSS.highlights && window.Highlight);
+  // every text node of the article in order, with its offset in the article's full text
+  let tnodes = [], fullText = '';
+  function indexText() {
+    tnodes = []; let at = 0; const parts = [];
+    const tw = document.createTreeWalker(ROOT, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT, { acceptNode: x => x.nodeType === 1 ? (x.matches('script,style,noscript,textarea,[data-un-ui]') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_SKIP) : NodeFilter.FILTER_ACCEPT });
+    for (let x; (x = tw.nextNode());) { tnodes.push({ node: x, at }); parts.push(x.data); at += x.data.length; }
+    fullText = parts.join('');
+  }
+  // where the highlight sits now; if the page was edited, look the quote up again by its surrounding text
+  function locate(h) {
+    if (fullText.slice(h.start, h.end) === h.quote) return [h.start, h.end];
+    let best = null, score = -Infinity;
+    for (let i = fullText.indexOf(h.quote); i >= 0; i = fullText.indexOf(h.quote, i + 1)) {
+      const j = i + h.quote.length, before = h.before || '', after = h.after || '';
+      const s = (before && fullText.slice(0, i).endsWith(before) ? 1e9 : 0) + (after && fullText.startsWith(after, j) ? 1e9 : 0) - Math.abs(i - h.start);
+      if (s > score) { score = s; best = [i, j]; }
+    }
+    return best;
+  }
+  function rangesOf(h) {
+    const pos = locate(h); if (!pos) return [];
+    const out = [];
+    for (const { node, at } of tnodes) {
+      if (at >= pos[1]) break;
+      const a = Math.max(pos[0] - at, 0), b = Math.min(pos[1] - at, node.data.length);
+      if (b <= a || !node.data.slice(a, b).trim()) continue;
+      const g = document.createRange(); g.setStart(node, a); g.setEnd(node, b); out.push(g);
+    }
+    return out;
+  }
+  function paint() {
+    if (!canPaint) return;
+    const hidden = document.body.classList.contains('un-hidden');
+    for (const c in COLORS) CSS.highlights.set('un-' + c, new Highlight(...(hidden ? [] : state.highlights.filter(h => h.color === c).flatMap(rangesOf))));
+  }
+  // the current text selection as [start, end] in the article's text, or null
+  function selectedSpan() {
+    const sel = getSelection(); if (!sel.rangeCount || sel.isCollapsed) return null;
+    const g = sel.getRangeAt(0), host = x => x.nodeType === 1 ? x : x.parentElement;
+    if (host(sel.anchorNode)?.closest('[data-un-ui]') || !g.intersectsNode(ROOT)) return null;
+    let s = null, e = null;
+    for (const { node, at } of tnodes) {
+      if (!g.intersectsNode(node)) { if (s !== null) break; continue; }
+      const a = node === g.startContainer ? g.startOffset : 0, b = node === g.endContainer ? g.endOffset : node.data.length;
+      if (b <= a) continue;
+      if (s === null) s = at + a;
+      e = at + b;
+    }
+    if (s === null) return null;
+    while (s < e && /\s/.test(fullText[s])) s++;
+    while (e > s && /\s/.test(fullText[e - 1])) e--;
+    return e > s ? [s, e] : null;
+  }
+  const newHl = (start, end, color) => ({ id: 'h' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7), start, end, quote: fullText.slice(start, end), before: fullText.slice(Math.max(0, start - 32), start), after: fullText.slice(end, end + 32), color, updated: Date.now() });
+  // color a span, or erase it when color is null; marks it runs over are trimmed, and touching marks of the same color become one
+  function mark([start, end], color) {
+    const keep = [], drop = [], add = [];
+    for (const h of state.highlights) {
+      const p = locate(h);
+      if (!p || (color === h.color ? p[1] < start || p[0] > end : p[1] <= start || p[0] >= end)) { keep.push(h); continue; }
+      drop.push(h.id);
+      if (color === h.color) { start = Math.min(start, p[0]); end = Math.max(end, p[1]); continue; }
+      if (p[0] < start) add.push([p[0], start, h.color]);
+      if (p[1] > end) add.push([end, p[1], h.color]);
+    }
+    if (color) add.push([start, end, color]);
+    state.highlights = keep.concat(add.filter(([a, b]) => fullText.slice(a, b).trim()).map(x => newHl(...x)));
+    state.hlDeleted.push(...drop);
+    paint(); persist(); if (list.classList.contains('show')) renderList();
+  }
+  const touching = ([s, e]) => state.highlights.some(h => { const p = locate(h); return p && p[0] < e && p[1] > s; });
+  const highlightAt = (x, y) => state.highlights.find(h => rangesOf(h).some(g => [...g.getClientRects()].some(r => x >= r.left && x <= r.right && y >= r.top && y <= r.bottom)));
+
+  // small color palette, shown next to a selection or a clicked highlight
+  let penColor = store.get('user-notes:color'); if (!COLORS[penColor]) penColor = 'yellow';
+  let pen = false, popSpan = null, popTimer = 0;
+  const pop = $('div', 'un-pop', document.body); pop.dataset.unUi = '';
+  const pens = $('span', 'un-pens'); bar.insertBefore(pens, showBtn);
+  const swatches = [];
+  const swatch = (parent, c, fn) => { const b = $('button', 'un-sw', parent); b.style.background = COLORS[c]; b.title = c[0].toUpperCase() + c.slice(1); b.setAttribute('aria-label', 'Highlight ' + c); b.onclick = () => { setColor(c); fn(c); }; swatches.push([b, c]); };
+  const setColor = c => { penColor = c; store.set('user-notes:color', c); swatches.forEach(([b, k]) => b.classList.toggle('cur', k === c)); };
+  const apply = c => { const s = popSpan; hidePop(); if (s) mark(s, c); getSelection().removeAllRanges(); };
+  for (const c in COLORS) { swatch(pop, c, apply); swatch(pens, c, () => {}); }
+  const erase = $('button', 'un-btn', pop); erase.textContent = 'Erase'; erase.onclick = () => apply(null);
+  setColor(penColor);
+  pop.addEventListener('mousedown', e => e.preventDefault()); // keep the text selected while picking a color
+  function hidePop() { clearTimeout(popTimer); popSpan = null; pop.classList.remove('show'); }
+  function showPop(span, x, y) {
+    popSpan = span; erase.style.display = touching(span) ? '' : 'none'; pop.classList.add('show');
+    const w = pop.offsetWidth, h = pop.offsetHeight;
+    pop.style.left = scrollX + Math.min(Math.max(6, x - w / 2), document.documentElement.clientWidth - w - 6) + 'px';
+    pop.style.top = scrollY + (y + 14 + h > innerHeight ? Math.max(6, y - h - 22) : y + 14) + 'px';
+  }
+  const penBtn = $('button', 'un-btn'); bar.insertBefore(penBtn, pens);
+  penBtn.title = 'Highlighter pen: while on, dragging over text marks it straight away (M)';
+  penBtn.onclick = () => setPen(!pen);
+  function setPen(v) { pen = v; hidePop(); penBtn.textContent = v ? 'Pen: on' : 'Pen: off'; penBtn.classList.toggle('on', v); document.body.classList.toggle('un-pen', v); }
+  setPen(false);
+  if (!canPaint) { penBtn.disabled = true; penBtn.title = 'This browser is too old to show highlights'; }
+
+  const canMark = () => canPaint && !document.body.classList.contains('un-hidden');
+  let lastPointer = 'mouse';
+  document.addEventListener('pointerdown', e => { lastPointer = e.pointerType; if (!pop.contains(e.target)) hidePop(); }, true);
+  document.addEventListener('mouseup', e => {
+    if (e.button !== 0 || !canMark() || lastPointer === 'touch') return;
+    const { clientX: x, clientY: y } = e;
+    setTimeout(() => { // after click and dblclick, so a double-click that opened a note has already cleared its selection
+      if (pop.contains(e.target)) return;
+      const span = selectedSpan(); if (!span) return;
+      if (pen) { mark(span, penColor); getSelection().removeAllRanges(); } else showPop(span, x, y);
+    }, 0);
+  });
+  // touch screens: the selection handles fire no mouseup, so wait for the selection to settle
+  let selTimer = 0;
+  document.addEventListener('selectionchange', () => {
+    if (lastPointer !== 'touch') return;
+    clearTimeout(selTimer);
+    selTimer = setTimeout(() => { const span = canMark() && selectedSpan(); if (!span) return; const r = getSelection().getRangeAt(0).getBoundingClientRect(); showPop(span, r.left + r.width / 2, r.bottom + 10); }, 400);
+  });
+  // a click on a highlight offers recolor and erase; it waits briefly so that a double-click can still open a note
   document.addEventListener('click', e => {
-    if (!mode || document.body.classList.contains('un-hidden')) return;
-    if (e.target.closest('a,button,input,textarea,select,label,summary,[data-un-ui],.un-note')) return;
-    if (!ROOT.contains(e.target)) return;
+    if (!canMark() || e.detail > 1 || (e.target.closest && e.target.closest('a,button,input,textarea,select,label,summary,[data-un-ui]'))) return;
+    if (String(getSelection()).length) return;
+    const h = highlightAt(e.clientX, e.clientY); if (!h) return;
+    const { clientX: x, clientY: y } = e;
+    popTimer = setTimeout(() => showPop(locate(h), x, y), 300);
+  });
+  document.addEventListener('dblclick', () => clearTimeout(popTimer), true);
+
+  // ---- double-click anywhere in the article to add a note; a single click only closes open notes ----
+  const onArticle = e => mode && !document.body.classList.contains('un-hidden') && !e.target.closest('a,button,input,textarea,select,label,summary,[data-un-ui],.un-note') && ROOT.contains(e.target);
+  document.addEventListener('click', e => {
+    if (!onArticle(e)) return;
     if (String(getSelection()).length) return; // user was selecting text
-    if (layer.querySelector('.un-note.open')) { layer.querySelectorAll('.un-note.open').forEach(w => w.querySelector('.un-btn.primary').click()); return; }
+    layer.querySelectorAll('.un-note.open').forEach(w => w.querySelector('.un-btn.primary').click());
+  });
+  let firstOnArticle = false; // double-clicking Done or Delete must not drop a note on the page underneath
+  document.addEventListener('mousedown', e => { if (e.detail <= 1) firstOnArticle = onArticle(e); }, true);
+  document.addEventListener('dblclick', e => {
+    if (!firstOnArticle || !onArticle(e)) return;
+    getSelection().removeAllRanges(); // a double-click selects the word under it
     const el = e.target.closest(BLOCKS) || ROOT, r = el.getBoundingClientRect();
     const n = { id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), anchor: pathOf(el), dx: Math.min(Math.max((e.clientX - r.left) / r.width, 0), 1), dy: Math.max(0, e.clientY - r.top), text: '', ts: nearestTs(el), created: Date.now(), updated: Date.now() };
     state.notes.push(n); render(n, true); setStatus();
@@ -170,6 +337,8 @@
     if (e.target.closest && e.target.closest('input,textarea')) return;
     if (e.key === 'n' || e.key === 'N') setMode(!mode);
     if (e.key === 'h' || e.key === 'H') showBtn.click();
+    if ((e.key === 'm' || e.key === 'M') && !e.ctrlKey && !e.metaKey && !e.altKey && canPaint) setPen(!pen);
+    if (e.key === 'Escape') hidePop();
   });
   addEventListener('resize', placeAll);
   addEventListener('load', placeAll);
@@ -179,8 +348,8 @@
   function pageWithNotes() {
     const doc = document.documentElement.cloneNode(true);
     doc.querySelectorAll('[data-un-ui]').forEach(x => x.remove());
-    const b = doc.querySelector('body'); b.classList.remove('un-mode', 'un-hidden'); if (!b.className) b.removeAttribute('class');
-    doc.querySelector('#un-data').textContent = JSON.stringify({ notes: state.notes.filter(n => n.text.trim()), savedAt: new Date().toISOString() }).replace(/</g, '\\u003c');
+    const b = doc.querySelector('body'); b.classList.remove('un-mode', 'un-hidden', 'un-pen'); if (!b.className) b.removeAttribute('class');
+    doc.querySelector('#un-data').textContent = JSON.stringify({ notes: state.notes.filter(n => n.text.trim()), highlights: state.highlights, savedAt: new Date().toISOString() }).replace(/</g, '\\u003c');
     return '<!doctype html>\n' + doc.outerHTML;
   }
   function download(name, text, type) { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type })); a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); }
@@ -195,14 +364,15 @@
     }
     download(name, html, 'text/html'); dirty = false; setStatus();
   }
-  function exportJson() { download(PAGE.replace(/\.html$/, '') + '.notes.json', JSON.stringify({ page: PAGE, notes: state.notes }, null, 2), 'application/json'); }
+  function exportJson() { download(PAGE.replace(/\.html$/, '') + '.notes.json', JSON.stringify({ page: PAGE, notes: state.notes, highlights: state.highlights }, null, 2), 'application/json'); }
   function importJson() {
     const i = document.createElement('input'); i.type = 'file'; i.accept = '.json,application/json';
-    i.onchange = async () => { try { const d = JSON.parse(await i.files[0].text()); let k = 0; (d.notes || []).forEach(n => { if (!state.notes.some(x => x.id === n.id)) { state.notes.push(n); render(n, false); k++; } }); persist(); status.textContent = `Imported ${k} note${k === 1 ? '' : 's'}`; } catch (e) { status.textContent = 'Import failed: not a notes JSON'; } };
+    i.onchange = async () => { try { const d = JSON.parse(await i.files[0].text()); let k = 0; (d.notes || []).forEach(n => { if (!state.notes.some(x => x.id === n.id)) { state.notes.push(n); render(n, false); k++; } }); let m = 0; (d.highlights || []).forEach(h => { if (COLORS[h.color] && !state.highlights.some(x => x.id === h.id)) { state.highlights.push(h); state.hlDeleted = state.hlDeleted.filter(id => id !== h.id); m++; } }); paint(); persist(); status.textContent = `Imported ${k} note${k === 1 ? '' : 's'} and ${m} highlight${m === 1 ? '' : 's'}`; } catch (e) { status.textContent = 'Import failed: not a notes JSON'; } };
     i.click();
   }
 
   state.notes.forEach(n => render(n, false));
+  indexText(); paint();
   dirty = false; setStatus();
 })();
 </script>
