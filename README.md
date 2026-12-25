@@ -19,6 +19,12 @@ https://az9713.github.io/ai-deep-dives/
 
 ## Pages
 
+### 2026-12-25
+
+| Page | Source |
+| --- | --- |
+| [Claude failed its own strength test, fixed the hook, and ended 1.5% above the pass mark](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-25/claude-3d-builds-headphone-hook-eric-tech.html) | [Eric Tech](https://www.youtube.com/watch?v=I6IxX7OKfP0) |
+
 ### 2026-12-24
 
 | Page | Source |

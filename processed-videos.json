@@ -1,5 +1,16 @@
 [
  {
+  "date": "2026-12-25",
+  "title": "Claude failed its own strength test, fixed the hook, and ended 1.5% above the pass mark",
+  "creator": "Eric Tech",
+  "video_ids": [
+   "I6IxX7OKfP0"
+  ],
+  "page": "2026-12/2026-12-25/claude-3d-builds-headphone-hook-eric-tech.html",
+  "source_url": "",
+  "page_url": "https://az9713.github.io/ai-deep-dives/2026-12/2026-12-25/claude-3d-builds-headphone-hook-eric-tech.html"
+ },
+ {
   "date": "2026-12-24",
   "title": "Direct AI video with a free 3D draft: LABS combines Opus 5.6, Three.js and Muse Video 2",
   "creator": "LABS",
