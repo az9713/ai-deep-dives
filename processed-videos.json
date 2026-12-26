@@ -1,6 +1,17 @@
 [
  {
   "date": "2026-12-26",
+  "title": "Ask for 200 milliseconds, not 5% faster: Claude engineering lead Felix Rieseberg on using AI ambitiously",
+  "creator": "Nate Herk",
+  "video_ids": [
+   "WAgDpy3XecM"
+  ],
+  "page": "2026-12/2026-12-26/ai-ambition-felix-rieseberg-nate-herk.html",
+  "source_url": "",
+  "page_url": "https://az9713.github.io/ai-deep-dives/2026-12/2026-12-26/ai-ambition-felix-rieseberg-nate-herk.html"
+ },
+ {
+  "date": "2026-12-26",
   "title": "How to make Claude check its own work: five parts, compared with Anthropic’s own playbook",
   "creator": "Eric Tech",
   "video_ids": [
