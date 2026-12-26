@@ -1,6 +1,17 @@
 [
  {
   "date": "2026-12-26",
+  "title": "Delete the prompt, keep the operating system: Turing Post on what 2026 taught us about AI agent harnesses",
+  "creator": "Turing Post",
+  "video_ids": [
+   "2ZS7me8g4zM"
+  ],
+  "page": "2026-12/2026-12-26/state-of-ai-agent-harnesses-2026-turing-post.html",
+  "source_url": "",
+  "page_url": "https://az9713.github.io/ai-deep-dives/2026-12/2026-12-26/state-of-ai-agent-harnesses-2026-turing-post.html"
+ },
+ {
+  "date": "2026-12-26",
   "title": "GPT-6.3 Astra can write down music it hears. Is music AI research obsolete?",
   "creator": "Sihun Lee (sstepoutside)",
   "video_ids": [
