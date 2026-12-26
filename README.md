@@ -19,6 +19,12 @@ https://az9713.github.io/ai-deep-dives/
 
 ## Pages
 
+### 2026-12-26
+
+| Page | Source |
+| --- | --- |
+| [Four ways agent teams will change how you code, and the warnings in the report behind them](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-26/anthropic-agent-teams-four-shifts-ray-amjad.html) | [Ray Amjad](https://www.youtube.com/watch?v=XUOJmBQdM5E) |
+
 ### 2026-12-25
 
 | Page | Source |
