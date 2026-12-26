@@ -1,6 +1,17 @@
 [
  {
   "date": "2026-12-26",
+  "title": "How to make Claude check its own work: five parts, compared with Anthropic’s own playbook",
+  "creator": "Eric Tech",
+  "video_ids": [
+   "MrC_G2pQBso"
+  ],
+  "page": "2026-12/2026-12-26/claude-check-own-work-eric-tech.html",
+  "source_url": "",
+  "page_url": "https://az9713.github.io/ai-deep-dives/2026-12/2026-12-26/claude-check-own-work-eric-tech.html"
+ },
+ {
+  "date": "2026-12-26",
   "title": "Four ways agent teams will change how you code, and the warnings in the report behind them",
   "creator": "Ray Amjad",
   "video_ids": [

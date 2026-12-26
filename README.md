@@ -23,6 +23,7 @@ https://az9713.github.io/ai-deep-dives/
 
 | Page | Source |
 | --- | --- |
+| [How to make Claude check its own work: five parts, compared with Anthropic’s own playbook](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-26/claude-check-own-work-eric-tech.html) | [Eric Tech](https://www.youtube.com/watch?v=MrC_G2pQBso) |
 | [Four ways agent teams will change how you code, and the warnings in the report behind them](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-26/anthropic-agent-teams-four-shifts-ray-amjad.html) | [Ray Amjad](https://www.youtube.com/watch?v=XUOJmBQdM5E) |
 
 ### 2026-12-25
