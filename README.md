@@ -23,6 +23,7 @@ https://az9713.github.io/ai-deep-dives/
 
 | Page | Source |
 | --- | --- |
+| [Seven Claude apps you can copy, and five want full access to your computer](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-26/seven-claude-apps-ben-ai.html) | [Ben AI](https://www.youtube.com/watch?v=Wpu8ANU-iAY) |
 | [Ask for 200 milliseconds, not 5% faster: Claude engineering lead Felix Rieseberg on using AI ambitiously](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-26/ai-ambition-felix-rieseberg-nate-herk.html) | [Nate Herk](https://www.youtube.com/watch?v=WAgDpy3XecM) |
 | [How to make Claude check its own work: five parts, compared with Anthropic’s own playbook](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-26/claude-check-own-work-eric-tech.html) | [Eric Tech](https://www.youtube.com/watch?v=MrC_G2pQBso) |
 | [Four ways agent teams will change how you code, and the warnings in the report behind them](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-26/anthropic-agent-teams-four-shifts-ray-amjad.html) | [Ray Amjad](https://www.youtube.com/watch?v=XUOJmBQdM5E) |
