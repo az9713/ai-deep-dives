@@ -23,6 +23,7 @@ https://az9713.github.io/ai-deep-dives/
 
 | Page | Source |
 | --- | --- |
+| [Tramontane: 25 Opus 5.6 agents built a winter shooter in 11 hours for $5,112](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-26/tramontane-10-billion-tokens-opus-5-6-higgsfield.html) | [Higgsfield AI](https://www.youtube.com/watch?v=ZxOz0cq-Lz4) |
 | [Delete the prompt, keep the operating system: Turing Post on what 2026 taught us about AI agent harnesses](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-26/state-of-ai-agent-harnesses-2026-turing-post.html) | [Turing Post](https://www.youtube.com/watch?v=2ZS7me8g4zM) |
 | [GPT-6.3 Astra can write down music it hears. Is music AI research obsolete?](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-26/gpt-6-3-astra-music-research-sstepoutside.html) | [sstepoutside](https://www.youtube.com/watch?v=A5dqJqYgR70) |
 | [Seven Claude apps you can copy, and five want full access to your computer](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-26/seven-claude-apps-ben-ai.html) | [Ben AI](https://www.youtube.com/watch?v=Wpu8ANU-iAY) |
