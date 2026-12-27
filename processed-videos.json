@@ -1,6 +1,17 @@
 [
  {
   "date": "2026-12-27",
+  "title": "Make a horror anime in one Claude chat: The Seedlings, step by step, with every prompt",
+  "creator": "Higgsfield Animation",
+  "video_ids": [
+   "-M_xe0qRhhA"
+  ],
+  "page": "2026-12/2026-12-27/horror-anime-seedlings-claude-opus-5-6-higgsfield.html",
+  "source_url": "",
+  "page_url": "https://az9713.github.io/ai-deep-dives/2026-12/2026-12-27/horror-anime-seedlings-claude-opus-5-6-higgsfield.html"
+ },
+ {
+  "date": "2026-12-27",
   "title": "DFlash 2 explained: how a tiny helper makes a local model about three times faster",
   "creator": "Sam Witteveen",
   "video_ids": [

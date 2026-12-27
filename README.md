@@ -23,6 +23,7 @@ https://az9713.github.io/ai-deep-dives/
 
 | Page | Source |
 | --- | --- |
+| [Make a horror anime in one Claude chat: The Seedlings, step by step, with every prompt](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-27/horror-anime-seedlings-claude-opus-5-6-higgsfield.html) | [Higgsfield Animation, "How to Make a Horror Anime with Claude Opus 5.6 (Full Workflow)"](https://www.youtube.com/watch?v=-M_xe0qRhhA) |
 | [DFlash 2 explained: how a tiny helper makes a local model about three times faster](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-27/dflash2-diffusion-drafters-sam-witteveen.html) | [Sam Witteveen](https://www.youtube.com/watch?v=a40aNSnpexI) |
 | [Three businesses Greg Isenberg would build on Claude 3D Builds, with the arithmetic he leaves out](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-27/claude-3d-builds-business-ideas-greg-isenberg.html) | [Greg Isenberg](https://www.youtube.com/watch?v=Y3W1Es5xiMo) |
 | [Eight Claude skills from Simon Scrapes: exact prompts, what the video shows, and what each one needs](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-27/eight-claude-skills-simon-scrapes.html) | [Simon Scrapes](https://www.youtube.com/watch?v=eNxW99ua70Y) |
