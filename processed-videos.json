@@ -1,6 +1,17 @@
 [
  {
   "date": "2026-12-27",
+  "title": "Blood, a programming language built for AI agents: what it fixes, a guided first run, and what the speed claims leave out",
+  "creator": "Igor Kudryk",
+  "video_ids": [
+   "7K14OLdGvu8"
+  ],
+  "page": "2026-12/2026-12-27/blood-language-for-ai-agents-igor-kudryk.html",
+  "source_url": "",
+  "page_url": "https://az9713.github.io/ai-deep-dives/2026-12/2026-12-27/blood-language-for-ai-agents-igor-kudryk.html"
+ },
+ {
+  "date": "2026-12-27",
   "title": "Personal agents, explained: which ones Josh Elman and Peter Yang use, and who invests in them",
   "creator": "Peter Yang",
   "video_ids": [
