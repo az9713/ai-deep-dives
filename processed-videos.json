@@ -1,6 +1,17 @@
 [
  {
   "date": "2026-12-27",
+  "title": "Blood, a language built for AI agents to write: Developers Digest reruns the speed claims",
+  "creator": "Developers Digest",
+  "video_ids": [
+   "tF1XM_RmHCI"
+  ],
+  "page": "2026-12/2026-12-27/blood-programming-language-developers-digest.html",
+  "source_url": "",
+  "page_url": "https://az9713.github.io/ai-deep-dives/2026-12/2026-12-27/blood-programming-language-developers-digest.html"
+ },
+ {
+  "date": "2026-12-27",
   "title": "Theo on Claude’s AI research limits: a real safety case, a real competitive motive, and four refusals that need sorting",
   "creator": "Theo - t3.gg",
   "video_ids": [
