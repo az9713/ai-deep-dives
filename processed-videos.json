@@ -1,6 +1,17 @@
 [
  {
   "date": "2026-12-27",
+  "title": "DFlash 2 explained: how a tiny helper makes a local model about three times faster",
+  "creator": "Sam Witteveen",
+  "video_ids": [
+   "a40aNSnpexI"
+  ],
+  "page": "2026-12/2026-12-27/dflash2-diffusion-drafters-sam-witteveen.html",
+  "source_url": "",
+  "page_url": "https://az9713.github.io/ai-deep-dives/2026-12/2026-12-27/dflash2-diffusion-drafters-sam-witteveen.html"
+ },
+ {
+  "date": "2026-12-27",
   "title": "Three businesses Greg Isenberg would build on Claude 3D Builds, with the arithmetic he leaves out",
   "creator": "Greg Isenberg",
   "video_ids": [
