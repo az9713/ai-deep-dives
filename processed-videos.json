@@ -1,6 +1,17 @@
 [
  {
   "date": "2026-12-26",
+  "title": "Stop using channels: Alex Finn runs Claude Duet from one chat",
+  "creator": "Alex Finn",
+  "video_ids": [
+   "qtJetymEFl4"
+  ],
+  "page": "2026-12/2026-12-26/claude-duet-one-thread-workflow-alex-finn.html",
+  "source_url": "",
+  "page_url": "https://az9713.github.io/ai-deep-dives/2026-12/2026-12-26/claude-duet-one-thread-workflow-alex-finn.html"
+ },
+ {
+  "date": "2026-12-26",
   "title": "Tramontane: 25 Opus 5.6 agents built a winter shooter in 11 hours for $5,112",
   "creator": "Higgsfield AI",
   "video_ids": [
