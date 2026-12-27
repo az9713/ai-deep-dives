@@ -23,6 +23,7 @@ https://az9713.github.io/ai-deep-dives/
 
 | Page | Source |
 | --- | --- |
+| [ChatGPT and Claude both got “make me fifa”: 13 minutes against nearly seven hours](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-27/chatgpt-vs-claude-make-fifa-prompt-potato.html) | [Prompt Potato](https://www.youtube.com/watch?v=w6H_uKJW9ek) |
 | [Blood, the first language built for agents? Prompt Engineering on seven overnight builds and four catches](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-27/blood-first-language-for-agents-prompt-engineering.html) | [Prompt Engineering](https://www.youtube.com/watch?v=rWNlhVv4S3c) |
 | [Put an AI-built app on its own domain: Eric Tech’s GoDaddy walk-through, with the costs he leaves out](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-27/launch-ai-built-app-own-domain-godaddy-eric-tech.html) | [Eric Tech](https://www.youtube.com/watch?v=akxVCSLIrgc) |
 | [Tikoco's AI-made football game: nine steps, 18 hours, and a trailer the game never rendered](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-27/fc27-remake-claude-fable-5-2-higgsfield-tikoco.html) | [Tikoco](https://www.youtube.com/watch?v=TCd--E3qyiU) |
