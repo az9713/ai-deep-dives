@@ -1,14 +1,14 @@
 [
  {
   "date": "2026-12-27",
-  "title": "Eight Claude skills from Simon Scrapes: exact prompts, what the video shows, and what each one needs",
+  "title": "Three businesses Greg Isenberg would build on Claude 3D Builds, with the arithmetic he leaves out",
   "creator": "Simon Scrapes",
   "video_ids": [
    "eNxW99ua70Y"
   ],
-  "page": "2026-12/2026-12-27/eight-claude-skills-simon-scrapes.html",
+  "page": "2026-12/2026-12-27/claude-3d-builds-business-ideas-greg-isenberg.html",
   "source_url": "",
-  "page_url": "https://az9713.github.io/ai-deep-dives/2026-12/2026-12-27/eight-claude-skills-simon-scrapes.html"
+  "page_url": "https://az9713.github.io/ai-deep-dives/2026-12/2026-12-27/claude-3d-builds-business-ideas-greg-isenberg.html"
  },
  {
   "date": "2026-12-27",
@@ -108,6 +108,17 @@
   "page": "2026-12/2026-12-27/claude-ai-research-limits-theo-t3gg.html",
   "source_url": "",
   "page_url": "https://az9713.github.io/ai-deep-dives/2026-12/2026-12-27/claude-ai-research-limits-theo-t3gg.html"
+ },
+ {
+  "date": "2026-12-27",
+  "title": "Eight Claude skills from Simon Scrapes: exact prompts, what the video shows, and what each one needs · AI Deep Dives",
+  "creator": "",
+  "video_ids": [
+   "eNxW99ua70Y"
+  ],
+  "page": "2026-12/2026-12-27/eight-claude-skills-simon-scrapes.html",
+  "not_in_index": true,
+  "page_url": "https://az9713.github.io/ai-deep-dives/2026-12/2026-12-27/eight-claude-skills-simon-scrapes.html"
  },
  {
   "date": "2026-12-26",

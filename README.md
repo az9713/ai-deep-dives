@@ -23,6 +23,7 @@ https://az9713.github.io/ai-deep-dives/
 
 | Page | Source |
 | --- | --- |
+| [Three businesses Greg Isenberg would build on Claude 3D Builds, with the arithmetic he leaves out](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-27/claude-3d-builds-business-ideas-greg-isenberg.html) | [Greg Isenberg](https://www.youtube.com/watch?v=Y3W1Es5xiMo) |
 | [Eight Claude skills from Simon Scrapes: exact prompts, what the video shows, and what each one needs](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-27/eight-claude-skills-simon-scrapes.html) | [Simon Scrapes](https://www.youtube.com/watch?v=eNxW99ua70Y) |
 | [Seven Claude skills that make videos: what AI LABS got, what failed, and what each one needs](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-27/seven-claude-video-editing-skills-ai-labs.html) | [AI LABS](https://www.youtube.com/watch?v=0ewTWJtsKiE) |
 | [ChatGPT and Claude both got “make me fifa”: 13 minutes against nearly seven hours](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-27/chatgpt-vs-claude-make-fifa-prompt-potato.html) | [Prompt Potato](https://www.youtube.com/watch?v=w6H_uKJW9ek) |
