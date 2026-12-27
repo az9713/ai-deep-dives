@@ -1,6 +1,17 @@
 [
  {
   "date": "2026-12-27",
+  "title": "Eight Claude skills from Simon Scrapes: exact prompts, what the video shows, and what each one needs",
+  "creator": "Simon Scrapes",
+  "video_ids": [
+   "eNxW99ua70Y"
+  ],
+  "page": "2026-12/2026-12-27/eight-claude-skills-simon-scrapes.html",
+  "source_url": "",
+  "page_url": "https://az9713.github.io/ai-deep-dives/2026-12/2026-12-27/eight-claude-skills-simon-scrapes.html"
+ },
+ {
+  "date": "2026-12-27",
   "title": "Seven Claude skills that make videos: what AI LABS got, what failed, and what each one needs",
   "creator": "AI LABS",
   "video_ids": [
