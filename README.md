@@ -23,6 +23,7 @@ https://az9713.github.io/ai-deep-dives/
 
 | Page | Source |
 | --- | --- |
+| [Put an AI-built app on its own domain: Eric Tech’s GoDaddy walk-through, with the costs he leaves out](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-27/launch-ai-built-app-own-domain-godaddy-eric-tech.html) | [Eric Tech](https://www.youtube.com/watch?v=akxVCSLIrgc) |
 | [Tikoco's AI-made football game: nine steps, 18 hours, and a trailer the game never rendered](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-27/fc27-remake-claude-fable-5-2-higgsfield-tikoco.html) | [Tikoco](https://www.youtube.com/watch?v=TCd--E3qyiU) |
 | [Blood, a programming language built for AI agents: what it fixes, a guided first run, and what the speed claims leave out](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-27/blood-language-for-ai-agents-igor-kudryk.html) | [Igor Kudryk](https://www.youtube.com/watch?v=7K14OLdGvu8) |
 | [Personal agents, explained: which ones Josh Elman and Peter Yang use, and who invests in them](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-27/personal-agents-explained-josh-elman-peter-yang.html) | [Peter Yang](https://www.youtube.com/watch?v=2hVMu9GBxDA) |
