@@ -19,6 +19,12 @@ https://az9713.github.io/ai-deep-dives/
 
 ## Pages
 
+### 2026-12-27
+
+| Page | Source |
+| --- | --- |
+| [Theo on Claude’s AI research limits: a real safety case, a real competitive motive, and four refusals that need sorting](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-27/claude-ai-research-limits-theo-t3gg.html) | [Theo - t3.gg](https://www.youtube.com/watch?v=1O_OzyG6AuQ) |
+
 ### 2026-12-26
 
 | Page | Source |
