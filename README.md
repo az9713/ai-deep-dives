@@ -23,6 +23,7 @@ https://az9713.github.io/ai-deep-dives/
 
 | Page | Source |
 | --- | --- |
+| [Personal agents, explained: which ones Josh Elman and Peter Yang use, and who invests in them](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-27/personal-agents-explained-josh-elman-peter-yang.html) | [Peter Yang](https://www.youtube.com/watch?v=2hVMu9GBxDA) |
 | [Blood, a language built for AI agents to write: Developers Digest reruns the speed claims](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-27/blood-programming-language-developers-digest.html) | [Developers Digest](https://www.youtube.com/watch?v=tF1XM_RmHCI) |
 | [Theo on Claude’s AI research limits: a real safety case, a real competitive motive, and four refusals that need sorting](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-27/claude-ai-research-limits-theo-t3gg.html) | [Theo - t3.gg](https://www.youtube.com/watch?v=1O_OzyG6AuQ) |
 
