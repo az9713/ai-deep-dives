@@ -19,6 +19,12 @@ https://az9713.github.io/ai-deep-dives/
 
 ## Pages
 
+### 2026-12-28
+
+| Page | Source |
+| --- | --- |
+| [From complaint to app in one subscription: Paul J Lipsky’s solo business demo, every prompt, and the steps it skips](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-28/solo-ai-business-x-subscription-paul-lipsky.html) | [Paul J Lipsky](https://www.youtube.com/watch?v=F3MEjYzc1OY) |
+
 ### 2026-12-27
 
 | Page | Source |
