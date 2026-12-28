@@ -1,95 +1,17 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="A caption-grounded recap of the first 30 minutes of Meet Grok Build, with six timestamped workshop screenshots.">
-  <title>Grok Build workshop | AI Deep Dives</title>
-  <style>
-    :root { color-scheme: dark; font: 17px/1.65 system-ui, sans-serif; background: #111219; color: #eeedf4; }
-    body { margin: 0; }
-    main { width: min(56rem, calc(100% - 2rem)); margin: 2.7rem auto 5rem; }
-    h1, h2 { line-height: 1.17; text-wrap: balance; }
-    h1 { font-size: clamp(2.5rem, 7vw, 4.6rem); letter-spacing: -.045em; margin: .35em 0; }
-    h2 { font-size: clamp(1.55rem, 4vw, 2.15rem); margin-top: 2.1em; }
-    a { color: #aee9d4; text-underline-offset: .16em; }
-    a:focus-visible { outline: 2px solid #aee9d4; outline-offset: 4px; }
-    .scope, figcaption { color: #c2c0d0; }
-    .lede { font-size: 1.2rem; max-width: 67ch; }
-    code { color: #f5d7ac; }
-    nav { border-block: 1px solid #373544; padding: .8rem 0; margin-top: 1.8rem; display: flex; flex-wrap: wrap; gap: .35rem 1.1rem; }
-    figure { margin: 1.45em 0 1.9em; }
-    img { display: block; width: 100%; height: auto; border-radius: .45rem; }
-    figcaption { font-size: .91rem; margin: .45rem 0 0; }
-    li + li { margin-top: .45em; }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="moved-to-archive" content="https://az9713.github.io/ai-deep-dives-archive/2026-12/2026-12-06/grok-build-workshop.html">
+<title>Grok Build workshop | AI Deep Dives</title>
+<link rel="canonical" href="https://az9713.github.io/ai-deep-dives-archive/2026-12/2026-12-06/grok-build-workshop.html">
+<script>location.replace("https://az9713.github.io/ai-deep-dives-archive/2026-12/2026-12-06/grok-build-workshop.html" + location.search + location.hash);</script>
+<noscript><meta http-equiv="refresh" content="0; url=https://az9713.github.io/ai-deep-dives-archive/2026-12/2026-12-06/grok-build-workshop.html"></noscript>
+<style>body{margin:0;background:#0f172a;color:#e2e8f0;font:16px/1.6 system-ui,sans-serif}main{max-width:640px;margin:0 auto;padding:48px 16px}a{color:#2dd4bf}</style>
 </head>
-<body>
-<main>
-  <a href="../../index.html">AI Deep Dives</a>
-  <h1>Meet Grok Build</h1>
-  <p class="scope">Workshop recap · 00:00–30:00 · Transcript-grounded summary</p>
-<p class="lede">The team rebuilt Grok Build around <strong>long-running coding agents</strong>. The desktop app had to stay responsive while many agents worked at once. The terminal had to let developers follow and steer that work. Team Projects had to keep people and agents coordinated over weeks. The Agents Window rewrite was itself the team’s example of how to work that way.</p>
-<p>The recap covers the first 30 minutes of <em>Meet Grok Build</em> and follows the timestamped YouTube transcript. The host flagged that some features were in beta or forthcoming. The performance and usage figures below are the team’s internal reports. <a href="https://www.youtube.com/watch?v=UkbI8NI83zg&amp;t=20s">Workshop introduction at 00:20</a></p>
-<nav aria-label="Sections">
-  <a href="#agents-window">Agents Window</a>
-  <a href="#rewrite">How the team built it</a>
-  <a href="#terminal">Unified terminal</a>
-  <a href="#memory">Memory and workflows</a>
-  <a href="#projects">Team Projects</a>
-  <a href="#screenshots">Workshop screenshots</a>
-</nav>
-<section id="agents-window">
-  <h2>03:13–07:32 · Why the Agents Window needed a rewrite</h2>
-  <p>The original window was built when agent chats were mostly short and task-specific. The team began seeing chats with <strong>thousands of turns and dozens or hundreds of pull requests</strong>. One UI thread was doing too much, including drawing, processing chat state, and formatting. The rewrite gives rendering and input to the UI, moves chat state and background work into an engine, and gives the agent loop and tools their own process. The practical benefit is that typing and switching chats can stay responsive while multiple agents stream from local, SSH, or cloud environments. <a href="https://www.youtube.com/watch?v=UkbI8NI83zg&amp;t=193s">Watch at 03:13</a></p>
-</section>
-<section id="rewrite">
-  <h2>07:33–14:42 · How the team protected performance during the rewrite</h2>
-  <p>The team prototyped the new window inside one shared Project while continuing to ship features on the old one. The presenter reported roughly <strong>70–80% feature parity in a couple of weeks</strong> for the early prototype. In the Q&amp;A, the team explained how it turned repeated agent corrections into enforceable checks. For example, a PR touching the renderer needed a performance benchmark. Coding agents ran it proactively, and review agents withheld approval when it was missing. That turned a recurring instruction into a condition the team could verify at every merge. <a href="https://www.youtube.com/watch?v=UkbI8NI83zg&amp;t=453s">Rewrite story at 07:33</a> · <a href="https://www.youtube.com/watch?v=UkbI8NI83zg&amp;t=838s">Benchmark example at 13:58</a></p>
-</section>
-<section id="terminal">
-  <h2>14:43–17:22 · The unified CLI lets you steer parallel work</h2>
-  <p>The old Cursor and Grok Build CLIs move onto one harness. <strong>Pager Mode</strong> controls the full terminal screen, so you can open a parallel subagent’s trace, talk to that worker, and return to the main session. The same interface shows editable plans, inline media, and a session dashboard. The presenters also described retaining sessions and skills from both predecessor CLIs and using <code>/remote</code> to steer a terminal session from mobile. <a href="https://www.youtube.com/watch?v=UkbI8NI83zg&amp;t=951s">Pager Mode at 15:51</a> · <a href="https://www.youtube.com/watch?v=UkbI8NI83zg&amp;t=1364s">Remote Control and migration at 22:44</a></p>
-</section>
-<section id="memory">
-  <h2>17:23–25:33 · Memory, code mode, and /learn</h2>
-  <p><strong>Memory</strong> saves a correction as editable local Markdown. In the workshop, a request to remove newly added inline comments becomes a repository preference, and <code>/dream</code> consolidates notes across sessions. <a href="https://www.youtube.com/watch?v=UkbI8NI83zg&amp;t=1058s">Memory at 17:38</a></p>
-  <p><strong>Code mode</strong> lets the model write JavaScript that calls the harness. It can define a prompt once, vary its parameters across workers, and run a staged workflow such as per-file review followed by a duplication check. <a href="https://www.youtube.com/watch?v=UkbI8NI83zg&amp;t=1128s">Code mode at 18:48</a></p>
-  <p><strong><code>/learn</code></strong> examines past sessions against existing skills to find stale guidance and repeated requests worth turning into skills. The workshop’s example of about <strong>2,300 tokens saved per model call</strong> came from pruning unused skill entries in an internal measurement. <a href="https://www.youtube.com/watch?v=UkbI8NI83zg&amp;t=1271s">/learn at 21:11</a></p>
-</section>
-<section id="projects">
-  <h2>25:34–30:00 · Multiplayer Projects make work visible across teammates</h2>
-  <p>In a Project, you give the <strong>coordinator</strong> a goal. It starts workers, tracks their tasks, and brings back evidence such as a recording or a PR for review. Multiplayer adds a shared task list and Project memory while giving each teammate a coordinator they can message. In the on-call example, the next person can see active work and review waiting PRs with less need for a separate briefing. The presenters reported that the rewrite involved <strong>about 22,000 agents and nearly 8,000 merged PRs</strong>, with a core team of about five. <a href="https://www.youtube.com/watch?v=UkbI8NI83zg&amp;t=1549s">Project results at 25:49</a> · <a href="https://www.youtube.com/watch?v=UkbI8NI83zg&amp;t=1726s">Multiplayer and on-call handoff at 28:46</a></p>
-</section>
-
-<section id="screenshots">
-  <h2>Workshop screenshots</h2>
-  <p>Six timestamped frames illustrate the features described above. Captures were cropped and redacted to remove identifying information.</p>
-    <figure>
-      <img src="grok-build-workshop-images/arch.jpg" width="929" height="522" alt="Architecture slide showing the original single UI thread and three new components: UI, Engine, and Agent Host.">
-      <figcaption>The division of labor keeps agent execution and chat processing off the renderer. <a href="https://www.youtube.com/watch?v=UkbI8NI83zg&amp;t=400s">Workshop frame at 06:40</a></figcaption>
-    </figure>
-    <figure>
-      <img src="grok-build-workshop-images/terminal.jpg" width="929" height="522" loading="lazy" alt="Pager Mode slide showing a subagent trace, an editable plan, inline game artwork, and the agent session dashboard.">
-      <figcaption>Left to right are the subagent trace, plan renderer, inline media, and session dashboard. <a href="https://www.youtube.com/watch?v=UkbI8NI83zg&amp;t=982s">Workshop frame at 16:22</a></figcaption>
-    </figure>
-    <figure>
-      <img src="grok-build-workshop-images/memory.jpg" width="929" height="522" loading="lazy" alt="Memory slide showing a correction about inline comments and the corresponding saved repository preference.">
-      <figcaption>The highlighted correction at the top becomes a durable repository note at the bottom. <a href="https://www.youtube.com/watch?v=UkbI8NI83zg&amp;t=1073s">Workshop frame at 17:53</a></figcaption>
-    </figure>
-    <figure>
-      <img src="grok-build-workshop-images/workflow.jpg" width="929" height="522" loading="lazy" alt="Dynamic Workflows and Code Mode slide with a terminal view of a running workflow.">
-      <figcaption>The terminal shows workflow execution while the slide describes the JavaScript interface to the harness. <a href="https://www.youtube.com/watch?v=UkbI8NI83zg&amp;t=1230s">Workshop frame at 20:30</a></figcaption>
-    </figure>
-    <figure>
-      <img src="grok-build-workshop-images/learn.jpg" width="929" height="522" loading="lazy" alt="Internal slash-learn results showing token savings, outcomes from flagged stale skill loads, and next-day reuse of new skills.">
-      <figcaption>The three cards measure separate outcomes. The middle card’s 29% refers to flagged skill loads that failed or needed fixes. <a href="https://www.youtube.com/watch?v=UkbI8NI83zg&amp;t=1341s">Workshop frame at 22:21</a></figcaption>
-    </figure>
-    <figure>
-      <img src="grok-build-workshop-images/projects.jpg" width="929" height="522" loading="lazy" alt="Team Projects slide calling out teammate invitations, shared context, shared tasks, and coordinator access. Identities in the invite window are masked.">
-      <figcaption>Look for the four callouts around the app: invitations, shared context, shared tasks, and direct coordinator access. <a href="https://www.youtube.com/watch?v=UkbI8NI83zg&amp;t=1748s">Workshop frame at 29:08</a></figcaption>
-    </figure>
-</section>
-</main>
+<body><main><h1>This page has moved</h1><p><a id="go" href="https://az9713.github.io/ai-deep-dives-archive/2026-12/2026-12-06/grok-build-workshop.html">Grok Build workshop | AI Deep Dives</a></p></main>
+<script>document.getElementById("go").href += location.search + location.hash;</script>
 </body>
 </html>
