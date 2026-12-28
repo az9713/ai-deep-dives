@@ -26,6 +26,7 @@ https://az9713.github.io/ai-deep-dives/
 
 | Page | Source |
 | --- | --- |
+| [20 games people built with AI, and what the video leaves out](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-28/20-ai-games-code-with-sahand.html) | [Code With Sahand](https://www.youtube.com/watch?v=KtXUnBXE1yY) |
 | [Grey blocks first, Hollywood second: Dan Kieft’s C++ previs method for Seedance 2.6](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-28/astra-cpp-previs-ai-videos-dan-kieft.html) | [Dan Kieft](https://www.youtube.com/watch?v=322cV7lz64s) |
 | [Letting an AI trade for you: three layers of trust, and what the limits leave open](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-28/agentic-finance-three-layers-austin-marchese.html) | Austin Marchese |
 | [How a tiny team rebuilt Loom for Mac with AI, and the working files that flash past on screen](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-28/loom-mac-app-rebuild-debug-panels-how-i-ai.html) | [How I AI](https://www.youtube.com/watch?v=8-PWQD1OAfk) |

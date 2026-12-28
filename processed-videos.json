@@ -1,6 +1,17 @@
 [
  {
   "date": "2026-12-28",
+  "title": "20 games people built with AI, and what the video leaves out",
+  "creator": "Code With Sahand",
+  "video_ids": [
+   "KtXUnBXE1yY"
+  ],
+  "page": "2026-12/2026-12-28/20-ai-games-code-with-sahand.html",
+  "source_url": "",
+  "page_url": "https://az9713.github.io/ai-deep-dives/2026-12/2026-12-28/20-ai-games-code-with-sahand.html"
+ },
+ {
+  "date": "2026-12-28",
   "title": "Grey blocks first, Hollywood second: Dan Kieft’s C++ previs method for Seedance 2.6",
   "creator": "Dan Kieft",
   "video_ids": [
