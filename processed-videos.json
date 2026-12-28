@@ -1,6 +1,17 @@
 [
  {
   "date": "2026-12-28",
+  "title": "Grey blocks first, Hollywood second: Dan Kieft’s C++ previs method for Seedance 2.6",
+  "creator": "Dan Kieft",
+  "video_ids": [
+   "322cV7lz64s"
+  ],
+  "page": "2026-12/2026-12-28/astra-cpp-previs-ai-videos-dan-kieft.html",
+  "source_url": "",
+  "page_url": "https://az9713.github.io/ai-deep-dives/2026-12/2026-12-28/astra-cpp-previs-ai-videos-dan-kieft.html"
+ },
+ {
+  "date": "2026-12-28",
   "title": "Letting an AI trade for you: three layers of trust, and what the limits leave open",
   "creator": "Austin Marchese",
   "video_ids": [

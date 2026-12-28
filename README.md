@@ -26,6 +26,7 @@ https://az9713.github.io/ai-deep-dives/
 
 | Page | Source |
 | --- | --- |
+| [Grey blocks first, Hollywood second: Dan Kieft’s C++ previs method for Seedance 2.6](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-28/astra-cpp-previs-ai-videos-dan-kieft.html) | [Dan Kieft](https://www.youtube.com/watch?v=322cV7lz64s) |
 | [Letting an AI trade for you: three layers of trust, and what the limits leave open](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-28/agentic-finance-three-layers-austin-marchese.html) | Austin Marchese |
 | [How a tiny team rebuilt Loom for Mac with AI, and the working files that flash past on screen](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-28/loom-mac-app-rebuild-debug-panels-how-i-ai.html) | [How I AI](https://www.youtube.com/watch?v=8-PWQD1OAfk) |
 | [A plain-English request becomes a drone game: fal and GPT-Ada, and what people still had to steer](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-28/gpt-ada-fpv-drone-simulator-fal.html) | [fal](https://www.youtube.com/watch?v=CO84menYJfw) |
