@@ -1,6 +1,17 @@
 [
  {
   "date": "2026-12-28",
+  "title": "A plain-English request becomes a drone game: fal and GPT-Ada, and what people still had to steer",
+  "creator": "fal",
+  "video_ids": [
+   "CO84menYJfw"
+  ],
+  "page": "2026-12/2026-12-28/gpt-ada-fpv-drone-simulator-fal.html",
+  "source_url": "",
+  "page_url": "https://az9713.github.io/ai-deep-dives/2026-12/2026-12-28/gpt-ada-fpv-drone-simulator-fal.html"
+ },
+ {
+  "date": "2026-12-28",
   "title": "Talk to your agents while the model watches your screen: IndyDevDan's GPT-Live-1.2 build, with the real hourly cost",
   "creator": "IndyDevDan",
   "video_ids": [
