@@ -23,6 +23,7 @@ https://az9713.github.io/ai-deep-dives/
 
 | Page | Source |
 | --- | --- |
+| [Four ways to keep Claude working without you, from Ben AI, and the step that is missing](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-28/claude-always-on-agents-ben-ai.html) | [Ben AI](https://www.youtube.com/watch?v=5ulv7Ca1y5M) |
 | [From complaint to app in one subscription: Paul J Lipsky’s solo business demo, every prompt, and the steps it skips](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-28/solo-ai-business-x-subscription-paul-lipsky.html) | [Paul J Lipsky](https://www.youtube.com/watch?v=F3MEjYzc1OY) |
 
 ### 2026-12-27
