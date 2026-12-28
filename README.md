@@ -26,6 +26,7 @@ https://az9713.github.io/ai-deep-dives/
 
 | Page | Source |
 | --- | --- |
+| [AI ads that look like a stranger’s phone video: Higgsfield’s five prompts for Opus 5.6 and Muse Video 2, and the missing label](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-28/ai-ugc-ads-2027-opus-5-6-muse-video-2-higgsfield.html) | [Higgsfield AI](https://www.youtube.com/watch?v=uO6dowUfYlw) |
 | [One drawing to a dancing 3D anime character: Stefan 3D AI and Nano on Charakuru 2.0, and what the kit does not do](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-28/charakuru-2-anime-character-workflow-stefan-3d-ai.html) | [Stefan 3D AI](https://www.youtube.com/watch?v=4C4zktvK740) |
 | [Four ways to keep Claude working without you, from Ben AI, and the step that is missing](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-28/claude-always-on-agents-ben-ai.html) | [Ben AI](https://www.youtube.com/watch?v=5ulv7Ca1y5M) |
 | [From complaint to app in one subscription: Paul J Lipsky’s solo business demo, every prompt, and the steps it skips](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-28/solo-ai-business-x-subscription-paul-lipsky.html) | [Paul J Lipsky](https://www.youtube.com/watch?v=F3MEjYzc1OY) |
