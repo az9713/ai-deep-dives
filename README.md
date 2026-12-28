@@ -26,6 +26,7 @@ https://az9713.github.io/ai-deep-dives/
 
 | Page | Source |
 | --- | --- |
+| [A demo is not a game: Chong-U’s five steps for finishing what the AI starts, and the costs he leaves out](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-28/ship-ai-games-five-step-workflow-chong-u.html) | [Chong-U, AI Oriented Dev](https://www.youtube.com/watch?v=55QlFlp-qoI) |
 | [Make a Wish, shot by shot: what Higgsfield asked Kling 4.5 for, what came out, and the ending the guide gets wrong](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-28/make-a-wish-film-kling-4-5-higgsfield-animation.html) | [Higgsfield Animation](https://www.youtube.com/watch?v=9ymFQfxC3LU) |
 | [A team of AI agents builds a Mac app in 45 minutes: Sam Witteveen on Factory Workstreams, and what the screen shows that he does not say](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-28/building-with-agent-swarms-factory-workstreams-sam-witteveen.html) | [Sam Witteveen](https://www.youtube.com/watch?v=E1m-lg9q7Jo) |
 | [AI ads that look like a stranger’s phone video: Higgsfield’s five prompts for Opus 5.6 and Muse Video 2, and the missing label](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-28/ai-ugc-ads-2027-opus-5-6-muse-video-2-higgsfield.html) | [Higgsfield AI](https://www.youtube.com/watch?v=uO6dowUfYlw) |
