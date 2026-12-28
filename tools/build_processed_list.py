@@ -11,6 +11,9 @@ Sources, in order of trust:
      index.html are added from their <title> and the YouTube ID they link most;
      cards whose meta line has no YouTube link fall back to the same page scan.
 
+Pages moved to ai-deep-dives-archive are read from tools/archived-pages.json,
+because only a redirect is left here (see tools/archive_pages.py).
+
 Run from anywhere, standard library only:
     python tools/build_processed_list.py
 Then commit the three generated files with the new summary.
@@ -26,6 +29,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://az9713.github.io/ai-deep-dives/"
+ARCHIVE = "https://az9713.github.io/ai-deep-dives-archive/"
+_rec = ROOT / "tools" / "archived-pages.json"
+ARCHIVED = json.loads(_rec.read_text(encoding="utf-8")) if _rec.exists() else {}
 YT_RE = re.compile(
     r"(?:youtube\.com/(?:watch\?(?:[^\"'<>\s]*?&(?:amp;)?)?v=|embed/|shorts/|live/)|youtu\.be/)"
     r"([A-Za-z0-9_-]{11})"
@@ -70,13 +76,17 @@ def from_index() -> list[dict]:
         if not t:
             continue
         href, title = t.group(1), text(t.group(2))
+        rel = href.removeprefix(ARCHIVE).split("#")[0]
         meta_m = re.search(r'<div class="meta">(.*)', card, re.S)
         meta = meta_m.group(1) if meta_m else ""
         creator = text(re.sub(r'<span class="tag">.*?</span>', "", meta.split("<a", 1)[0], flags=re.S))
         creator = creator.strip(" ·\u00b7").strip()
         ids = list(dict.fromkeys(YT_RE.findall(meta)))
-        other = [u for u in re.findall(r'href="(https?://[^"]+)"', meta) if not YT_RE.search(u)]
-        if not ids and not href.startswith("http"):
+        other = [u for u in re.findall(r'href="(https?://[^"]+)"', meta)
+                 if not YT_RE.search(u) and not u.startswith(ARCHIVE)]
+        if not ids and rel in ARCHIVED:
+            ids = ARCHIVED[rel]["video_ids"]
+        elif not ids and not href.startswith("http"):
             vid = main_video_id(ROOT / href.split("#")[0])
             ids = [vid] if vid else []
         rows.append({
@@ -94,7 +104,7 @@ def readme_sources() -> dict[str, str]:
     """Page path -> source name from README.md rows, used when a card has no creator."""
     out = {}
     for line in (ROOT / "README.md").read_text(encoding="utf-8").splitlines():
-        m = re.match(r"\|\s*\[.*?\]\(" + re.escape(SITE) + r"([^)#]+)[^)]*\)\s*\|\s*(.*?)\s*\|\s*$", line)
+        m = re.match(r"\|\s*\[.*?\]\((?:" + re.escape(SITE) + "|" + re.escape(ARCHIVE) + r")([^)#]+)[^)]*\)\s*\|\s*(.*?)\s*\|\s*$", line)
         if m:
             name = re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", m.group(2)).split(" · ")[0].strip()
             if name.lower() not in {"video", "article", "youtube"}:
@@ -116,7 +126,7 @@ def from_pages(known: set[str]) -> list[dict]:
     pages = sorted(ROOT.glob("[0-9][0-9][0-9][0-9]-[0-9][0-9]/*/*.html")) + sorted(ROOT.glob("*.html"))
     for p in pages:
         rel = p.relative_to(ROOT).as_posix()
-        if rel in known or p.name in SKIP:
+        if rel in known or p.name in SKIP or rel in ARCHIVED:
             continue
         vid = main_video_id(p)
         rows.append({
@@ -127,6 +137,7 @@ def from_pages(known: set[str]) -> list[dict]:
             "page": rel,
             "not_in_index": True,
         })
+    rows += [{**r, "page": ARCHIVE + rel} for rel, r in ARCHIVED.items() if rel not in known]
     return rows
 
 
@@ -135,8 +146,8 @@ def build() -> list[dict]:
     names = readme_sources()
     for r in rows:
         if not r["creator"]:
-            r["creator"] = names.get(r["page"].split("#")[0], "")
-    rows += from_pages({r["page"].split("#")[0] for r in rows})
+            r["creator"] = names.get(r["page"].removeprefix(ARCHIVE).split("#")[0], "")
+    rows += from_pages({r["page"].removeprefix(ARCHIVE).split("#")[0] for r in rows})
     # Stable sort: newest date first, keep index order within a day.
     rows.sort(key=lambda r: r["date"] or "0000", reverse=True)
     return rows
@@ -237,7 +248,7 @@ def main() -> None:
     rows = build()
     (ROOT / "processed-videos.html").write_text(render(rows), encoding="utf-8")
     (ROOT / "processed-videos.json").write_text(
-        json.dumps([{**r, "page_url": SITE + r["page"]} for r in rows], indent=1, ensure_ascii=False) + "\n",
+        json.dumps([{**r, "page_url": r["page"] if r["page"].startswith("http") else SITE + r["page"]} for r in rows], indent=1, ensure_ascii=False) + "\n",
         encoding="utf-8",
     )
     ids = sorted({v for r in rows for v in r["video_ids"]})
