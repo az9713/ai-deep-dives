@@ -26,6 +26,7 @@ https://az9713.github.io/ai-deep-dives/
 
 | Page | Source |
 | --- | --- |
+| ["Install this": nine AI marketing tools from Cody Schneider and Greg Isenberg, and what the demos leave unfinished](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-28/ai-marketing-agents-course-greg-isenberg-cody-schneider.html) | [Greg Isenberg](https://www.youtube.com/watch?v=ITJs0RaRNEc) |
 | [Three AIs, one sinking ship, ten nights, 25 words of memory: System Under Test's time loop](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-28/sinking-ship-time-loop-three-ais-system-under-test.html) | [System Under Test](https://www.youtube.com/watch?v=1z6VC9W-YWE) |
 | [The 18x that Blood did not earn: Igor Kudryk on why AI rewrites get faster, with his test rerun](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-28/blood-18x-faster-rewrites-igor-kudryk.html) | [Igor Kudryk](https://www.youtube.com/watch?v=G6-JmMAQoec) |
 | [One brief, three AI editors: Riley Brown runs Claude, ChatGPT and Gemini from one app](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-28/claude-chatgpt-gemini-t3-code-video-editing-riley-brown.html) | [Riley Brown](https://www.youtube.com/watch?v=r-36rTcO_h4) |
