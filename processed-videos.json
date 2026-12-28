@@ -1,6 +1,17 @@
 [
  {
   "date": "2026-12-28",
+  "title": "How a tiny team rebuilt Loom for Mac with AI, and the working files that flash past on screen",
+  "creator": "How I AI",
+  "video_ids": [
+   "8-PWQD1OAfk"
+  ],
+  "page": "2026-12/2026-12-28/loom-mac-app-rebuild-debug-panels-how-i-ai.html",
+  "source_url": "",
+  "page_url": "https://az9713.github.io/ai-deep-dives/2026-12/2026-12-28/loom-mac-app-rebuild-debug-panels-how-i-ai.html"
+ },
+ {
+  "date": "2026-12-28",
   "title": "A plain-English request becomes a drone game: fal and GPT-Ada, and what people still had to steer",
   "creator": "fal",
   "video_ids": [
