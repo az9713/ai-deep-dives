@@ -23,6 +23,7 @@ https://az9713.github.io/ai-deep-dives/
 
 | Page | Source |
 | --- | --- |
+| [Blood for humans: Igor Kudryk’s nine reasons to like the language, each one checked](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-27/blood-better-than-you-think-igor-kudryk.html) | [Igor Kudryk](https://www.youtube.com/watch?v=GIL1i7oURWo) |
 | [A backpack site with taste: JeredBlu tests 21st.dev’s new MCP against plain Claude](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-27/21st-dev-mcp-backpack-site-redesign-jeredblu.html) | [JeredBlu](https://www.youtube.com/watch?v=cc9Vd_pQ2lM) |
 | [Your first AI agent in 6 minutes, from Futurepedia: every prompt, the full setup, and what the prep demo leaves out](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-27/first-ai-agent-6-minutes-futurepedia.html) | [Futurepedia](https://www.youtube.com/watch?v=vtEMMdJ3xIk) |
 | [Ten AI tricks from watching xQc: his real prompts, what came out, and what the video leaves out](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-27/ten-ai-tricks-xqc-matthew-berman.html) | [Matthew Berman](https://www.youtube.com/watch?v=3OmDWBaxexs) |
