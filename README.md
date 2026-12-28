@@ -26,6 +26,7 @@ https://az9713.github.io/ai-deep-dives/
 
 | Page | Source |
 | --- | --- |
+| [One brief, three AI editors: Riley Brown runs Claude, ChatGPT and Gemini from one app](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-28/claude-chatgpt-gemini-t3-code-video-editing-riley-brown.html) | [Riley Brown](https://www.youtube.com/watch?v=r-36rTcO_h4) |
 | [Ten AI directors in a morning meeting: how Tristen O'Brien built it with Claude, and what the haircut doesn't prove](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-28/claude-agents-morning-meeting-fish-audio-tristen-obrien.html) | [Tristen O'Brien](https://www.youtube.com/watch?v=pdF_tcVUi0M) |
 | [20 games people built with AI, and what the video leaves out](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-28/20-ai-games-code-with-sahand.html) | [Code With Sahand](https://www.youtube.com/watch?v=KtXUnBXE1yY) |
 | [Grey blocks first, Hollywood second: Dan Kieft’s C++ previs method for Seedance 2.6](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-28/astra-cpp-previs-ai-videos-dan-kieft.html) | [Dan Kieft](https://www.youtube.com/watch?v=322cV7lz64s) |
