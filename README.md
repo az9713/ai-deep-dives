@@ -26,6 +26,7 @@ https://az9713.github.io/ai-deep-dives/
 
 | Page | Source |
 | --- | --- |
+| [Talk to your agents while the model watches your screen: IndyDevDan's GPT-Live-1.2 build, with the real hourly cost](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-28/gpt-live-1-2-video-prompts-pi-herdr-indydevdan.html) | [IndyDevDan](https://www.youtube.com/watch?v=XZcVa0TcgEE) |
 | [A demo is not a game: Chong-U’s five steps for finishing what the AI starts, and the costs he leaves out](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-28/ship-ai-games-five-step-workflow-chong-u.html) | [Chong-U, AI Oriented Dev](https://www.youtube.com/watch?v=55QlFlp-qoI) |
 | [Make a Wish, shot by shot: what Higgsfield asked Kling 4.5 for, what came out, and the ending the guide gets wrong](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-28/make-a-wish-film-kling-4-5-higgsfield-animation.html) | [Higgsfield Animation](https://www.youtube.com/watch?v=9ymFQfxC3LU) |
 | [A team of AI agents builds a Mac app in 45 minutes: Sam Witteveen on Factory Workstreams, and what the screen shows that he does not say](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-28/building-with-agent-swarms-factory-workstreams-sam-witteveen.html) | [Sam Witteveen](https://www.youtube.com/watch?v=E1m-lg9q7Jo) |

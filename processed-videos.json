@@ -1,6 +1,17 @@
 [
  {
   "date": "2026-12-28",
+  "title": "Talk to your agents while the model watches your screen: IndyDevDan's GPT-Live-1.2 build, with the real hourly cost",
+  "creator": "IndyDevDan",
+  "video_ids": [
+   "XZcVa0TcgEE"
+  ],
+  "page": "2026-12/2026-12-28/gpt-live-1-2-video-prompts-pi-herdr-indydevdan.html",
+  "source_url": "",
+  "page_url": "https://az9713.github.io/ai-deep-dives/2026-12/2026-12-28/gpt-live-1-2-video-prompts-pi-herdr-indydevdan.html"
+ },
+ {
+  "date": "2026-12-28",
   "title": "A demo is not a game: Chong-U’s five steps for finishing what the AI starts, and the costs he leaves out",
   "creator": "Chong-U",
   "video_ids": [
