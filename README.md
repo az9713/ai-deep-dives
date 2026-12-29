@@ -22,6 +22,12 @@ https://az9713.github.io/ai-deep-dives/
 
 ## Pages
 
+### 2026-12-29
+
+| Page | Source |
+| --- | --- |
+| [Did an anonymous upload just prove a core part of the Langlands program? Samuel Alexander reads the claim, and what has been checked so far](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-29/langlands-gln-anonymous-lean-proof-samuel-alexander.html) | [Dr. Samuel Allen Alexander](https://www.youtube.com/watch?v=V0d_8sPp4ZA) |
+
 ### 2026-12-28
 
 | Page | Source |
