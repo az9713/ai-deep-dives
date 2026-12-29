@@ -26,6 +26,7 @@ https://az9713.github.io/ai-deep-dives/
 
 | Page | Source |
 | --- | --- |
+| [Six sentences that tame Claude Opus 5.6: Matthew Berman on deadlines, named checks and marked edits](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-29/six-ways-use-opus-5-6-matthew-berman.html) | [Matthew Berman Deluxe](https://www.youtube.com/watch?v=g-hcXrGMkLo) |
 | [One ugly video, three finishes: how Shabbir Noor makes 3D films by typing to Claude Code](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-29/3d-animation-claude-code-shabbir-noor.html) | [Shabbir Noor AI](https://www.youtube.com/watch?v=UXcCJVXgQLg) |
 | [Aleks Gornik drew four machines with one free Claude skill. The arithmetic holds up; "anything" and "physics engine" do not](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-29/visualise-engineering-anatomy-aleks-gornik.html) | [Aleks Gornik](https://www.youtube.com/watch?v=-SkxngPBAWc) |
 | [Code mode, tested: what happens when an agent writes a script instead of calling MCP tools one by one](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-29/mcp-code-mode-zazencodes.html) | [ZazenCodes](https://www.youtube.com/watch?v=W6ZqO9a1fMs) |
