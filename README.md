@@ -26,6 +26,7 @@ https://az9713.github.io/ai-deep-dives/
 
 | Page | Source |
 | --- | --- |
+| [Nvidia builds its own AI, Musk trains faster, Claude edits data in silence: Eric Tech's Christmas-week story, checked](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-28/nvidia-musk-future-of-ai-eric-tech.html) | [Eric Tech](https://www.youtube.com/watch?v=wmpibjC3kf8) |
 | ["Install this": nine AI marketing tools from Cody Schneider and Greg Isenberg, and what the demos leave unfinished](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-28/ai-marketing-agents-course-greg-isenberg-cody-schneider.html) | [Greg Isenberg](https://www.youtube.com/watch?v=ITJs0RaRNEc) |
 | [Three AIs, one sinking ship, ten nights, 25 words of memory: System Under Test's time loop](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-28/sinking-ship-time-loop-three-ais-system-under-test.html) | [System Under Test](https://www.youtube.com/watch?v=1z6VC9W-YWE) |
 | [The 18x that Blood did not earn: Igor Kudryk on why AI rewrites get faster, with his test rerun](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-28/blood-18x-faster-rewrites-igor-kudryk.html) | [Igor Kudryk](https://www.youtube.com/watch?v=G6-JmMAQoec) |
