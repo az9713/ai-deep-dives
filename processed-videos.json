@@ -1,6 +1,17 @@
 [
  {
   "date": "2026-12-29",
+  "title": "Aleks Gornik drew four machines with one free Claude skill. The arithmetic holds up; \"anything\" and \"physics engine\" do not",
+  "creator": "Aleks Gornik",
+  "video_ids": [
+   "-SkxngPBAWc"
+  ],
+  "page": "2026-12/2026-12-29/visualise-engineering-anatomy-aleks-gornik.html",
+  "source_url": "",
+  "page_url": "https://az9713.github.io/ai-deep-dives/2026-12/2026-12-29/visualise-engineering-anatomy-aleks-gornik.html"
+ },
+ {
+  "date": "2026-12-29",
   "title": "Code mode, tested: what happens when an agent writes a script instead of calling MCP tools one by one",
   "creator": "ZazenCodes",
   "video_ids": [
