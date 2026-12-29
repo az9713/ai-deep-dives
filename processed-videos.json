@@ -1,6 +1,17 @@
 [
  {
   "date": "2026-12-29",
+  "title": "Code mode, tested: what happens when an agent writes a script instead of calling MCP tools one by one",
+  "creator": "ZazenCodes",
+  "video_ids": [
+   "W6ZqO9a1fMs"
+  ],
+  "page": "2026-12/2026-12-29/mcp-code-mode-zazencodes.html",
+  "source_url": "",
+  "page_url": "https://az9713.github.io/ai-deep-dives/2026-12/2026-12-29/mcp-code-mode-zazencodes.html"
+ },
+ {
+  "date": "2026-12-29",
   "title": "Nate Herk used Claude to find out who AI recommends. It measures well; two runs do not show it makes you more visible",
   "creator": "Nate Herk",
   "video_ids": [
@@ -462,6 +473,50 @@
   "page_url": "https://az9713.github.io/ai-deep-dives/2026-12/2026-12-27/claude-ai-research-limits-theo-t3gg.html"
  },
  {
+  "date": "2026-12-27",
+  "title": "Amazon Ergo 1.0 — Coding benchmark deep dive",
+  "creator": "",
+  "video_ids": [
+   "19AtPWz66ug"
+  ],
+  "page": "amazon-ergo-ai-coding-benchmark.html",
+  "not_in_index": true,
+  "page_url": "https://az9713.github.io/ai-deep-dives/amazon-ergo-ai-coding-benchmark.html"
+ },
+ {
+  "date": "2026-12-27",
+  "title": "Amazon Ergo vs Kimi K3.1 Pro — Chase AI deep dive",
+  "creator": "",
+  "video_ids": [
+   "UVVnhrg3ErM"
+  ],
+  "page": "amazon-ergo-vs-kimi-k3-1-pro-chase-ai.html",
+  "not_in_index": true,
+  "page_url": "https://az9713.github.io/ai-deep-dives/amazon-ergo-vs-kimi-k3-1-pro-chase-ai.html"
+ },
+ {
+  "date": "2026-12-27",
+  "title": "Ambitious Agent Engineering — Ben Davis",
+  "creator": "",
+  "video_ids": [
+   "eIF1WPpm1bw"
+  ],
+  "page": "ben-davis-ambitious-agent-engineering.html",
+  "not_in_index": true,
+  "page_url": "https://az9713.github.io/ai-deep-dives/ben-davis-ambitious-agent-engineering.html"
+ },
+ {
+  "date": "2026-12-27",
+  "title": "Grok Bot — Agent Engineering Deep Dive",
+  "creator": "",
+  "video_ids": [
+   "wyM8cSv85hk"
+  ],
+  "page": "grok-bot-agent-engineering-deep-dive.html",
+  "not_in_index": true,
+  "page_url": "https://az9713.github.io/ai-deep-dives/grok-bot-agent-engineering-deep-dive.html"
+ },
+ {
   "date": "2026-12-26",
   "title": "Stop using channels: Alex Finn runs Claude Duet from one chat",
   "creator": "Alex Finn",
@@ -548,50 +603,6 @@
   "page": "2026-12/2026-12-26/anthropic-agent-teams-four-shifts-ray-amjad.html",
   "source_url": "",
   "page_url": "https://az9713.github.io/ai-deep-dives/2026-12/2026-12-26/anthropic-agent-teams-four-shifts-ray-amjad.html"
- },
- {
-  "date": "2026-12-26",
-  "title": "Amazon Ergo 1.0 — Coding benchmark deep dive",
-  "creator": "",
-  "video_ids": [
-   "19AtPWz66ug"
-  ],
-  "page": "amazon-ergo-ai-coding-benchmark.html",
-  "not_in_index": true,
-  "page_url": "https://az9713.github.io/ai-deep-dives/amazon-ergo-ai-coding-benchmark.html"
- },
- {
-  "date": "2026-12-26",
-  "title": "Amazon Ergo vs Kimi K3.1 Pro — Chase AI deep dive",
-  "creator": "",
-  "video_ids": [
-   "UVVnhrg3ErM"
-  ],
-  "page": "amazon-ergo-vs-kimi-k3-1-pro-chase-ai.html",
-  "not_in_index": true,
-  "page_url": "https://az9713.github.io/ai-deep-dives/amazon-ergo-vs-kimi-k3-1-pro-chase-ai.html"
- },
- {
-  "date": "2026-12-26",
-  "title": "Ambitious Agent Engineering — Ben Davis",
-  "creator": "",
-  "video_ids": [
-   "eIF1WPpm1bw"
-  ],
-  "page": "ben-davis-ambitious-agent-engineering.html",
-  "not_in_index": true,
-  "page_url": "https://az9713.github.io/ai-deep-dives/ben-davis-ambitious-agent-engineering.html"
- },
- {
-  "date": "2026-12-26",
-  "title": "Grok Bot — Agent Engineering Deep Dive",
-  "creator": "",
-  "video_ids": [
-   "wyM8cSv85hk"
-  ],
-  "page": "grok-bot-agent-engineering-deep-dive.html",
-  "not_in_index": true,
-  "page_url": "https://az9713.github.io/ai-deep-dives/grok-bot-agent-engineering-deep-dive.html"
  },
  {
   "date": "2026-12-25",
