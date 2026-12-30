@@ -26,6 +26,7 @@ https://az9713.github.io/ai-deep-dives/
 
 | Page | Source |
 | --- | --- |
+| [Six plugins that promise to stretch your Claude limit, and which of them you need: Austin Marchese](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-30/six-token-saving-claude-plugins-austin-marchese.html) | [Austin Marchese](https://www.youtube.com/watch?v=p-4eeTeGr9o) |
 | [Films made of code: what GPT-Ada and Claude Opus 5.6 really built in Blender, from Higgsfield Animation](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-30/code-ai-videos-gpt-ada-opus-5-6-blender-higgsfield-animation.html) | [Higgsfield Animation](https://www.youtube.com/watch?v=F3Iu_DtAhSM) |
 | [A 32 MB speech recognizer beats two GPU models on speed: Prompt Engineering tests TinyASR, and where it still mishears](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-30/tinyasr-speech-to-text-prompt-engineering.html) | [Prompt Engineering](https://www.youtube.com/watch?v=r9tQdoU5Frk) |
 
