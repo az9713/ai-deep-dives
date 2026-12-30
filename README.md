@@ -26,6 +26,7 @@ https://az9713.github.io/ai-deep-dives/
 
 | Page | Source |
 | --- | --- |
+| [Ten questions to ask before 2027: Riley Brown's plan, checked](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-30/ten-questions-preparing-2027-riley-brown.html) | [Riley Brown](https://www.youtube.com/watch?v=e-OkRl8pPBY) |
 | [Chase AI teaches Claude in five minutes: prompting, skills, outside tools](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-30/claude-expert-five-minutes-chase-ai.html) | [Chase AI](https://www.youtube.com/watch?v=UPQXEq3k2Zo) |
 | [Make it human, not perfect: Dan Kieft's course on ultra-realistic AI video](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-30/ultra-realistic-ai-videos-dan-kieft.html) | [Dan Kieft](https://www.youtube.com/watch?v=wa8Tr15eehU) |
 | [Motion graphics by prompt: Zinho Automates makes five films with Claude Opus 5.6 and Higgsfield](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-30/motion-graphics-claude-opus-5-6-zinho-automates.html) | [Zinho Automates](https://www.youtube.com/watch?v=8p17wg8QJDg) |
