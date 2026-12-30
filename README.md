@@ -26,6 +26,7 @@ https://az9713.github.io/ai-deep-dives/
 
 | Page | Source |
 | --- | --- |
+| [16 things people designed with Claude 3D Builds, and which ones exist outside the screen](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-30/claude-3d-builds-16-real-examples-brock-mesarich.html) | [Brock Mesarich](https://www.youtube.com/watch?v=y17MAJBhvH4) |
 | [25 words that make an AI-built game look better, each explained with a before and after](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-30/25-words-ai-game-look-better-stefan-3d-ai.html) | [Stefan 3D AI](https://www.youtube.com/watch?v=YKhldkWFodg) |
 | [Teach the AI what to check: how Chong-U turned AI anime videos into a playable Unreal game](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-30/ai-video-to-playable-anime-game-astra-chong-u.html) | [Chong-U](https://www.youtube.com/watch?v=_0HcJq5pV2Y) |
 | [Six plugins that promise to stretch your Claude limit, and which of them you need: Austin Marchese](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-30/six-token-saving-claude-plugins-austin-marchese.html) | [Austin Marchese](https://www.youtube.com/watch?v=p-4eeTeGr9o) |
