@@ -26,6 +26,7 @@ https://az9713.github.io/ai-deep-dives/
 
 | Page | Source |
 | --- | --- |
+| [Alex Finn tests Boris Cherny’s twelve Claude Code tips: what they changed, and what their own screen shows](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-29/boris-cherny-12-claude-code-tips-alex-finn.html) | [Alex Finn](https://www.youtube.com/watch?v=e482MEAbCB4) |
 | [Six sentences that tame Claude Opus 5.6: Matthew Berman on deadlines, named checks and marked edits](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-29/six-ways-use-opus-5-6-matthew-berman.html) | [Matthew Berman Deluxe](https://www.youtube.com/watch?v=g-hcXrGMkLo) |
 | [One ugly video, three finishes: how Shabbir Noor makes 3D films by typing to Claude Code](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-29/3d-animation-claude-code-shabbir-noor.html) | [Shabbir Noor AI](https://www.youtube.com/watch?v=UXcCJVXgQLg) |
 | [Aleks Gornik drew four machines with one free Claude skill. The arithmetic holds up; "anything" and "physics engine" do not](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-29/visualise-engineering-anatomy-aleks-gornik.html) | [Aleks Gornik](https://www.youtube.com/watch?v=-SkxngPBAWc) |
