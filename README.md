@@ -22,6 +22,12 @@ https://az9713.github.io/ai-deep-dives/
 
 ## Pages
 
+### 2026-12-30
+
+| Page | Source |
+| --- | --- |
+| [A 32 MB speech recognizer beats two GPU models on speed: Prompt Engineering tests TinyASR, and where it still mishears](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-30/tinyasr-speech-to-text-prompt-engineering.html) | [Prompt Engineering](https://www.youtube.com/watch?v=r9tQdoU5Frk) |
+
 ### 2026-12-29
 
 | Page | Source |

@@ -1,5 +1,16 @@
 [
  {
+  "date": "2026-12-30",
+  "title": "A 32 MB speech recognizer beats two GPU models on speed: Prompt Engineering tests TinyASR, and where it still mishears",
+  "creator": "Prompt Engineering",
+  "video_ids": [
+   "r9tQdoU5Frk"
+  ],
+  "page": "2026-12/2026-12-30/tinyasr-speech-to-text-prompt-engineering.html",
+  "source_url": "",
+  "page_url": "https://az9713.github.io/ai-deep-dives/2026-12/2026-12-30/tinyasr-speech-to-text-prompt-engineering.html"
+ },
+ {
   "date": "2026-12-29",
   "title": "Alex Finn tests Boris Cherny’s twelve Claude Code tips: what they changed, and what their own screen shows",
   "creator": "Alex Finn",
