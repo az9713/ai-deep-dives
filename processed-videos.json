@@ -1,6 +1,17 @@
 [
  {
   "date": "2026-12-30",
+  "title": "Chase AI teaches Claude in five minutes: prompting, skills, outside tools. The design demo changes two things, not one",
+  "creator": "Chase AI",
+  "video_ids": [
+   "UPQXEq3k2Zo"
+  ],
+  "page": "2026-12/2026-12-30/claude-expert-five-minutes-chase-ai.html",
+  "source_url": "",
+  "page_url": "https://az9713.github.io/ai-deep-dives/2026-12/2026-12-30/claude-expert-five-minutes-chase-ai.html"
+ },
+ {
+  "date": "2026-12-30",
   "title": "Make it human, not perfect: Dan Kieft's course on ultra-realistic AI video",
   "creator": "Dan Kieft",
   "video_ids": [
