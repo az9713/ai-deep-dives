@@ -26,7 +26,7 @@ https://az9713.github.io/ai-deep-dives/
 
 | Page | Source |
 | --- | --- |
-| [Make it human, not perfect: Dan Kieft's course on ultra-realistic AI video](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-30/ultra-realistic-ai-videos-dan-kieft.html) | Dan Kieft |
+| [Make it human, not perfect: Dan Kieft's course on ultra-realistic AI video](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-30/ultra-realistic-ai-videos-dan-kieft.html) | [Dan Kieft](https://www.youtube.com/watch?v=wa8Tr15eehU) |
 | [Motion graphics by prompt: Zinho Automates makes five films with Claude Opus 5.6 and Higgsfield](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-30/motion-graphics-claude-opus-5-6-zinho-automates.html) | [Zinho Automates](https://www.youtube.com/watch?v=8p17wg8QJDg) |
 | [16 things people designed with Claude 3D Builds, and which ones exist outside the screen](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-30/claude-3d-builds-16-real-examples-brock-mesarich.html) | [Brock Mesarich](https://www.youtube.com/watch?v=y17MAJBhvH4) |
 | [25 words that make an AI-built game look better, each explained with a before and after](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-30/25-words-ai-game-look-better-stefan-3d-ai.html) | [Stefan 3D AI](https://www.youtube.com/watch?v=YKhldkWFodg) |
