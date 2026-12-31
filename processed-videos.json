@@ -1,6 +1,17 @@
 [
  {
   "date": "2026-12-30",
+  "title": "The lazy person's guide to AI in 2027: Pat Simmons automates one job hunt, five ways",
+  "creator": "Pat Simmons",
+  "video_ids": [
+   "p6v3vrmHNNY"
+  ],
+  "page": "2026-12/2026-12-30/lazy-guide-ai-2027-pat-simmons.html",
+  "source_url": "",
+  "page_url": "https://az9713.github.io/ai-deep-dives/2026-12/2026-12-30/lazy-guide-ai-2027-pat-simmons.html"
+ },
+ {
+  "date": "2026-12-30",
   "title": "Forty times faster, except after a small edit: Igor Kudryk tests the FTLC compiler",
   "creator": "Igor Kudryk",
   "video_ids": [

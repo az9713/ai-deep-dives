@@ -26,6 +26,7 @@ https://az9713.github.io/ai-deep-dives/
 
 | Page | Source |
 | --- | --- |
+| [The lazy person's guide to AI in 2027: Pat Simmons automates one job hunt, five ways](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-30/lazy-guide-ai-2027-pat-simmons.html) | [Pat Simmons](https://www.youtube.com/watch?v=p6v3vrmHNNY) |
 | [Forty times faster, except after a small edit: Igor Kudryk tests the FTLC compiler](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-30/ftlc-compiler-ai-agents-igor-kudryk.html) | [Igor Kudryk](https://www.youtube.com/watch?v=j_ONdkc7dRM) |
 | [Ten questions to ask before 2027: Riley Brown's plan, checked](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-30/ten-questions-preparing-2027-riley-brown.html) | [Riley Brown](https://www.youtube.com/watch?v=e-OkRl8pPBY) |
 | [Chase AI teaches Claude in five minutes: prompting, skills, outside tools](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-30/claude-expert-five-minutes-chase-ai.html) | [Chase AI](https://www.youtube.com/watch?v=UPQXEq3k2Zo) |
