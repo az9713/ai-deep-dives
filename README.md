@@ -26,6 +26,7 @@ https://az9713.github.io/ai-deep-dives/
 
 | Page | Source |
 | --- | --- |
+| [Nate Herk on the hidden device check in Claude: what it collected, how to look for it, and what the title overstates](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-30/anthropic-panic-button-umber-finch-nate-herk.html) | [Nate Herk](https://www.youtube.com/watch?v=9Fh08Al6QiA) |
 | [The lazy person's guide to AI in 2027: Pat Simmons automates one job hunt, five ways](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-30/lazy-guide-ai-2027-pat-simmons.html) | [Pat Simmons](https://www.youtube.com/watch?v=p6v3vrmHNNY) |
 | [Forty times faster, except after a small edit: Igor Kudryk tests the FTLC compiler](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-30/ftlc-compiler-ai-agents-igor-kudryk.html) | [Igor Kudryk](https://www.youtube.com/watch?v=j_ONdkc7dRM) |
 | [Ten questions to ask before 2027: Riley Brown's plan, checked](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-30/ten-questions-preparing-2027-riley-brown.html) | [Riley Brown](https://www.youtube.com/watch?v=e-OkRl8pPBY) |
