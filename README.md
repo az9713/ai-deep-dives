@@ -26,6 +26,7 @@ https://az9713.github.io/ai-deep-dives/
 
 | Page | Source |
 | --- | --- |
+| [Should the cheaper AI be in charge? Nate B Jones puts Gemini 4 Neon over GPT-6.3 Astra](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-31/cheaper-ai-in-charge-nate-b-jones.html) | [Nate B Jones](https://www.youtube.com/watch?v=wsTKtx5yhV4) |
 | [98 open models in a year, and nearly all the news is about memory: Sebastian Raschka’s State of LLMs 2026](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-31/state-of-llms-2026-sebastian-raschka.html) | [Sebastian Raschka](https://magazine.sebastianraschka.com/p/the-state-of-llms-2026) |
 
 ### 2026-12-30

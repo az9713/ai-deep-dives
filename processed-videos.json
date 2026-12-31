@@ -1,6 +1,17 @@
 [
  {
   "date": "2026-12-31",
+  "title": "Should the cheaper AI be in charge? Nate B Jones puts Gemini 4 Neon over GPT-6.3 Astra",
+  "creator": "Nate B Jones",
+  "video_ids": [
+   "wsTKtx5yhV4"
+  ],
+  "page": "2026-12/2026-12-31/cheaper-ai-in-charge-nate-b-jones.html",
+  "source_url": "",
+  "page_url": "https://az9713.github.io/ai-deep-dives/2026-12/2026-12-31/cheaper-ai-in-charge-nate-b-jones.html"
+ },
+ {
+  "date": "2026-12-31",
   "title": "98 open models in a year, and nearly all the news is about memory: Sebastian Raschka’s State of LLMs 2026",
   "creator": "Sebastian Raschka",
   "video_ids": [],
