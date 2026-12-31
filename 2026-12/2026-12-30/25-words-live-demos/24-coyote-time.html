@@ -1,0 +1,41 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark"><title>25 words, live</title><link rel="icon" href="data:,"><link rel="stylesheet" href="lib/style.css">
+<script type="importmap">{"imports":{"three":"./lib/three.module.js","three/addons/":"./lib/jsm/"}}</script></head><body><script type="module">
+import { page, THREE, V, C, lerp, clamp } from './lib/kit.js';
+import { Body, blocks, backdrop } from './lib/platformer.js';
+const dot = (s, c = '#ef4444') => { const m = s.mesh(new THREE.SphereGeometry(.16, 16, 12), new THREE.MeshBasicMaterial({ color: c })); m.castShadow = false; m.visible = false; return m; };
+/** Dashed edge line that shows where the ground ends. */
+const edge = (s, x, y) => { for (let i = 0; i < 9; i++) { const m = s.mesh(new THREE.BoxGeometry(.05, .2, .05), new THREE.MeshBasicMaterial({ color: '#fff' }), x, y + .15 + i * .36, 1.2); m.castShadow = false; } };
+page(24, [
+  { title: 'Same late press', hint: 'Both heroes run off the edge. Both press at the red dot.', film: [1.3, 2.7, 4.2], make: async s => {
+    await backdrop(s); const P = [[-14, 0, 0], [3.9, 14, 0]]; blocks(s, P); edge(s, 0, 0); const d = dot(s); d.position.set(.42, .95, 1.1);
+    const hs = await Promise.all([s.hero('Mage', { size: 1.7 }), s.hero('Mage', { size: 1.7 })]); let bs, t, done; const lab = s.label('', 'big');
+    const reset = () => { bs = [.12, 0].map(c => new Body({ x: -5.2, coyote: c, buffer: 0, speed: 5 })); t = 0; done = false; d.visible = false; }; reset(); s.film = reset;
+    const cams = [0, 1].map(() => new THREE.PerspectiveCamera(34, 3, .1, 200));
+    s.tick = dt => { const x = bs[0].x, slow = x > -.7 && t < 5.2 && bs[0].since < .22 && !bs[0].jumped || bs[0].jumped && bs[0].x < .95 ? .1 : 1; lab.textContent = slow < 1 ? 'Slow motion' : ''; lab.hidden = slow === 1; t += dt; const k = dt * slow;
+      for (let i = 0; i < 4; i++) for (const b of bs) { if (b.x >= .42 && !b.p) { b.p = 1; b.press(); d.visible = true; } b.step(k / 4, b.x > 7 ? 0 : 1, P); if (b.y < -7) b.y = -7; } bs.forEach((b, i) => b.pose(hs[i], k)); if (t > 5.6) reset(); };
+    s.camera.position.set(1.2, 1.6, 13); s.fov = 30; s.camera.lookAt(1.2, .75, 0); s.twins([0, 1].map(k => () => { hs[0].visible = k === 0; hs[1].visible = k === 1; const c = cams[k]; c.aspect = s.w / (s.h / 2); c.fov = 25; c.position.set(1, 1.6, 12.6); c.lookAt(1, .85, 0); c.updateProjectionMatrix(); s.renderer.render(s.scene, c); }), ['Coyote time', 'Without'], true);
+  } },
+  { title: 'How late can you press?', hint: 'Press Jump as late as you dare. Space works too.', film: [1, 1.6, 2.4], make: async s => {
+    await backdrop(s); const P = [[-16, 0, 0], [3.6, 16, 0]]; blocks(s, P); edge(s, 0, 0); const h = await s.hero('Mage', { size: 1.7 }), d = dot(s), lab = s.label('', 'big'); let b, wait = 0, pressed, g = .15, auto = 0;
+    const zone = s.mesh(new THREE.BoxGeometry(1, .06, 3), new THREE.MeshBasicMaterial({ color: '#2dd4bf', transparent: true, opacity: .75 }), 0, -.05, 0); zone.castShadow = zone.receiveShadow = false;
+    const reset = () => { b = new Body({ x: -7, coyote: g, buffer: 0, speed: 5 }); wait = 0; pressed = null; }; 
+    s.slider({ a: 'Strict', b: 'Kind', min: 0, max: .3, value: .15, name: 'Extra time in seconds', on: v => { g = v; if (b) b.coyote = v; zone.scale.x = Math.max(.001, v * 5); zone.position.x = v * 2.5; } }); reset();
+    const press = () => { if (pressed != null || b.x < -4) return; pressed = b.x / 5; d.position.set(b.x, b.y + .9, 1.1); d.visible = true; b.press(); const ms = Math.round(Math.abs(pressed) * 1000), ok = pressed <= g; lab.innerHTML = pressed <= 0 ? `${ms} ms early` : ok ? `${ms} ms late. Saved!` : `${ms} ms late. Too late.`; lab.style.color = ok ? '#5eead4' : '#fca5a5'; };
+    s.button('Jump', press, { key: 'Space' }); s.onpointerdown = press; lab.textContent = 'Jump at the edge'; const A = [.45, .1, .9, -.6, 1.3];
+    s.tick = dt => { if (!s.touched && b.x > A[auto % A.length] && pressed == null) { press(); auto++; } for (let i = 0; i < 4; i++) b.step(dt / 4, b.x > 7 ? 0 : 1, P); b.pose(h, dt); if (b.y < -7 || b.x > 7) { wait += dt; b.y = Math.max(b.y, -8); if (wait > .7) { reset(); } } };
+    s.look(1, 1.9, 13.5, 1, .9, 0, 34); s.test = null;
+  } },
+  { title: 'A short level', hint: 'Jump with Space, a tap, or the button.', film: [1.5, 3, 5], make: async s => {
+    const sun = await backdrop(s, { shadow: 16 }); const P = [[-8, 6, 0]]; let x = 6; const gaps = [2.7, 3.1, 2.9, 3.4, 3, 3.3, 3.2, 3.5, 3, 3.4], tops = [.5, 0, .9, .3, 1.1, .4, 1.2, .2, .8, 0]; gaps.forEach((g, i) => { const w = 4.6 + (i * 1.7) % 2.6; P.push([x + g, x + g + w, tops[i]]); x += g + w; }); P.push([x + 3, x + 24, 0]); blocks(s, P);
+    const flag = await s.model('kaykit/dungeon/banner_red.gltf.glb', { size: 3, x: x + 9, z: -1 }); const h = await s.hero('Mage', { size: 1.7 }), lab = s.label('', 'big'); let on = true, b, saved = 0, falls = 0, cx = 0;
+    const mk = (px = -5) => { b = new Body({ x: px, y: 0, coyote: on ? .12 : 0, buffer: on ? .1 : 0, speed: 5.6 }); b.y = (P.filter(p => p[0] < px).pop() || P[0])[2]; b.onjump = l => { if (l > .012) { saved++; b.flash = .5; } }; }; mk(); s.film = () => mk();
+    s.toggle('Coyote time', v => { on = v; b.coyote = v ? .12 : 0; b.buffer = v ? .1 : 0; }); s.button('Jump', () => b.press(), { key: 'Space' }); s.onpointerdown = () => b.press();
+    const ring = s.mesh(new THREE.TorusGeometry(.6, .06, 8, 32), new THREE.MeshBasicMaterial({ color: '#2dd4bf', transparent: true })); ring.castShadow = false; ring.rotation.x = Math.PI / 2;
+    s.tick = dt => { const cur = P.filter(p => p[0] < b.x + .1).pop(); if (!s.touched && !b.jumped && cur && b.x > cur[1] + .38 && cur !== P.at(-1)) b.press();
+      for (let i = 0; i < 4; i++) b.step(dt / 4, 1, P); b.pose(h, dt); if (b.y < -5) { falls++; const p = P.filter(p => p[0] < b.x - .5).pop() || P[0]; const L = P.filter(q => q[1] < b.x).pop() || P[0]; mk(L[0] + .3); } if (b.x > x + 9) mk();
+      if (b.jumped && b.flash > 0) { b.fx ??= [b.x, b.y]; b.flash -= dt; ring.visible = true; ring.position.set(b.fx[0], b.fx[1], 0); ring.scale.setScalar(1.8 - b.flash * 2); ring.material.opacity = b.flash * 2; } else { ring.visible = false; if (!b.jumped) b.fx = null; }
+      cx += (b.x + 2.5 - cx) * (1 - Math.exp(-6 * dt)); if (Math.abs(cx - b.x) > 14) cx = b.x; s.camera.position.set(cx, 3, 13); s.camera.lookAt(cx, 1.2, 0); sun.position.set(cx + 12, 22, 17); sun.target.position.set(cx, 0, 0); lab.innerHTML = `Late jumps saved: ${saved}<br>Falls: ${falls}`; };
+    s.fov = 36; s.aspect(s.w / s.h);
+  } },
+]);
+</script></body></html>
