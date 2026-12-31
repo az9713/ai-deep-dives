@@ -1,5 +1,14 @@
 [
  {
+  "date": "2026-12-31",
+  "title": "98 open models in a year, and nearly all the news is about memory: Sebastian Raschka’s State of LLMs 2026",
+  "creator": "Sebastian Raschka",
+  "video_ids": [],
+  "page": "2026-12/2026-12-31/state-of-llms-2026-sebastian-raschka.html",
+  "source_url": "https://magazine.sebastianraschka.com/p/the-state-of-llms-2026",
+  "page_url": "https://az9713.github.io/ai-deep-dives/2026-12/2026-12-31/state-of-llms-2026-sebastian-raschka.html"
+ },
+ {
   "date": "2026-12-30",
   "title": "Nate Herk on the hidden device check in Claude: what it collected, how to look for it, and what the title overstates",
   "creator": "Nate Herk",

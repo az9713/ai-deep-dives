@@ -22,6 +22,12 @@ https://az9713.github.io/ai-deep-dives/
 
 ## Pages
 
+### 2026-12-31
+
+| Page | Source |
+| --- | --- |
+| [98 open models in a year, and nearly all the news is about memory: Sebastian Raschka’s State of LLMs 2026](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-31/state-of-llms-2026-sebastian-raschka.html) | [Sebastian Raschka](https://magazine.sebastianraschka.com/p/the-state-of-llms-2026) |
+
 ### 2026-12-30
 
 | Page | Source |
