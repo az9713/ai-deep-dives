@@ -1,9 +1,0 @@
-import { THREE, NOISE } from './kit.js';
-/** Light in dusty air. For every pixel we walk from the eye to the first solid thing and add up the light in the air. `light` is GLSL: vec3 lit(vec3 p). */
-export function fog(s, { light, uniforms = {}, steps = 48, far = 60, dust = .1 }) {
-  const rt = s.target(4, 4, { samples: 0 }); rt.depthTexture = new THREE.DepthTexture(4, 4, THREE.FloatType); const size = () => { const p = s.renderer.getPixelRatio(); rt.setSize(Math.round(s.w * p), Math.round(s.h * p)); }; size(); s.onresize = size;
-  const u = { t: { value: rt.texture }, dep: { value: rt.depthTexture }, inv: { value: new THREE.Matrix4() }, eye: { value: new THREE.Vector3() }, dust: { value: dust }, on: { value: 1 }, T: { value: 0 }, ...uniforms }, decl = Object.entries(uniforms).map(([k, v]) => `uniform ${typeof v.value === 'number' ? 'float' : 'vec3'} ${k};`).join('');
-  const q = s.quad(`uniform sampler2D t,dep; uniform mat4 inv; uniform vec3 eye; uniform float dust,on,T; ${decl}\n${NOISE}\n${light}
-    void main(){ vec3 c=texture2D(t,vUv).rgb; if(on*dust>0.){ vec4 w=inv*vec4(vec3(vUv,texture2D(dep,vUv).r)*2.-1.,1.); vec3 d=w.xyz/w.w-eye; float D=length(d); d/=D; D=min(D,${far.toFixed(1)}); float h=D/${steps}.,j=fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715)))); vec3 sum=vec3(0.); for(int i=0;i<${steps};i++){ float x=(float(i)+j)*h; sum+=lit(eye+d*x)*exp(-x*dust*.25); } c=c*exp(-D*dust*.25)+sum*h*dust; } gl_FragColor=vec4(c,1.);\n#include <tonemapping_fragment>\n#include <colorspace_fragment>\n}`, u);
-  s.drawFn = () => { const c = s.camera; c.updateMatrixWorld(); u.inv.value.copy(c.matrixWorld).multiply(c.projectionMatrixInverse); u.eye.value.copy(c.position); u.T.value = s.t; s.renderer.setRenderTarget(rt); s.renderer.render(s.scene, c); s.renderer.setRenderTarget(null); q.draw(); }; return u;
-}
