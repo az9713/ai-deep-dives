@@ -26,6 +26,7 @@ https://az9713.github.io/ai-deep-dives/
 
 | Page | Source |
 | --- | --- |
+| [Local AI in 2026, month by month: what became useful, and where the story is tidier than the sources](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-31/local-ai-2026-year-in-review-bart-explains-local-ai.html) | [Bart Explains Local AI](https://www.youtube.com/watch?v=IVymHIW1KiA) |
 | [One agent to manage hundreds: Ray Amjad's chief of staff and decision inbox](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-31/chief-of-staff-hundreds-of-agents-ray-amjad.html) | [Ray Amjad](https://www.youtube.com/watch?v=fxOzSLRhWig) |
 | [Four AI obsessions, three bets on 2027: Turing Post reads the primary reports](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-31/four-ai-obsessions-three-bets-2027-turing-post.html) | [Turing Post](https://www.youtube.com/watch?v=Js-cPpUVXuk) |
 | [Should the cheaper AI be in charge? Nate B Jones puts Gemini 4 Neon over GPT-6.3 Astra](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-31/cheaper-ai-in-charge-nate-b-jones.html) | [Nate B Jones](https://www.youtube.com/watch?v=wsTKtx5yhV4) |
