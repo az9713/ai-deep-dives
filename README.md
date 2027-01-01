@@ -22,6 +22,12 @@ https://az9713.github.io/ai-deep-dives/
 
 ## Pages
 
+### 2027-01-01
+
+| Page | Source |
+| --- | --- |
+| [GPT-Live-1.2, Grok Voice 3.0 or Gemini 4 Live: one receptionist, three voices, and no winner named](https://az9713.github.io/ai-deep-dives/2027-01/2027-01-01/gpt-live-vs-grok-voice-vs-gemini-live-brendan-jowett.html) | [Brendan Jowett](https://www.youtube.com/watch?v=kpwVRmDFNLs) |
+
 ### 2026-12-31
 
 | Page | Source |
