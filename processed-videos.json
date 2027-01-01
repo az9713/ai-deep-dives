@@ -1,6 +1,17 @@
 [
  {
   "date": "2027-01-01",
+  "title": "The engine comes last: Chong-U's stack for making games with AI in 2027",
+  "creator": "Chong-U",
+  "video_ids": [
+   "-FsHfjmtTQU"
+  ],
+  "page": "2027-01/2027-01-01/2027-ai-game-stack-chong-u.html",
+  "source_url": "",
+  "page_url": "https://az9713.github.io/ai-deep-dives/2027-01/2027-01-01/2027-ai-game-stack-chong-u.html"
+ },
+ {
+  "date": "2027-01-01",
   "title": "GPT-Live-1.2, Grok Voice 3.0 or Gemini 4 Live: one receptionist, three voices, and no winner named",
   "creator": "Brendan Jowett",
   "video_ids": [
