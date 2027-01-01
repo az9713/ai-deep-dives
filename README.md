@@ -26,6 +26,7 @@ https://az9713.github.io/ai-deep-dives/
 
 | Page | Source |
 | --- | --- |
+| ["A markdown file is an employee": Nate Herk on the Y Combinator CEO's rules for building a company](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-31/yc-garry-tan-new-company-rules-nate-herk.html) | [Nate Herk](https://www.youtube.com/watch?v=7act2C9Vwm0) |
 | [Alex Finn builds live with Claude Duet: Cove, saved swarms and the Silt Run game](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-31/claude-duet-cove-silt-run-livestream-alex-finn.html) | [Alex Finn](https://www.youtube.com/watch?v=_mK0nisq9rQ) |
 | [Local AI in 2026, month by month: what became useful, and where the story is tidier than the sources](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-31/local-ai-2026-year-in-review-bart-explains-local-ai.html) | [Bart Explains Local AI](https://www.youtube.com/watch?v=IVymHIW1KiA) |
 | [One agent to manage hundreds: Ray Amjad's chief of staff and decision inbox](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-31/chief-of-staff-hundreds-of-agents-ray-amjad.html) | [Ray Amjad](https://www.youtube.com/watch?v=fxOzSLRhWig) |

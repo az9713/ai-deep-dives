@@ -1,6 +1,17 @@
 [
  {
   "date": "2026-12-31",
+  "title": "\"A markdown file is an employee\": Nate Herk on the Y Combinator CEO's rules for building a company",
+  "creator": "Nate Herk",
+  "video_ids": [
+   "7act2C9Vwm0"
+  ],
+  "page": "2026-12/2026-12-31/yc-garry-tan-new-company-rules-nate-herk.html",
+  "source_url": "",
+  "page_url": "https://az9713.github.io/ai-deep-dives/2026-12/2026-12-31/yc-garry-tan-new-company-rules-nate-herk.html"
+ },
+ {
+  "date": "2026-12-31",
   "title": "Alex Finn builds live with Claude Duet: Cove, saved swarms and the Silt Run game",
   "creator": "Alex Finn",
   "video_ids": [
