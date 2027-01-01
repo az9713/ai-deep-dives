@@ -26,6 +26,7 @@ https://az9713.github.io/ai-deep-dives/
 
 | Page | Source |
 | --- | --- |
+| [Microsoft's agents rebuilt Photos. AI LABS turned the lessons into four Claude Code skills](https://az9713.github.io/ai-deep-dives/2027-01/2027-01-01/microsoft-photos-agent-loop-claude-code-ai-labs.html) | [AI LABS](https://www.youtube.com/watch?v=tKdhFh9WP8g) |
 | [One 3D game, built twice by Claude: pure code against generated art, and what each really cost](https://az9713.github.io/ai-deep-dives/2027-01/2027-01-01/whole-3d-game-only-claude-stefan-3d-ai.html) | [Stefan 3D AI](https://www.youtube.com/watch?v=kJCblH-BXi8) |
 | [The engine comes last: Chong-U's stack for making games with AI in 2027](https://az9713.github.io/ai-deep-dives/2027-01/2027-01-01/2027-ai-game-stack-chong-u.html) | [Chong-U](https://www.youtube.com/watch?v=-FsHfjmtTQU) |
 | [GPT-Live-1.2, Grok Voice 3.0 or Gemini 4 Live: one receptionist, three voices, and no winner named](https://az9713.github.io/ai-deep-dives/2027-01/2027-01-01/gpt-live-vs-grok-voice-vs-gemini-live-brendan-jowett.html) | [Brendan Jowett](https://www.youtube.com/watch?v=kpwVRmDFNLs) |

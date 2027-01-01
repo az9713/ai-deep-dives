@@ -1,6 +1,17 @@
 [
  {
   "date": "2027-01-01",
+  "title": "Microsoft's agents rebuilt Photos. AI LABS turned the lessons into four Claude Code skills",
+  "creator": "AI LABS",
+  "video_ids": [
+   "tKdhFh9WP8g"
+  ],
+  "page": "2027-01/2027-01-01/microsoft-photos-agent-loop-claude-code-ai-labs.html",
+  "source_url": "",
+  "page_url": "https://az9713.github.io/ai-deep-dives/2027-01/2027-01-01/microsoft-photos-agent-loop-claude-code-ai-labs.html"
+ },
+ {
+  "date": "2027-01-01",
   "title": "One 3D game, built twice by Claude: pure code against generated art, and what each really cost",
   "creator": "Stefan 3D AI",
   "video_ids": [
