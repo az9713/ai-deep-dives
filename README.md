@@ -26,6 +26,7 @@ https://az9713.github.io/ai-deep-dives/
 
 | Page | Source |
 | --- | --- |
+| [A bus, flying cars and 24 falling shelves: Riley Brown's AI effects, explained and checked](https://az9713.github.io/ai-deep-dives/2027-01/2027-01-01/gpt-6-3-astra-cgi-riley-brown.html) | [Riley Brown](https://www.youtube.com/watch?v=yiWCU2T34zA) |
 | [A Spanish tutor in your pocket: Pat Simmons builds a talking AI teacher for $55, plus about 10 cents a minute](https://az9713.github.io/ai-deep-dives/2027-01/2027-01-01/pocket-ai-language-tutor-pat-simmons.html) | [Pat Simmons](https://www.youtube.com/watch?v=UxdNKZXKoG4) |
 | [Blood plus Claude: nine builds, and a way to stop AI video from guessing](https://az9713.github.io/ai-deep-dives/2027-01/2027-01-01/blood-language-claude-builds-brock-mesarich.html) | [Brock Mesarich](https://www.youtube.com/watch?v=aqMl2Stqerk) |
 | [Microsoft's agents rebuilt Photos. AI LABS turned the lessons into four Claude Code skills](https://az9713.github.io/ai-deep-dives/2027-01/2027-01-01/microsoft-photos-agent-loop-claude-code-ai-labs.html) | [AI LABS](https://www.youtube.com/watch?v=tKdhFh9WP8g) |
