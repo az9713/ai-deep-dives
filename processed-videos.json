@@ -1,6 +1,17 @@
 [
  {
   "date": "2026-12-31",
+  "title": "Grok 5 takes three of five crowns: Peter Yang’s tests, and how close they really were",
+  "creator": "Peter Yang",
+  "video_ids": [
+   "d5uphFZPono"
+  ],
+  "page": "2026-12/2026-12-31/grok-5-vs-opus-astra-neon-peter-yang.html",
+  "source_url": "",
+  "page_url": "https://az9713.github.io/ai-deep-dives/2026-12/2026-12-31/grok-5-vs-opus-astra-neon-peter-yang.html"
+ },
+ {
+  "date": "2026-12-31",
   "title": "Is Grok 5 the greatest AI model ever? Alex Finn’s two game demos, and the chat behind them",
   "creator": "Alex Finn",
   "video_ids": [

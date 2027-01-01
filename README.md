@@ -26,6 +26,7 @@ https://az9713.github.io/ai-deep-dives/
 
 | Page | Source |
 | --- | --- |
+| [Grok 5 takes three of five crowns: Peter Yang’s tests, and how close they really were](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-31/grok-5-vs-opus-astra-neon-peter-yang.html) | [Peter Yang](https://www.youtube.com/watch?v=d5uphFZPono) |
 | [Is Grok 5 the greatest AI model ever? Alex Finn’s two game demos, and the chat behind them](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-31/grok-5-early-access-alex-finn.html) | [Alex Finn](https://www.youtube.com/watch?v=JDr2R39UYso) |
 | ["A markdown file is an employee": Nate Herk on the Y Combinator CEO's rules for building a company](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-31/yc-garry-tan-new-company-rules-nate-herk.html) | [Nate Herk](https://www.youtube.com/watch?v=7act2C9Vwm0) |
 | [Alex Finn builds live with Claude Duet: Cove, saved swarms and the Silt Run game](https://az9713.github.io/ai-deep-dives/2026-12/2026-12-31/claude-duet-cove-silt-run-livestream-alex-finn.html) | [Alex Finn](https://www.youtube.com/watch?v=_mK0nisq9rQ) |
