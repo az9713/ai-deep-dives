@@ -26,6 +26,7 @@ https://az9713.github.io/ai-deep-dives/
 
 | Page | Source |
 | --- | --- |
+| [Ten photos in, a full set of cafe drawings out. Every sheet says “Not for construction”](https://az9713.github.io/ai-deep-dives/2027-01/2027-01-02/claude-3d-builds-end-of-architecture-chungaoutdoor.html) | [chungaoutdoor](https://www.youtube.com/watch?v=BCtV_VUrEM0) |
 | [Is learning Blender still worth it in 2027? Five rules for staying paid, checked](https://az9713.github.io/ai-deep-dives/2027-01/2027-01-02/is-learning-blender-worth-it-2027-kaiwan-shaban.html) | [Kaiwan Shaban](https://www.youtube.com/watch?v=1-hdxqCmc2c) |
 | [34 Claude tips in 26 minutes, checked](https://az9713.github.io/ai-deep-dives/2027-01/2027-01-02/claude-34-tips-ben-ai.html) | [Ben AI](https://www.youtube.com/watch?v=vMTQugubTgs) |
 | [Mud Show: a realistic monster truck game built by Claude in a day, and the $4,250 behind it](https://az9713.github.io/ai-deep-dives/2027-01/2027-01-02/mud-show-realistic-monster-truck-game-stefan-3d-ai.html) | [Stefan 3D AI](https://www.youtube.com/watch?v=pTbJcT3qpmU) |
