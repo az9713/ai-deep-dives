@@ -26,6 +26,7 @@ https://az9713.github.io/ai-deep-dives/
 
 | Page | Source |
 | --- | --- |
+| [Grok 5 on trial: Matthew Berman’s superb city, poor basketball game, and the “copied Claude” question](https://az9713.github.io/ai-deep-dives/2027-01/2027-01-01/grok-5-review-elon-is-so-back-matthew-berman.html) | [Matthew Berman](https://www.youtube.com/watch?v=tkGtlKZieDg) |
 | [Grok 5 draws by writing code: Brock Mesarich’s tour of nine builds, checked](https://az9713.github.io/ai-deep-dives/2027-01/2027-01-01/grok-5-first-reaction-brock-mesarich.html) | [Brock Mesarich](https://www.youtube.com/watch?v=tvAk8TOT3sU) |
 | [Nine free apps against the software you rent: what Simon Scrapes shows, and where “free” stops](https://az9713.github.io/ai-deep-dives/2027-01/2027-01-01/nine-free-apps-replace-saas-simon-scrapes.html) | [Simon Scrapes](https://www.youtube.com/watch?v=72oyrCeEgv4) |
 | [A bus, flying cars and 24 falling shelves: Riley Brown's AI effects, explained and checked](https://az9713.github.io/ai-deep-dives/2027-01/2027-01-01/gpt-6-3-astra-cgi-riley-brown.html) | [Riley Brown](https://www.youtube.com/watch?v=yiWCU2T34zA) |
