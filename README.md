@@ -26,6 +26,7 @@ https://az9713.github.io/ai-deep-dives/
 
 | Page | Source |
 | --- | --- |
+| [Third on the chart, first choice for advice: Riley Brown on Grok 5, checked](https://az9713.github.io/ai-deep-dives/2027-01/2027-01-02/grok-5-insane-four-labs-t3-code-riley-brown.html) | [Riley Brown](https://www.youtube.com/watch?v=Fd68ZLXVAxY) |
 | [From 2/10 to 10/10: a whole AI-built police game in seven steps, checked](https://az9713.github.io/ai-deep-dives/2027-01/2027-01-02/ai-game-dev-guide-precinct-17-connor-davis.html) | [Connor Davis](https://www.youtube.com/watch?v=3r0bmNPGIbg) |
 | [A Pinterest board becomes a coffee cart. Claude says three times it isn’t ready to build](https://az9713.github.io/ai-deep-dives/2027-01/2027-01-02/claude-3d-builds-space-age-coffee-cart-chungaoutdoor.html) | [chungaoutdoor](https://www.youtube.com/watch?v=IXSTGgwB69g) |
 | [Ten photos in, a full set of cafe drawings out. Every sheet says “Not for construction”](https://az9713.github.io/ai-deep-dives/2027-01/2027-01-02/claude-3d-builds-end-of-architecture-chungaoutdoor.html) | [chungaoutdoor](https://www.youtube.com/watch?v=BCtV_VUrEM0) |
