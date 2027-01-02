@@ -26,6 +26,7 @@ https://az9713.github.io/ai-deep-dives/
 
 | Page | Source |
 | --- | --- |
+| [34 Claude tips in 26 minutes, checked](https://az9713.github.io/ai-deep-dives/2027-01/2027-01-02/claude-34-tips-ben-ai.html) | [Ben AI](https://www.youtube.com/watch?v=vMTQugubTgs) |
 | [Mud Show: a realistic monster truck game built by Claude in a day, and the $4,250 behind it](https://az9713.github.io/ai-deep-dives/2027-01/2027-01-02/mud-show-realistic-monster-truck-game-stefan-3d-ai.html) | [Stefan 3D AI](https://www.youtube.com/watch?v=pTbJcT3qpmU) |
 
 ### 2027-01-01
