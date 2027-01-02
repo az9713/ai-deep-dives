@@ -22,6 +22,12 @@ https://az9713.github.io/ai-deep-dives/
 
 ## Pages
 
+### 2027-01-02
+
+| Page | Source |
+| --- | --- |
+| [Mud Show: a realistic monster truck game built by Claude in a day, and the $4,250 behind it](https://az9713.github.io/ai-deep-dives/2027-01/2027-01-02/mud-show-realistic-monster-truck-game-stefan-3d-ai.html) | [Stefan 3D AI](https://www.youtube.com/watch?v=pTbJcT3qpmU) |
+
 ### 2027-01-01
 
 | Page | Source |
