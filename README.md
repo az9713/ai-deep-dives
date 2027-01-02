@@ -26,6 +26,7 @@ https://az9713.github.io/ai-deep-dives/
 
 | Page | Source |
 | --- | --- |
+| [Grok 5 builds all morning: one game goes live, four jobs stay unfinished](https://az9713.github.io/ai-deep-dives/2027-01/2027-01-01/grok-5-livestream-dead-stop-optimus-soccer-alex-finn.html) | [Alex Finn](https://www.youtube.com/watch?v=Wj8g0E1t2wg) |
 | [Grok 5 on trial: Matthew Berman’s superb city, poor basketball game, and the “copied Claude” question](https://az9713.github.io/ai-deep-dives/2027-01/2027-01-01/grok-5-review-elon-is-so-back-matthew-berman.html) | [Matthew Berman](https://www.youtube.com/watch?v=tkGtlKZieDg) |
 | [Grok 5 draws by writing code: Brock Mesarich’s tour of nine builds, checked](https://az9713.github.io/ai-deep-dives/2027-01/2027-01-01/grok-5-first-reaction-brock-mesarich.html) | [Brock Mesarich](https://www.youtube.com/watch?v=tvAk8TOT3sU) |
 | [Nine free apps against the software you rent: what Simon Scrapes shows, and where “free” stops](https://az9713.github.io/ai-deep-dives/2027-01/2027-01-01/nine-free-apps-replace-saas-simon-scrapes.html) | [Simon Scrapes](https://www.youtube.com/watch?v=72oyrCeEgv4) |
