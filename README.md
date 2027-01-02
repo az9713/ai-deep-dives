@@ -26,6 +26,7 @@ https://az9713.github.io/ai-deep-dives/
 
 | Page | Source |
 | --- | --- |
+| [Grok 5 draws by writing code: Brock Mesarich’s tour of nine builds, checked](https://az9713.github.io/ai-deep-dives/2027-01/2027-01-01/grok-5-first-reaction-brock-mesarich.html) | [Brock Mesarich](https://www.youtube.com/watch?v=tvAk8TOT3sU) |
 | [Nine free apps against the software you rent: what Simon Scrapes shows, and where “free” stops](https://az9713.github.io/ai-deep-dives/2027-01/2027-01-01/nine-free-apps-replace-saas-simon-scrapes.html) | [Simon Scrapes](https://www.youtube.com/watch?v=72oyrCeEgv4) |
 | [A bus, flying cars and 24 falling shelves: Riley Brown's AI effects, explained and checked](https://az9713.github.io/ai-deep-dives/2027-01/2027-01-01/gpt-6-3-astra-cgi-riley-brown.html) | [Riley Brown](https://www.youtube.com/watch?v=yiWCU2T34zA) |
 | [A Spanish tutor in your pocket: Pat Simmons builds a talking AI teacher for $55, plus about 10 cents a minute](https://az9713.github.io/ai-deep-dives/2027-01/2027-01-01/pocket-ai-language-tutor-pat-simmons.html) | [Pat Simmons](https://www.youtube.com/watch?v=UxdNKZXKoG4) |
