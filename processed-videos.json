@@ -1,6 +1,17 @@
 [
  {
   "date": "2027-01-02",
+  "title": "Thirty-one Grok agents, one evening, one BMX game: fal’s GrokBike, checked",
+  "creator": "fal",
+  "video_ids": [
+   "D16QNAgOljM"
+  ],
+  "page": "2027-01/2027-01-02/grok-5-bmx-street-game-fal.html",
+  "source_url": "",
+  "page_url": "https://az9713.github.io/ai-deep-dives/2027-01/2027-01-02/grok-5-bmx-street-game-fal.html"
+ },
+ {
+  "date": "2027-01-02",
   "title": "20 new things built with Claude Opus 5.6, and which ones you can check",
   "creator": "Code With Sahand",
   "video_ids": [
